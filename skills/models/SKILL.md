@@ -29,9 +29,13 @@ Every action runs at the `max` effort. Take each model id from the model
 list of your app, for example `conductor model` or
 `conductive models list`. An app can name a model a little differently
 from this table, for example `claude-opus-5-5` for `opus-5-5-1m`. Then
-use the listed model with the closest name. When no listed model has a
-close name, the table is stale. Tell the user. Then use the nearest
-model that the list gives.
+use the listed model with the closest name. A close name has the same
+family, release, and tier, such as `gpt`, `6.2`, and `sol`. Only a
+vendor prefix, a context-size suffix, or a separator can differ. The
+label in the list can confirm the release. `gpt-6.1-sol` is not a close
+name for `gpt-6.2-sol`, because it is another release. When no listed
+model has a close name, the table is stale. Tell the user. Then use the
+nearest model that the list gives.
 
 The user can override an action for one task in a message. Nothing else
 overrides the table.
