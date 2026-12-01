@@ -75,10 +75,10 @@ the command of each route.
 
 A block is a refusal, or a rejection that stays after one retry.
 Examples: a usage limit, an input limit, or a missing or revoked
-credential. A model id that `conductor model` does not list is a stale
-table instead, as the `models` skill says. When an action's model
-blocks a request, ask the user, with the refusal text verbatim. Only
-the user can override the action, for one task.
+credential. A model id that the model list of your app does not give is
+not a block. The `models` skill says which model to use. When an
+action's model blocks a request, ask the user, with the refusal text
+verbatim. Only the user can override the action, for one task.
 
 A blocked item stays in its workspace. Its next delegate gets the
 prompt and the diff so far. Do not rewrite the request to hide what it

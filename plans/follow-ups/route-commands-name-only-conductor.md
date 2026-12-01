@@ -1,0 +1,56 @@
+# Route commands name only the Conductor tool
+
+- **Severity:** Medium. **Effort:** Medium. **Confidence:** High. **Harder later:** Yes.
+- **Kind:** Outside the scope.
+- **Added:** 2026-12-01, from the branch `calummoore/update-claude-skills-qd5i`. Its review listed this problem outside the scope. The branch fixed only the model lookup rule of the `models` skill.
+- **Location:**
+  - `skills/delegating/references/conductor.md`: the command blocks at lines 13 to 17, 37 and 38, 60 and 61, and 70 to 73, and the Conductor-only text at lines 3 to 8, 27 to 32, and 76 to 83.
+  - `skills/delegating/SKILL.md`: line 3, the description, and lines 73 and 74, the only link to `references/conductor.md`.
+  - `skills/delegating/references/workspaces.md`: lines 4 to 7, which name a worktree agent as the route without Conductor, and line 37, a link to `conductor.md`.
+  - `skills/finish-work/references/ci.md`: line 157, line 163, lines 198 to 200, and lines 208 and 209.
+  - `skills/brainstorming/SKILL.md`: lines 29 to 31.
+  - `skills/models/SKILL.md`: lines 29 and 30, the lookup rule, which names `conductor model` and `conductive models list`.
+  - `README.md`: line 52, the skills-table row of `delegating`, and line 76.
+- **Reason:** The branch answered only the question of the model ids, and each fix here changes how every route runs in each app.
+
+- **Terms:**
+  - **Conductor:** an app that runs agent workspaces and sessions. Its command-line tool is `conductor`.
+  - **Conductive:** an app that runs each agent workspace on its own cloud computer. Its command-line tool is `conductive`.
+  - **Route:** the way that an action runs: a workspace, a session, a subagent, or a routine. The `delegating` skill names the route of each case.
+  - **Route reference:** the file `skills/delegating/references/conductor.md`, which gives the command of each route.
+  - **Owner:** in `skills/finish-work/references/ci.md`, an open pull request or a workspace that already fixes a CI failure.
+- **Background:**
+  - The `delegating` skill sends each route to the route reference. That file gives only `conductor` commands, such as `conductor workspace create` and `conductor session create`. `workspaces.md` says that without Conductor, a worktree agent follows the same procedure.
+  - `ci.md` uses `conductor workspace list --name "ci-fix:"` to find the owner of a CI failure, and `conductor workspace create` to start its fix. The sentence that starts at the end of line 208 says that outside Conductor, a worktree agent does the fix.
+  - `brainstorming` says at lines 29 to 31: "In Conductor, also search the names of earlier workspaces, for example with `conductor workspace list --include-archived --name <word>`."
+  - On 2026-12-01, a Conductive cloud computer had no `conductor` command. A call gave `conductor: command not found`. The Location list names each line that gives a `conductor` command.
+  - `conductive --help` gave these matches:
+    - `conductive workspaces create --repository ID --message TEXT` or `--message-file PATH`, with `--agent claude|codex --model NAME`, `--effort LEVEL`, `--name TEXT`, `--parent ID`, `--start-branch BRANCH`, and `--base-branch BRANCH`. `--start-branch` matches `--branch`. `--base-branch` sets the pull request target. One of the two alone sets both.
+    - `conductive repositories list` gives the repository ID.
+    - `conductive workspaces list [--query TEXT] [--repository ID] [--owner MEMBER_ID] [--archived true|false]`. `--query` filters by name. Without `--archived`, the list includes archived workspaces, so the match for `--include-archived` omits the flag.
+    - `conductive workspaces get`, `conductive sessions list`, `conductive sessions get`, and `conductive sessions watch` match `workspace session`, `workspace status`, and `session status`.
+    - `conductive sessions create [--workspace ID] [--title TEXT] [--message TEXT] [--agent claude|codex --model NAME] [--effort LEVEL]`. It takes `--title`, not `--name`.
+    - `conductive sessions read --session ID` gives the newest text first. `conductor --json session message` lists the oldest message first.
+    - `conductive sessions send --session ID --message TEXT` and `conductive workspaces archive [--workspace ID]`. An agent that archives its own workspace ends its own turn.
+    - It gave no routine command.
+  - Conductive also gives the same workspace and session actions as MCP tools, such as `create_workspace`, `create_session`, `read_session`, `watch_session`, and `archive_workspace`.
+  - On 2026-12-01, a review on that branch ran as `conductive sessions create --agent codex --model gpt-6.2-sol --effort max --title <text> --message <text>`.
+  - On 2026-12-01, Cal (`@calummoore`, a member of the futex team) chose how the `models` skill matches model ids that differ between apps: "names may differ slightly, take the one with the closest name". The working agent of that branch also made the lookup rule name both list commands, as a design call. No decision says whether Conductor stays in use. The remote branches `conductor/skill-delegating-shared-piece` and `conductor/skill-plans-decision-sync` had their last commits on 2026-11-20.
+- **Problem:** In Conductive, an agent that follows the route reference or `ci.md` runs a `conductor` command that does not exist, and must find the `conductive` command by itself. `ci.md` has no owner search that works in Conductive. In `brainstorming`, the condition "In Conductor" is false, so the agent skips the search of earlier workspaces.
+- **Impact if no action:** Each delegation and each CI fix in Conductive starts with a failed command or a guess. An agent can pass a wrong flag, for example `--name` to `conductive sessions create`, which takes `--title`.
+- **Root question:** How does an agent in each app find the command for each route?
+- **Options:**
+  - **A.** Change nothing. Agents in Conductive find the `conductive` commands with `conductive --help`. The CI owner search and the brainstorming search still have no Conductive step. Effort: Small.
+  - **B.** Add an "In Conductive" line or block beside each `conductor` command in the route reference, `ci.md`, and `brainstorming`. Each app change then edits several files. Effort: Small.
+  - **C.** Make one route reference for each app under `skills/delegating/references/`: keep `conductor.md` and add `conductive.md`. Each reference holds every command of its app, also the workspace search by name and the model list command. `delegating`, `workspaces.md`, `ci.md`, `brainstorming`, and the lookup rule of `models` then point to the reference of the app, not to a command. Update the `delegating` description and its row in `README.md`. A change in one app then edits one file. Effort: Medium.
+  - **D.** Make Conductive the only app. Replace each `conductor` command with its `conductive` command and delete the Conductor text. A session in Conductor then has no route that works. Effort: Medium.
+  - **E.** Do B or C. Also add a check to `scripts/check.sh` that fails when a skill outside a route reference names a `conductor` or `conductive` command. This adds a new gate, so it needs the user's approval. Effort: Small, on top of B or C.
+- **Left out:** A script that finds the app and runs the right command, because it adds a tool to keep current for each app and its flags, and C gives the same with one file per app. A route through the Conductive MCP tools only, because a Conductive session can also lack them, and C can name both the commands and the tools in `conductive.md`.
+- **Wider fix:** C. It is structural: each app has every command in one file, so the other skills name no command. E is a detection fix, and it is blocked because it adds a gate.
+- **Previous examples:**
+  - Commit `77fadd6` made the route reference with only `conductor` commands. The model lookup command stayed in `models`.
+  - Commit `93c928f`, four days later, added the `conductor` commands at `ci.md` lines 163 and 198 to 200.
+  - The branch `calummoore/update-claude-skills-qd5i` fixed the model lookup command in `models`, and it named `conductor model` there again.
+- **Related:** `plans/follow-ups/ci-watch-first-real-failure.md`, the same file. Its task walks the first real CI failure against `ci.md`. In Conductive, that walk meets the owner search at line 163 and the fix workspace at lines 198 to 200. Do this item first, or the walk records the same problem.
+- **Recommendation:** C. It keeps both apps working, and each app change then edits one file.
+- **Action:** ask the user, because no option is clearly best until the user says whether Conductor stays in use: C keeps a route reference for each app, and D removes the Conductor one.
