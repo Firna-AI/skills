@@ -23,8 +23,7 @@
   - The `delegating` skill sends each route to the route reference. That file gives only `conductor` commands, such as `conductor workspace create` and `conductor session create`. `workspaces.md` says that without Conductor, a worktree agent follows the same procedure.
   - `ci.md` uses `conductor workspace list --name "ci-fix:"` to find the owner of a CI failure, and `conductor workspace create` to start its fix. The sentence that starts at the end of line 208 says that outside Conductor, a worktree agent does the fix.
   - `brainstorming` says at lines 29 to 31: "In Conductor, also search the names of earlier workspaces, for example with `conductor workspace list --include-archived --name <word>`."
-  - The skills name 12 `conductor` commands: 9 in `conductor.md`, 2 in `ci.md`, and 1 in `brainstorming`.
-  - On 2026-12-01, a Conductive cloud computer had no `conductor` command. A call gave `conductor: command not found`.
+  - On 2026-12-01, a Conductive cloud computer had no `conductor` command. A call gave `conductor: command not found`. The Location list names each line that gives a `conductor` command.
   - `conductive --help` gave these matches:
     - `conductive workspaces create --repository ID --message TEXT` or `--message-file PATH`, with `--agent claude|codex --model NAME`, `--effort LEVEL`, `--name TEXT`, `--parent ID`, `--start-branch BRANCH`, and `--base-branch BRANCH`. `--start-branch` matches `--branch`. `--base-branch` sets the pull request target. One of the two alone sets both.
     - `conductive repositories list` gives the repository ID.
