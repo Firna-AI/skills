@@ -25,10 +25,13 @@ else does. The `delegating` skill says where and how each action runs.
 | `first-pass review agent` | codex | `gpt-6.2-sol` | `max` | The implementation review and plan reviews. |
 | `second-pass review agent` | claude | `opus-5-5-1m` | `max` | The finding checks of a review, the options check of plan decisions, and investigations of a decision or a finding. |
 
-Every action runs at the `max` effort. The model ids are the ids that
-`conductor model` lists. When `conductor model` does not list a model of
-this table, the table is stale. Tell the user. Then use the nearest
-model that it lists.
+Every action runs at the `max` effort. Take each model id from the model
+list of your app, for example `conductor model` or
+`conductive models list`. An app can name a model a little differently
+from this table, for example `claude-opus-5-5` for `opus-5-5-1m`. Then
+use the listed model with the closest name. When no listed model has a
+close name, the table is stale. Tell the user. Then use the nearest
+model that the list gives.
 
 The user can override an action for one task in a message. Nothing else
 overrides the table.
