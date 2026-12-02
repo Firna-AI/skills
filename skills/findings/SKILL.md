@@ -17,7 +17,8 @@ the user asks for it.
   defines it. Every other item of this conversation is closed. Its
   recorded outcome gives its label in the final report.
 - A call without item numbers asks for every open item. A call with item
-  numbers asks for the named items only.
+  numbers asks for the named items only. When the full list is stale, it
+  also gives every open item in full.
 - The "Open items" rules give an open item in full when it is new,
   changed, or asked for, or when the full list is stale. They give every
   other open item one line under **Open**.
