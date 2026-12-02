@@ -43,7 +43,8 @@ at that moment instead of guessing the rule.
   skipped or blocked, and the outstanding decisions or findings that
   still need the user. When a decision or a finding still needs the
   user, start the message with a ⚠️ line that names it. Give it in full
-  when it is new or changed, or when the user asks. Otherwise give it in
+  when it is new or changed, when the user asks, or when an open item
+  came in full in none of your last three replies. Otherwise give it in
   one line.
 
 ## Working
