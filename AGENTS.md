@@ -33,8 +33,9 @@ example `~/.futex/skills` in a cloud workspace. Read the copy under
   independent work first, then stop and wait. When every decision has an
   answer, continue at once, also into the implementation. Do not ask for
   a go-ahead. Wait only when the user says to wait or limits the task to
-  a plan. A go-ahead answers each open decision with its recommended
-  option. Name each such decision in the final report.
+  a plan. A go-ahead to implement a change answers each decision of that
+  change that is open at that moment, with its recommended option. Name
+  each such decision in the final report.
 - Before you plan or change anything for an open idea, use the
   `brainstorming` skill. An open idea can be a request for a feature or a
   change, as in "can we show more status updates". Such a request is open

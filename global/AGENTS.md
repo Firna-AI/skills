@@ -37,15 +37,17 @@ at that moment instead of guessing the rule.
   on `origin/main`, before the user answers.
 - Silence is not approval. When the user does not answer a decision, it
   stays open. Do not apply any of its options, also not as an interim
-  step. Report it to the user as outstanding. Say what it blocks.
+  step. Report it to the user as outstanding. Say what it blocks. A
+  reply about other work does not answer a decision either.
 - When every decision has an answer, continue the work at once, also
   into the implementation. Do not ask for a go-ahead. Wait only when the
   user says to wait or limits the task to a plan, as in "only a plan" or
   "do not implement yet".
-- A go-ahead from the user answers each open decision with its
-  recommended option. Apply it. After the work, name each such decision
-  in the final report as applied by default, so that the user can change
-  it.
+- A go-ahead to implement a change answers each decision of that change
+  that is open at that moment, with its recommended option. Apply it. A
+  decision that comes up later needs its own answer. After the work,
+  name each such decision in the final report as applied by default, so
+  that the user can change it.
 - End every task with a final report: what changed and the commit, each
   decision and its outcome, the checks that ran and their results, anything
   skipped or blocked, and the outstanding decisions or findings that

@@ -99,12 +99,12 @@ Some stages run only in some cases:
   the approach.
 - The mockup milestone runs only when the plan changes something that a
   mockup shows. Without it, the docs milestone is Milestone 1.
-- The code of a change starts when no decision of its plan is open. The
-  agent does not ask for a go-ahead. It waits only when the user says to
-  wait or limits the task to the plan. A go-ahead answers each open
-  decision with its recommended option.
-  A change without code, such as a docs-only change, can go without a plan. It then
-  has no plan stage and no milestones.
+- The code of a change starts when no decision of its plan is open and
+  no wait of the user holds it. The agent does not ask for a go-ahead. A
+  go-ahead to implement the change answers each of its open decisions
+  with its recommended option. A change without code, such as a
+  docs-only change, can go without a plan. It then has no plan stage and
+  no milestones.
 - The CI stage runs after each push that starts CI. The first CI run often
   starts when the pull request opens.
 

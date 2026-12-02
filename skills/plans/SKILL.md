@@ -11,16 +11,23 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 
 ## Creating a plan
 
-- Start the code of a change when no decision of its plan is open. Do
-  not ask the user to approve the plan or to give a go-ahead. Wait only
-  when the user says to wait or limits the task to the plan, as in "only
-  a plan" or "do not implement yet". Record such a limit as one sentence
-  in the status paragraph, so that a later session sees it. A go-ahead
-  removes the sentence.
-- A go-ahead from the user answers each open decision with its
-  recommended option. Record each such decision in the plan as applied
-  by default, with the date. Then implement. The final report names each
-  such decision, as the `decisions-and-findings` skill says.
+- Start the code of a change when no decision of its plan is open and
+  no wait holds it. Do not ask the user to approve the plan or to give a
+  go-ahead. This is the start rule.
+- A wait holds the code only when the user says to wait or limits the
+  task to the plan, as in "only a plan", "do not implement yet", or
+  "start after the migration merges". Record each wait and its end in
+  the status paragraph, so that a later session sees it. Remove the
+  sentence when the wait ends:
+  - A plan-only limit ends when the user asks to implement the change.
+  - A wait for an event ends at the event, or earlier when the user says
+    to start.
+  - A wait for a condition that you cannot check ends on the user's
+    word.
+- A go-ahead to implement the change answers each decision of the plan
+  that is open at that moment, with its recommended option, as the
+  `decisions-and-findings` skill says. Record each such decision in the
+  plan as applied by default, with the date. Then apply the start rule.
 - Create a plan only with the user's consent, and only after the relevant
   spec or protocol docs give enough context to plan the work safely. A
   request for the change gives that consent. The user's choice of its
@@ -31,9 +38,8 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   from the approach that the brainstorm chose.
 - A new plan is a plan-only change. Write the plan. Run the options check
   over its decisions, as the section below says. Commit it. Push the
-  branch. When a decision is open or the status paragraph limits the
-  task to the plan, report as the `finish-work` skill says and wait.
-  Otherwise start the implementation at once.
+  branch. Then apply the start rule. When the start rule holds the code,
+  report as the `finish-work` skill says and wait.
 - The status paragraph names the branch and says that no pull request
   exists yet. Do not open a pull request to fill the status paragraph.
   The pull request opens when the implementation is complete and no

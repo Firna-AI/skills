@@ -97,9 +97,11 @@ Write in Simplified Technical English (ASD-STE100):
 
 An open item is an item of this conversation that waits for the user's
 answer. It stays open until the user answers it, also while you work on
-other tasks. A go-ahead from the user answers each open item with its
-recommended option. The user must not miss it. While an item is open, each final
-report and each message with items does these things:
+other tasks. The user must not miss it. A go-ahead to implement a
+change answers each item of that change that is open at that moment,
+with its recommended option. A reply about other work answers no item.
+An item that comes up later needs its own answer. While an item is
+open, each final report and each message with items does these things:
 
 - It starts with a warning line that names the open items, in its own
   paragraph:
