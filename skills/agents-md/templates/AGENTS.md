@@ -25,9 +25,10 @@ skill at that moment instead of guessing the rule.
   and effort, the terms, the background, the problem, the impact if no
   action is taken, lettered options, and a recommended option. Do the
   independent work first, then stop and wait. When every decision has an
-  answer, continue at once. Do not ask for a go-ahead. When the user says
-  to go ahead while a decision is open, apply its recommended option and
-  name it in the final report.
+  answer, continue at once, also into the implementation. Do not ask for
+  a go-ahead. Wait only when the user says to wait or limits the task to
+  a plan. A go-ahead answers each open decision with its recommended
+  option. Name each such decision in the final report.
 - Before you plan or change anything for an open idea, use the
   `brainstorming` skill. An open idea can be a request for a feature or a
   change, as in "can we show more status updates". Such a request is open

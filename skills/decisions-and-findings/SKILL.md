@@ -97,7 +97,8 @@ Write in Simplified Technical English (ASD-STE100):
 
 An open item is an item of this conversation that waits for the user's
 answer. It stays open until the user answers it, also while you work on
-other tasks. The user must not miss it. While an item is open, each final
+other tasks. A go-ahead from the user answers each open item with its
+recommended option. The user must not miss it. While an item is open, each final
 report and each message with items does these things:
 
 - It starts with a warning line that names the open items, in its own
@@ -148,7 +149,7 @@ the same branch.
 
 - **Severity:** <High, Medium, or Low>. **Likelihood:** <Common or Rare, for a product bug only.> **Effort:** <Small, Medium, or Large: the grade of the recommended option.>
 - **Source:** <Design, Implementation, or Review.>
-- **Category:** <One category from the scales below.>
+- **Category:** <One category from the scales.>
 - **Location:** <The file path and line, or "None" when the item has no place in the code.>
 - **Terms:** <Only when the item uses a term that the shared list does not define. Up to five entries.>
   - **<Term>:** <One sentence: what it is, and where it lives when that helps the reader find it.>
@@ -237,30 +238,8 @@ entry shape under a **Terms** heading.
 
 ## Scales
 
-- Severity. The harm when the problem happens, not how often it happens.
-  Harm to the users of the product weighs more than harm to the people
-  and agents who build it. Both count. High: wrong output, lost data, a
-  security problem, or blocked work. Medium: a visible defect, a spec gap
-  with a workaround, or a flaky test or check in the gate. Low: wording,
-  style, or a defect that costs little.
-- Likelihood. How often real use meets a product bug. Give it for a
-  product bug only. Common: normal use meets it, also when only now and
-  then. Rare: normal use does not meet it. Only an unusual input, timing,
-  platform, or setup does. A problem that an attacker can cause is a
-  security problem, not a rare product bug.
-- Category. Product bug, security, docs or spec, mockup, repository rule,
-  test, performance, code structure, dead code, UX wording, or process.
-- Effort. The grade of one option, not of the problem. It is your own
-  estimate of the time that the whole job of the option takes, for the
-  agent and the user together. The whole job is finding the cause, the
-  change, its tests, and the review. Small: under an hour. Medium: up to
-  a day. Large: longer. Use the expected change as one input: its files,
-  its lines, and its kind. A new dependency, a migration, a backend and
-  frontend change, a new mockup, or a new protocol section often takes
-  longer. Also weigh the work that the change does not show, such as an
-  unknown cause or a new test harness. No single input sets the grade. A
-  typical review fix with its test is Small. The effort of an item is the
-  grade of its recommended option.
+Read [references/scales.md](references/scales.md) before you grade the
+severity, the likelihood, the category, or the effort of an item.
 
 ## Explaining items again
 
@@ -284,8 +263,7 @@ End every task with a final report. Under **Fixed**, **Deferred**, and
   repository has a `plans/` directory, give the number of open follow-up
   items. The `plans` skill gives the script that counts them.
 - **Decisions:** each item that the user answered, and its outcome. Then
-  each item whose recommended option you applied without an answer,
-  because the user said to go ahead. Mark it `applied by default`, give
+  each item that a go-ahead answered. Mark it `applied by default`, give
   the applied option, and say that the user can still change it. Name
   these items also in the first sentence of the report. Then
   each design call that you made under the decision test, in one line:
