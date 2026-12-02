@@ -45,8 +45,9 @@ example `~/.futex/skills` in a cloud workspace. Read the copy under
   decision and its outcome, the checks that ran, anything skipped, and the
   outstanding decisions or findings that still need the user. When a
   decision or a finding still needs the user, start the message with a
-  ⚠️ line that names it. Give it in full when it is new or changed, or
-  when the user asks. Otherwise give it in one line.
+  ⚠️ line that names it. Give it in full when it is new or changed, when
+  the user asks, or when none of your last three replies gave every open
+  item in full. Otherwise give it in one line.
 
 ## Commands
 

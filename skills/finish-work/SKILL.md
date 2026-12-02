@@ -139,9 +139,9 @@ and labels in the `decisions-and-findings` skill. Include:
 
 - Each item that still needs the user's answer, also an item from an
   earlier message. Name it in the warning line at the top of the message.
-  Give it in full when it is new or changed, or when the user asks.
-  Otherwise give it in one line, as "Open items" in the
-  `decisions-and-findings` skill says.
+  Give it in full when it is new or changed, when the user asks, or when
+  the full list is stale. Otherwise give it in one line, as "Open items"
+  in the `decisions-and-findings` skill says.
 - What changed, the commit, and the branch or the pull request.
 - The checks that ran and their results. Name any check that was skipped or
   could not run, and why.
@@ -199,5 +199,6 @@ the failure, as [references/ci.md](references/ci.md) says.
       number of open follow-up items.
 - [ ] Each item that still needs the user named in the warning line at
       the top, also an item from an earlier message. New and changed
-      items given in full, the others in one line.
+      items given in full, every item in full when the full list is
+      stale, the others in one line.
 - [ ] After the merge, the user reminded of the open follow-up items.

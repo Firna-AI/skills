@@ -112,9 +112,13 @@ report and each message with items does these things:
 - It gives each new or changed open item in full under the heading
   `## Needs your answer`, before the final report. Under the title of a
   changed item, one sentence says what changed.
-- It gives each other open item one line under **Open** in the final
-  report. Give such an item in full only when the user asks for it. The
-  `findings` skill re-prints the items on request.
+- It gives every open item in full there when the full list is stale.
+  The full list is stale when none of your last three replies gave every
+  open item in full. It is also stale when you cannot see such a reply,
+  for example after a context summary.
+- Otherwise it gives each other open item one line under **Open** in the
+  final report. Give such an item in full only when the user asks for it.
+  The `findings` skill re-prints the items on request.
 
 An item changed when one of its fields changed since the last message
 that gave it in full. The fields are **Severity**, **Likelihood**,

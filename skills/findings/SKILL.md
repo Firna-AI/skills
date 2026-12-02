@@ -7,7 +7,7 @@ description: Use when the user types /findings, or asks to see, list, or reprint
 
 This skill re-prints the items of this conversation in the layout of the
 `decisions-and-findings` skill, with every update applied. A later
-message gives an unchanged open item in one line only, as the "Open
+message can give an unchanged open item in one line only, as the "Open
 items" section of that skill says. This skill gives the full text when
 the user asks for it.
 
@@ -19,8 +19,8 @@ the user asks for it.
 - A call without item numbers asks for every open item. A call with item
   numbers asks for the named items only.
 - The "Open items" rules give an open item in full when it is new,
-  changed, or asked for. They give every other open item one line under
-  **Open**.
+  changed, or asked for, or when the full list is stale. They give every
+  other open item one line under **Open**.
 - Give each closed item that the call names in full, in the item order.
   Under its title, one sentence gives its outcome.
 - When no item is open and the call names no item numbers, reply with

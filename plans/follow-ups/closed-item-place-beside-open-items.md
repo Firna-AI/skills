@@ -11,7 +11,7 @@
   - **Closed item:** an item that does not wait for the user. The user answered it, an agent fixed it, it was deferred, or the user dropped it.
 - **Background:**
   - The `decisions-and-findings` skill puts all the items of a message in one list, ordered by severity. The user chose one list on 2026-10-29.
-  - Its "Open items" section gives each new, changed, or asked-for open item in full under the heading `## Needs your answer`, before the final report.
+  - Its "Open items" section gives each new, changed, or asked-for open item in full under the heading `## Needs your answer`, before the final report. It gives every open item there in full when the full list is stale.
   - A closed item can also come in full. The user can ask to explain it, under "Explaining items again". The user can also name it in a call of the `findings` skill.
 - **Problem:** No rule says where a closed item in full goes when the same message also gives open items in full. In the one list, the closed item sits under `## Needs your answer`, although it needs no answer.
 - **Impact if no action:** A message can show an answered or fixed item under the heading that asks for an answer. Only the outcome sentence under its title says that it is closed.
