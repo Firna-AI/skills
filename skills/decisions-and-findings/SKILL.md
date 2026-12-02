@@ -284,6 +284,10 @@ End every task with a final report. Under **Fixed**, **Deferred**, and
   repository has a `plans/` directory, give the number of open follow-up
   items. The `plans` skill gives the script that counts them.
 - **Decisions:** each item that the user answered, and its outcome. Then
+  each item whose recommended option you applied without an answer,
+  because the user said to go ahead. Mark it `applied by default`, give
+  the applied option, and say that the user can still change it. Name
+  these items also in the first sentence of the report. Then
   each design call that you made under the decision test, in one line:
   the call and its reason.
 - **Checks:** each check and its result. Give the output of a failed

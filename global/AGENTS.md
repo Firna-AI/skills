@@ -38,6 +38,12 @@ at that moment instead of guessing the rule.
 - Silence is not approval. When the user does not answer a decision, it
   stays open. Do not apply any of its options, also not as an interim
   step. Report it to the user as outstanding. Say what it blocks.
+- When every decision has an answer, continue the work at once, also
+  into the implementation. Do not ask for a go-ahead. Wait only when the
+  user says to wait.
+- When the user says to go ahead while a decision is open, apply its
+  recommended option. After the work, name each such decision in the
+  final report as applied by default, so that the user can change it.
 - End every task with a final report: what changed and the commit, each
   decision and its outcome, the checks that ran and their results, anything
   skipped or blocked, and the outstanding decisions or findings that
