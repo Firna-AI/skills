@@ -23,5 +23,8 @@
 - **Left out:** A lint that compares the two skills. Doc prose gets no test or lint, and a new lint needs the user.
 - **Wider fix:** C. One sentence covers every present and later `product-ui` section.
 - **Previous examples:** None found.
+- **Related:**
+  - `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`: the same file. `skills/mockups/SKILL.md` has a sentence of 32 words at line 50. A branch that edits this file for this item can split that sentence too.
+  - `plans/follow-ups/git-merge-skill-has-no-checklist.md`: the same file under its option C only. That option can add a checklist to `skills/mockups/SKILL.md`, which this item edits. A checklist there must cover the text after this item's change.
 - **Recommendation:** C. It removes the list that can go stale, and `product-ui` already states the one exception for mockups.
 - **Action:** fix after merge, apply C.

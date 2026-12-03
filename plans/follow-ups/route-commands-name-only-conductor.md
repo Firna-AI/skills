@@ -51,6 +51,8 @@
   - Commit `77fadd6` made the route reference with only `conductor` commands. The model lookup command stayed in `models`.
   - Commit `93c928f`, four days later, added the `conductor` commands at `ci.md` lines 163 and 198 to 200.
   - The branch `calummoore/update-claude-skills-qd5i` fixed the model lookup command in `models`, and it named `conductor model` there again.
-- **Related:** `plans/follow-ups/ci-watch-first-real-failure.md`, the same file. Its task walks the first real CI failure against `ci.md`. In Conductive, that walk meets the owner search at line 163 and the fix workspace at lines 198 to 200. Do this item first, or the walk records the same problem.
+- **Related:**
+  - `plans/follow-ups/ci-watch-first-real-failure.md`, the same file. Its task walks the first real CI failure against `ci.md`. In Conductive, that walk meets the owner search at line 163 and the fix workspace at lines 198 to 200. Do this item first, or the walk records the same problem.
+  - `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`: the same line under option C of both items, `skills/delegating/SKILL.md` line 3, the `delegating` description. Option C here updates this description, and option C of that item splits each description into sentences of 25 words or fewer. The two branches must agree on its text.
 - **Recommendation:** C. It keeps both apps working, and each app change then edits one file.
 - **Action:** ask the user, because no option is clearly best until the user says whether Conductor stays in use: C keeps a route reference for each app, and D removes the Conductor one.
