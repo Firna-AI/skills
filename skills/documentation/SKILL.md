@@ -12,6 +12,11 @@ silent on a detail is not stale. When a change removes or renames anything,
 search `docs/`, `plans/`, and every `README.md` for its name; see the
 `git-commit` skill. Mockups have their own rules in the `mockups` skill.
 
+Pending behaviour is behaviour that a plan or a follow-up item records,
+and that an open milestone or follow-up item builds. A doc that states
+pending behaviour is not stale. When that milestone or item is complete,
+a difference that remains is stale.
+
 ## The home of each kind of content
 
 Each fact lives in one place. Other docs link to it.
@@ -87,8 +92,8 @@ update it with any new useful context in the same change.
 
 ## Docs (`docs/`)
 
-- Docs stay aligned with the behaviour of the implementation. Fix a doc
-  that contradicts the code in the same change.
+- Docs stay aligned with the behaviour of the implementation. Fix a stale
+  doc in the same change.
 - Docs are consistent with themselves: no conflicting statements.
 - Docs may be nested in multiple directories.
 - A gap in the requirements found during implementation is a decision
@@ -169,7 +174,8 @@ review.
 - When a bug reaches a review or production, check whether a requirement
   was missing or unclear. Propose the missing or clearer requirement as a
   decision with the other decisions of the task. After the user chooses the
-  requirement, update the doc in the same change as the fix.
+  requirement, update the doc as "Protocol docs change with the behaviour"
+  below says.
 
 ## Protocol docs change with the behaviour
 
@@ -177,8 +183,7 @@ Protocol docs describe the current requirements. They are not fixed rules.
 
 - A change that keeps the behaviour at the boundary needs no protocol doc
   change, however much the code changes.
-- A change to the behaviour changes a requirement. Update the protocol doc
-  in the same change.
+- A change to the behaviour changes a requirement.
 - A requirement change is a decision for the user. Propose it when the
   implementation finds that a requirement is wrong or worse than an
   alternative that you recommend. Propose it also when a requirement is
@@ -186,12 +191,20 @@ Protocol docs describe the current requirements. They are not fixed rules.
   `decisions-and-findings` skill, with the other decisions of the task. Do
   everything that does not depend on it first. Until the user answers,
   change neither the behaviour nor the doc.
+- After the user answers, update the protocol doc in the same change as
+  the behaviour. In a plan, the answer can come after the documentation
+  milestone, and a later milestone can build the change. Then update the
+  doc in the commit that records the answer, so that no reader depends on
+  the old requirement. Until that milestone is complete, the change is
+  pending behaviour. When the page can carry a status line, its status
+  line names the new behaviour and links that milestone. See "Status
+  lines" below.
 - A detail that a requirement settles but does not spell out is not a
   gap. Apply the decision test in the `decisions-and-findings` skill.
   Make and record the call as the test says.
 - When the code and a protocol doc disagree, do not assume that the doc is
   right. Decide on the merits which side is right, then change the other
-  side to match it.
+  side to match it. Pending behaviour is not such a disagreement.
 - Do not drop an option, rank it lower, or recommend a different option
   only because it conflicts with a protocol doc. Include the doc update in
   that option and in its effort.

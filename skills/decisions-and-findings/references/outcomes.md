@@ -121,11 +121,13 @@ reproduction names the source."
 These rules apply the decision test and the fix to some kinds of finding.
 A kind that is not in this list has no rule of its own.
 
-- Docs or spec drift: a doc that contradicts the changed code. Change the
-  side that is wrong. A protocol doc is not right by default, as the
-  `documentation` skill says. The wider fix for the class is already in
-  force, the `documentation` skill, so propose no other wider fix. The
-  doc side changes without the user only in these cases:
+- Docs or spec drift: a doc that contradicts the changed code. A doc that
+  states pending behaviour, as the `documentation` skill defines it, is
+  not drift. Change the side that is wrong. A protocol doc is not right
+  by default, as the `documentation` skill says. The wider fix for the
+  class is already in force, the `documentation` skill, so propose no
+  other wider fix. The doc side changes without the user only in these
+  cases:
   - The diff changes behaviour that a requirement states, and the plan
     records the user's decision for that change. The doc update is the
     named option. Without a recorded decision, the finding waits for the
@@ -203,7 +205,8 @@ When the agent may fix a finding, it decides when. The outcome is
   stored data format, or a public API or message that the diff adds.
 - The problem breaks a gate or a test, or the diff adds or changes a
   flaky test.
-- A doc contradicts the changed code.
+- A doc contradicts the changed code, and the difference is not pending
+  behaviour.
 
 Otherwise, the outcome is `fix now` when the fix is Small and stays in the
 files that the diff changes. A follow-up item for such a fix costs more
