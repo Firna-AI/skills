@@ -186,6 +186,12 @@ Protocol docs describe the current requirements. They are not fixed rules.
   `decisions-and-findings` skill, with the other decisions of the task. Do
   everything that does not depend on it first. Until the user answers,
   change neither the behaviour nor the doc.
+- A requirement change can come after the documentation milestone of a
+  plan. When a later milestone builds it, update the protocol doc in the
+  commit that records the user's answer. Do not wait for that milestone,
+  so that no reader depends on the old requirement. When the page can
+  carry a status line, its status line names the new behaviour and links
+  that milestone. See "Status lines" below.
 - A detail that a requirement settles but does not spell out is not a
   gap. Apply the decision test in the `decisions-and-findings` skill.
   Make and record the call as the test says.
