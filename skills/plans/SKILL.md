@@ -98,9 +98,8 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 - The documentation milestone does not freeze the protocol docs. A later
   milestone that keeps the behaviour needs no protocol doc change. A later
   milestone that changes a requirement proposes the change as a decision.
-  Update the protocol doc in the commit that records the user's answer,
-  not in the milestone that builds the change. The `documentation` skill
-  says when the page also gets a status line that links that milestone.
+  The `documentation` skill says when the protocol doc then changes, and
+  when its page gets a status line.
 - A mockup milestone holds only mockup work. No other milestone holds
   mockup work. Keep backend changes and UI implementation in separate
   milestones too. Mockups complete before UI implementation begins.

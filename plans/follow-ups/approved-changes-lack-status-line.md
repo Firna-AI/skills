@@ -1,0 +1,41 @@
+# Approved changes can lack a status line
+
+- **Severity:** Medium. **Effort:** Small. **Confidence:** High. **Harder later:** No.
+- **Kind:** Needs decision.
+- **Added:** 2026-12-04, from the branch `calummoore/skills-protocol-pages-state-recorded-d8m7`, review round 1, finding 1.
+- **Location:** `skills/documentation/SKILL.md:189-195`, the timing bullet of the section "Protocol docs change with the behaviour". `skills/documentation/SKILL.md:210-215`, the opening of the section "Status lines". `skills/documentation/SKILL.md:165-168` and `skills/plans/SKILL.md:91-97`, the rules of the documentation milestone. `skills/plans/SKILL.md:98-102`, the bullet "The documentation milestone does not freeze the protocol docs".
+- **Reason:** Options A and C override the status line permission that each repository sets in its `AGENTS.md`, and no user decision covers that change.
+
+- **Terms:**
+  - **Protocol doc:** a page under `docs/` of a product repository. It states the requirements and the decisions in force for one area.
+  - **Status line:** one line directly below the title of a page. It says which behaviour of the page is not built yet. It links the plan milestone or the follow-up item that builds that behaviour.
+  - **Status line permission:** the rule at `skills/documentation/SKILL.md:213-215`: "The repository `AGENTS.md` names the kinds of page that can carry a status line. Other pages carry none."
+  - **Documentation milestone:** the milestone of a plan that writes the requirements into the protocol docs before the milestones that build the code. The `plans` skill puts it first, or directly after the mockup milestone.
+  - **Design call:** a choice that an agent makes and records without the user, because the decision test of the `decisions-and-findings` skill does not send it to the user.
+- **Background:**
+  - On 2026-12-04 the user chose this option for the element inspection work of `mokly-ai/mokly`: "Extend the end-state rule to recorded calls. When the plan records a change of a requirement, the page states the new behaviour at once, with a status line that links the milestone that builds it. A change of a requirement still waits for the user's answer, as the `documentation` skill says."
+  - The end-state rule is a rule of the `AGENTS.md` of `mokly-ai/mokly`, section "Review focus": "a page describes the intended behaviour only, with the status line of the repository rules while that behaviour is not implemented." The protocol docs of that repository can carry a status line.
+  - The shared skills now apply that choice. The timing bullet at `skills/documentation/SKILL.md:189-195` updates the protocol doc in the commit that records the answer. It adds the status line only under a condition, at lines 193-195: "When the page can carry a status line, its status line names the new behaviour and links that milestone."
+  - That condition is a design call of 2026-12-04, made on the branch that added this item: "A repository whose pages carry no status line also updates the page at once, without a status line." Option B below keeps that call. Options A and C reverse it.
+  - Under the status line permission, a page can carry a status line only when the `AGENTS.md` of its repository names its kind.
+    - `mokly-ai/mokly`, `futex-ai/accounting`, and `futex-ai/sandbox` let protocol docs carry one. In `mokly-ai/mokly` the line is required. In the other two it is allowed.
+    - `Firna-AI/agent-runner`, `Firna-AI/conductive`, `mokly-ai/mokly-cloud`, and `futex-ai/ui` name no such page.
+    - The `AGENTS.md` template at `skills/agents-md/templates/AGENTS.md` names none.
+  - Commit `8010cc3` of this repository, of 2026-11-19, added the status line permission as a design call: "Each repository opts in through its AGENTS.md, so nothing changes in a repository without status lines."
+  - In a repository without the permission, the documentation milestone already puts behaviour on a protocol doc before the code has it, with no marker. No shared skill requires a status line for that behaviour.
+- **Problem:** In a repository without the permission, a protocol doc states a recorded change from the commit that records the answer, and nothing on the page says that the change is not built yet. Four of the seven repositories above, and the template, give no permission, so the condition at `skills/documentation/SKILL.md:193-195` adds no line there.
+- **Impact if no action:** A reader can depend on the new behaviour before the code has it. A reader can also take the page for a stale doc and undo the change, because three rules call a doc that contradicts the code stale and make no exception for behaviour that a status line names: `skills/documentation/SKILL.md:10`, `:90-91`, and `:199-201`. No option of this item changes those three rules. A plan can span more than one pull request, so an unmarked page can also reach `main`.
+- **Root question:** How does a protocol doc tell its readers which behaviour that it states is not built yet?
+- **Options:**
+  - **A.** Require the linked status line for a recorded change in every repository. Let a protocol doc carry it in this case, also when the `AGENTS.md` of the repository names no such page. Change the condition of the timing bullet. Cost: it overrides the permission for one case only. The behaviour that the documentation milestone writes ahead of the code stays unmarked. Effort: Small.
+  - **B.** Keep the current text, which is the design call above. The page states the change at once in every repository. It gets the status line only where the `AGENTS.md` of the repository gives the permission, as after the documentation milestone today. A repository that needs the marker adds the permission. Cost: in a repository without the permission, nothing on the page shows that the change is not built yet. Effort: Small.
+  - **C.** Require a status line on every protocol doc that states behaviour that is not built yet, in every repository. State this once in the section "Status lines" of `skills/documentation/SKILL.md`, so that the `AGENTS.md` of a repository names only the other kinds of page. The documentation milestone and a recorded change then both add the line. Remove the condition of the timing bullet. Cost: it overrides the permission for protocol docs, and it turns the "allowed" line of `futex-ai/accounting` and `futex-ai/sandbox` into a required line. From the documentation milestone on, each plan in a repository without the permission adds and removes such lines. Effort: Small.
+- **Left out:**
+  - Apply the new timing only to pages that can carry a status line. It breaks the user's choice of 2026-12-04, which moves the timing for each protocol doc.
+  - Allow a status line on every kind of page by default. C is better on every point for this goal, because a README or an architecture doc does not need the line for it.
+  - A status line rule in the `AGENTS.md` template. It reaches only new or migrated repositories, and C states the same rule once.
+  - A note beside the changed requirement. The content-home table at `skills/documentation/SKILL.md:30` gives behaviour that is not built yet one home: the status line.
+- **Wider fix:** C. It is a default that marks every behaviour that a protocol doc states before the code has it.
+- **Previous examples:** None found.
+- **Recommendation:** C. It is the only option that marks every behaviour that a protocol doc states before the code has it, also the behaviour of the documentation milestone.
+- **Action:** ask the user, because A and C override the status line permission that commit `8010cc3` gave each repository, and no user decision covers that change.

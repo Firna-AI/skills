@@ -169,7 +169,8 @@ review.
 - When a bug reaches a review or production, check whether a requirement
   was missing or unclear. Propose the missing or clearer requirement as a
   decision with the other decisions of the task. After the user chooses the
-  requirement, update the doc in the same change as the fix.
+  requirement, update the doc as "Protocol docs change with the behaviour"
+  below says.
 
 ## Protocol docs change with the behaviour
 
@@ -177,8 +178,7 @@ Protocol docs describe the current requirements. They are not fixed rules.
 
 - A change that keeps the behaviour at the boundary needs no protocol doc
   change, however much the code changes.
-- A change to the behaviour changes a requirement. Update the protocol doc
-  in the same change.
+- A change to the behaviour changes a requirement.
 - A requirement change is a decision for the user. Propose it when the
   implementation finds that a requirement is wrong or worse than an
   alternative that you recommend. Propose it also when a requirement is
@@ -186,12 +186,13 @@ Protocol docs describe the current requirements. They are not fixed rules.
   `decisions-and-findings` skill, with the other decisions of the task. Do
   everything that does not depend on it first. Until the user answers,
   change neither the behaviour nor the doc.
-- A requirement change can come after the documentation milestone of a
-  plan. When a later milestone builds it, update the protocol doc in the
-  commit that records the user's answer. Do not wait for that milestone,
-  so that no reader depends on the old requirement. When the page can
-  carry a status line, its status line names the new behaviour and links
-  that milestone. See "Status lines" below.
+- After the user answers, update the protocol doc in the same change as
+  the behaviour. In a plan, the answer can come after the documentation
+  milestone, and a later milestone can build the change. Then do not wait
+  for that milestone. Update the doc in the commit that records the
+  answer, so that no reader depends on the old requirement. When the page
+  can carry a status line, its status line names the new behaviour and
+  links that milestone. See "Status lines" below.
 - A detail that a requirement settles but does not spell out is not a
   gap. Apply the decision test in the `decisions-and-findings` skill.
   Make and record the call as the test says.
