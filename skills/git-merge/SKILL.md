@@ -62,6 +62,9 @@ undone changes, and deletions. Restore lost content before you push with
 `git commit --amend`, which keeps both parents, then review the merge again.
 After a push, use a follow-up commit.
 
+Before you push, manually check your branch's changed `docs/`, `plans/`, or
+`README.md` lines that name files in the first-parent diff.
+
 ## Justifying decisions
 
 Justify each intentional decision in the PR description and name every path
