@@ -34,6 +34,10 @@ Use these instead of elapsed-time assertions.
 - **Event order** for non-blocking behaviour. Assert that the fast response
   settles while the slow job is still pending, and check the response's
   result. Do not infer the order from a short time limit.
+- **Release order** for a wait that a signal releases. Before the release,
+  record an ordered event that shows that the work still waits. Then send
+  the signal, and assert that the completion comes after that event. Use
+  no timer.
 - **Fake clocks** for timeout durations. Install the fake clock before the
   request starts. Assert the request is still pending just before the
   boundary, advance to the boundary, and assert the documented timeout
@@ -65,8 +69,8 @@ when all of these hold:
    readiness, port or path reuse, async ordering, shared fixture state, or
    locale and platform differences.
 3. Make the test deterministic with the methods above: a fake clock, event
-   order, captured inputs, operation counts, an explicit readiness signal,
-   or isolated state.
+   order, release order, captured inputs, operation counts, an explicit
+   readiness signal, or isolated state.
 4. Keep every existing assertion.
 5. Add no retry, sleep, repeat, skip, quarantine, or longer time limit.
 
