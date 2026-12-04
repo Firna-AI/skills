@@ -72,6 +72,14 @@ covers time in tests, flaky tests, and slow tests, gates, and checks.
 - Otherwise the test can come after the code. Then break the code on
   purpose: revert the change, flip the condition, or return a default. See
   the test fail, then restore the code.
+- A wait holds work until a signal releases it. Also break each wait so
+  that it returns at once but still checks the signal. The release-order
+  method of
+  [references/deterministic-tests.md](references/deterministic-tests.md)
+  makes such a break fail.
+- For a guard with two or more conditions, remove each condition in turn
+  and see a case fail. Give each case that the guard refuses one cause, so
+  that no other check gives the same answer.
 - The failure must come from an assertion about the behaviour. A compile
   error, a missing import, or a panic in the setup does not count.
 - For a new function, first add its signature with a body that returns a
