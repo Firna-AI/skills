@@ -63,8 +63,10 @@ example `~/.futex/skills` in a cloud workspace. Read the copy under
   script changes the clone that holds it, as `update.sh` does, run it in a
   scratch clone under `.context/`.
 - Complete gate: the four steps of `.github/workflows/check.yml`, in this
-  order. CI runs them on each pull request and on each push to `main`. CI
-  stops at the first failed step. The gate takes under a minute. It needs
+  order. CI runs them on each pull request, on each push to `main`, and
+  on a manual dispatch. Prefer a CI run: push the branch, then run
+  `gh workflow run check.yml --ref <branch>`. CI stops at the first
+  failed step. Locally, the gate takes under a minute. It needs
   `shellcheck` and `jq`, and no network. The tests work in temporary
   directories and leave your own install alone.
   1. `scripts/check.sh` reports every error, not only the first.

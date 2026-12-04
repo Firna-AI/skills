@@ -64,8 +64,10 @@ Depends on: every other milestone
 
 <Summary.>
 
-- [ ] Run the targeted tests and the complete gate named in `AGENTS.md`.
+- [ ] Run the targeted tests named in `AGENTS.md`.
 - [ ] Commit with Conventional Commits and push the branch.
+- [ ] Run the complete gate named in `AGENTS.md` on the pushed commit,
+      in CI when CI can run it, as the `finish-work` skill says.
 - [ ] Review the complete local diff against `origin/main` with the
       `implementation-review` skill after the push. Report the findings,
       then apply the fix rule: fix the `fix now` findings, record

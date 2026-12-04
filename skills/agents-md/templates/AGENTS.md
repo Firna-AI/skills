@@ -52,6 +52,9 @@ skill at that moment instead of guessing the rule.
 - Smoke test: `<command>` <delete if none>
 - Complete gate: `<command>`. <How failures report, for example "A local
   run stops at the first failed suite.">
+- Complete gate in CI: `gh workflow run <workflow> --ref <branch>`
+  <delete if no CI workflow with a `workflow_dispatch` trigger runs the
+  gate>
 - Format: `<command>`
 - Generate types: `<command>` <delete if none>
 - Mockup check: `<command>` <delete if none>

@@ -46,17 +46,17 @@ message with the text of each `fix now` finding and the option to apply.
 ```sh
 git fetch origin <branch>
 git merge --no-ff origin/<branch>
-# run the merge audit and the complete gate first
+# run the merge audit first
 git push origin <primary-branch>
+# then run the complete gate on the pushed merge
 ```
 
 Merge the branch on the primary branch when its review is done, also
 when findings stay open. Merge it again after each fix round. Directly
 after each merge commit, run the merge audit from the `git-merge` skill.
-Run the complete gate from `AGENTS.md`, then push. With a pull request
-that is already open and whose CI runs the gate, push and let CI run
-it, as the `finish-work` skill says. Never open a pull request to make
-CI run the gate.
+Push, then run the complete gate from `AGENTS.md` on the pushed merge.
+Prefer a CI run, as the `finish-work` skill says. Never open a pull
+request to make CI run the gate.
 
 After the last merge, close the work item:
 

@@ -33,9 +33,10 @@ Steps:
 1. <the first step>
 2. <the next step>
 3. Add `Branch:` and your branch name to the TODO lines in your scope.
-   Tick the TODOs that you complete. Run the complete gate from
-   `AGENTS.md`.
-4. Commit with the `git-commit` skill and push your branch.
+   Tick the TODOs that you complete.
+4. Commit with the `git-commit` skill and push your branch. Then run
+   the complete gate from `AGENTS.md` on the pushed commit, as the
+   `finish-work` skill says.
 5. Open a pull request into `<primary-branch>` with
    `gh pr create --base <primary-branch>`.
 

@@ -5,10 +5,11 @@ description: Use before you say that work is complete or done, before you commit
 
 # Finish work
 
-Work is complete only when steps 1 to 8 below are done, in order. Step 9
-comes after the merge. The commands for each step come from the
-repository's `AGENTS.md` under `## Commands`. If a step cannot run, say so,
-name the blocker, and list the checks that did run.
+Work is complete only when steps 1 to 8 below are done, in order. One
+exception: the complete gate of step 2 can run after the commit and the
+push of step 4. Step 9 comes after the merge. The commands for each step
+come from the repository's `AGENTS.md` under `## Commands`. If a step
+cannot run, say so, name the blocker, and list the checks that did run.
 
 ## 1. During development
 
@@ -24,11 +25,21 @@ name the blocker, and list the checks that did run.
 
 ## 2. The complete gate
 
-- Run the complete gate locally once before you say work is complete.
-- Let CI run the gate only when the branch already has an open pull
-  request whose CI runs the complete gate on each push. Then push, and
-  let the CI runs of the last commit be the gate run, as step 7 says.
-  Run locally only the part of the gate that CI does not run.
+- The complete gate must pass once before you say work is complete.
+- Do not wait for the gate before a commit. A commit on a branch is
+  safe. Commit and push as step 4 says, then run the gate on the pushed
+  commit.
+- Prefer a CI run of the gate to a local run. CI is usually faster. Use
+  the first case that applies:
+  1. The branch has an open pull request whose CI runs the complete gate
+     on each push. Push, and let the CI runs of the last commit be the
+     gate run, as step 7 says.
+  2. A CI workflow that runs the complete gate has a `workflow_dispatch`
+     trigger on the default branch. Push, then start it on the branch
+     with `gh workflow run <workflow> --ref <branch>`. Watch it as step
+     7 says.
+  3. Otherwise, run the complete gate locally.
+- When CI runs the gate, run locally only the part that CI does not run.
 - Never open a pull request, also a draft, to make CI run the gate. The
   pull request opens at step 6, after the gate and the review.
 - A local run usually stops at the first failed suite. After a failure, fix
@@ -125,9 +136,10 @@ name the blocker, and list the checks that did run.
 ## 7. CI
 
 - Run `scripts/ci-wait.sh` in the background after each change that can
-  start CI. These changes are a push, the opening of the pull request, and
-  a change from draft to ready. The script waits for the CI runs of the
-  last commit and prints their results. Go on with the work while it runs.
+  start CI. These changes are a push, a workflow dispatch, the opening of
+  the pull request, and a change from draft to ready. The script waits
+  for the CI runs of the last commit and prints their results. Go on
+  with the work while it runs.
 - When the script exits with a status other than 0, act as
   [references/ci.md](references/ci.md) says.
 - Before the report, wait for the CI of the last such change.
@@ -173,9 +185,9 @@ the failure, as [references/ci.md](references/ci.md) says.
 - [ ] Targeted tests pass at 100%.
 - [ ] Each new asynchronous or browser test passed 10 of 10 runs.
 - [ ] Smoke test done for new features.
-- [ ] Complete gate passed once, locally or in the CI of a pull request
-      that was already open, or the blocker is explained. No pull request
-      opened only to run the gate.
+- [ ] Complete gate passed once, in CI when CI can run it, else locally,
+      or the blocker is explained. No pull request opened only to run
+      the gate.
 - [ ] Docs, protocol docs, mockups, READMEs, and plan updated in the same
       change.
 - [ ] Preservation audit clean: each deletion removes no functionality
