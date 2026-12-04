@@ -221,6 +221,10 @@ Apply these rules to a docs or spec finding:
 
 - A doc that is silent on how the code works is not a finding. Do not ask
   for a doc to be clarified or enhanced.
+- Pending behaviour is not a finding. The `documentation` skill defines
+  it: behaviour that a plan or a follow-up item records, and that an open
+  milestone or follow-up item builds. Check the code against it only when
+  the review scope holds that work.
 - When the code breaks a requirement and the diff did not intend a
   behaviour change, the finding is a product bug in the code.
 - The outcome rules say when a doc fix waits for the user, and when a new

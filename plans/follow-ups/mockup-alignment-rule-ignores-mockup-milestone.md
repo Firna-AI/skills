@@ -1,0 +1,35 @@
+# Mockup alignment rule ignores the mockup milestone
+
+- **Severity:** Low. **Effort:** Small. **Confidence:** Medium. **Harder later:** No.
+- **Kind:** Outside the scope.
+- **Added:** 2026-12-04, from the branch `calummoore/skills-protocol-pages-state-recorded-d8m7`, review round 2, the check of finding 3.
+- **Location:** `skills/mockups/SKILL.md:8-9`, the first sentence of the skill. `skills/mockups/SKILL.md:14-17`, the first bullet of the section "Design before implementation". `skills/documentation/SKILL.md:8-18`, the opening paragraphs, with the definition of pending behaviour at lines 15-18. `skills/finish-work/SKILL.md:51-56` and the checklist line at `skills/finish-work/SKILL.md:181`.
+- **Reason:** The branch that found it does not touch the `mockups` skill, and its task covers when a protocol doc changes, not mockups.
+
+- **Terms:**
+  - **Mockup milestone:** the first milestone of a plan that has mockup work. It updates or creates the mockups before any other milestone, as the `plans` skill says.
+  - **Stale:** the word of `skills/documentation/SKILL.md:10` for a part of the spec that contradicts the code: "A doc is stale when it contradicts the code." This item uses "stale" for a mockup in the same sense.
+  - **Pending behaviour:** the term of `skills/documentation/SKILL.md:15-18`: behaviour that a plan or a follow-up item records, and that an open milestone or follow-up item builds. A doc that states pending behaviour is not stale.
+- **Background:**
+  - `skills/mockups/SKILL.md:8-9` says: "Mockups are part of the spec and stay aligned with the implementation at all times."
+  - `skills/mockups/SKILL.md:14-17` says that work that needs design "updates an existing mockup or creates a new one first, before the implementation lands", and that the mockup milestone comes before every other milestone.
+  - So between the mockup milestone and the milestone that builds the screen, a mockup shows a screen that the code does not have yet. That is by design.
+  - `skills/documentation/SKILL.md:8-13` lists mockups as part of the spec. It says "Keep them aligned with the behaviour of the implementation in the same change" and defines stale for "a doc". Mockups live under `docs/mockups`, so a reader can take the definition of pending behaviour at lines 15-18 to cover a mockup, or not. No line says which.
+  - On 2026-12-04 that definition came in, so that a doc that is ahead of the code by plan is not stale. The review rules at `skills/implementation-review/references/review-prompt.md:224-227` and `skills/decisions-and-findings/references/outcomes.md:124-126` follow it. They sit in the rules for doc findings, and a review gives a mockup problem the category mockup.
+  - `skills/finish-work/SKILL.md:53-54` and its checklist line at `:181` say to update the mockups "in the same change".
+- **Problem:** The first sentence of the `mockups` skill calls a mockup that is ahead of the code by plan misaligned, and no rule says clearly that such a mockup is not stale.
+- **Impact if no action:** An agent can change a mockup back to the old screen before the milestone that builds the new screen, or a review can report the planned difference as a mockup finding. The blocked-option rule at `skills/decisions-and-findings/references/outcomes.md:64-66` sends each choice of "which side of a mockup and product mismatch is right" to the user, so the cost is mostly a needless question to the user. Nobody has seen this happen yet.
+- **Root question:** How does the `mockups` skill tell a mockup that leads the code by plan from a stale mockup?
+- **Options:**
+  - **A.** Change nothing. The section "Design before implementation" already says that the mockup comes first. Cost: the first sentence still says "at all times". Effort: Small.
+  - **B.** Let the definition at `skills/documentation/SKILL.md:15-18` cover a mockup too: a doc or a mockup that shows pending behaviour is not stale. In `skills/mockups/SKILL.md:8-9`, replace "at all times" with a pointer to that definition. Cost: the `documentation` skill then holds one rule for mockups, although its line 13 says that mockups have their own rules in the `mockups` skill. The review rules that use the definition then also cover a mockup. Effort: Small.
+  - **C.** Add a separate rule to the `mockups` skill only: a mockup that shows the work of an open milestone is not stale. Cost: one idea then has two homes, and the review rules for docs do not name it. Effort: Small.
+  - **D.** Mark each mockup that leads the code, as a status line marks a protocol doc. Cost: it adds a marker and a removal step for each mockup, and the plan already names the milestone that builds each screen. Effort: Medium.
+- **Left out:** A test of the skill text. The `testing` skill says that skills never get a test.
+- **Wider fix:** B. One definition then covers every part of the spec that is ahead of the code by plan.
+- **Previous examples:** None found.
+- **Related:**
+  - `plans/follow-ups/mockups-skill-names-only-two-product-ui-rules.md`, the same lines. Its location is `skills/mockups/SKILL.md` lines 8 to 10, and its option C replaces the second sentence. Option B here edits the first sentence. Fix both items in one branch, or merge `main` before the second.
+  - `plans/follow-ups/approved-changes-lack-status-line.md`, the same definition. That item asks how a protocol doc marks pending behaviour. Its answer can change `skills/documentation/SKILL.md:15-18` and decide whether D here follows the protocol doc rule.
+- **Recommendation:** B. It keeps one definition for docs and mockups, and the `mockups` skill points to it.
+- **Action:** fix after merge, apply B, because the branch that found it does not touch the `mockups` skill.

@@ -49,9 +49,11 @@ name the blocker, and list the checks that did run.
 ## 3. Keep the spec aligned
 
 - Docs, protocol docs, mockups, and every `README.md` are part of the spec.
-  Update them in the same change. A protocol doc changes only when a
-  requirement or a decision changes. A README changes when an entry point
-  or the public behaviour changes. See the `documentation` skill.
+  A protocol doc changes only when a requirement or a decision changes, at
+  the moment that the `documentation` skill gives. Update the other docs,
+  the mockups, and the READMEs in the same change. A README changes when
+  an entry point or the public behaviour changes. See the `documentation`
+  skill.
 - Tick completed plan TODOs and add discovered TODOs. See the `plans` skill.
 - When the change removes or renames anything, search `docs/`, `plans/`, and
   every `README.md` for its name and update live references. See the
@@ -176,8 +178,9 @@ the failure, as [references/ci.md](references/ci.md) says.
 - [ ] Complete gate passed once, locally or in the CI of a pull request
       that was already open, or the blocker is explained. No pull request
       opened only to run the gate.
-- [ ] Docs, protocol docs, mockups, READMEs, and plan updated in the same
-      change.
+- [ ] Docs, mockups, READMEs, and plan updated in the same change.
+      Protocol docs updated at the moment that the `documentation` skill
+      gives.
 - [ ] Preservation audit clean: each deletion removes no functionality
       under the `git-commit` skill, or the user approved it.
 - [ ] Committed with Conventional Commits and pushed; new files tracked.
