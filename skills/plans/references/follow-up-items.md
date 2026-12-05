@@ -31,8 +31,12 @@ understand it, decide, and do the work. After the merge, the reader may
 not have the plan, the review report, or the findings file.
 
 - Copy every fact that the work needs into the item: the cause, the
-  evidence, the requirement, and each decision that the work depends on.
-  Copy a failure text, a count, or a command. Do not point to it.
+  evidence, each decision that the work depends on, and each requirement
+  that no protocol doc states. Copy a failure text, a count, or a
+  command. Do not point to it.
+- Name each protocol rule that the work depends on by the path and the
+  heading of its section. Do not copy the rule as the requirement. The
+  rule on `main` is in force, also when the item quotes an older text.
 - Do not depend on a plan, a review report, a findings file, a file under
   `.context/`, a pull request, a chat, or another workspace.
 - When the source item has a **Screenshot**, give its sentence only.
@@ -80,6 +84,9 @@ items and this prompt:
 > 2. Each fact that the code at the branch head contradicts: a path, a
 >    line, a count, a name, or a command. Check each one.
 > 3. Each fact that you had to look up outside the item to do the work.
+>    A protocol section that the item names by its path and heading does
+>    not count. Report each protocol rule that the item gives without the
+>    path and the heading of its section.
 > 4. Each other follow-up item under `plans/follow-ups/` that shares a
 >    cause, a file, or a fix with this item and has no **Related** link.
 >
@@ -159,16 +166,16 @@ with a missing grade. Add the missing grade when you next edit the item.
 An item copies the decisions and the facts that its work needs, so that
 it stands alone. A later change can make such a copy wrong.
 
-- A change that replaces a decision, or edits a protocol section, also
-  updates each item that names that decision or section. An item names
-  a decision or a section in its **Location** or in its body. Make the
-  update in the same change.
-- To find these items, search `plans/follow-ups/` for the path and the
-  heading of each protocol section that the change edits. Also search for
-  the words of each decision that the change replaces: its subject and
-  its old choice.
+- A change that replaces a decision also updates each item that names
+  that decision. An item names a decision in its **Location** or in its
+  body. Make the update in the same change.
+- To find these items, search `plans/follow-ups/` for the words of each
+  decision that the change replaces: its subject and its old choice.
 - In each item that you find, correct each field that the change makes
   wrong. Give the new decision with its choice and its date.
+- A change that edits a protocol section does not search the items for
+  that section. The reader of an item uses the rule on `main`, as
+  "Working on an item" says.
 
 ## Working on an item
 
@@ -178,6 +185,10 @@ it stands alone. A later change can make such a copy wrong.
   `finish-work` skill says when a fix pull request starts.
 - When the user asks for the next item, or for more than one, take the
   items in the order of `scripts/follow-ups.sh`.
+- Before you work on an item, read on `main` each protocol section that
+  the item names or quotes. When the section and the item differ, follow
+  the section. Correct each field of the item that the difference makes
+  wrong.
 - The branch that fixes an item deletes its file. Name the item in the
   commit message.
 - The commit that closes an item, by deleting its file, also removes or
