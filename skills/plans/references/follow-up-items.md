@@ -36,7 +36,8 @@ not have the plan, the review report, or the findings file.
   command. Do not point to it.
 - Name each protocol rule that the work depends on by the path and the
   heading of its section. Do not copy the rule as the requirement. The
-  rule on `main` is in force, also when the item quotes an older text.
+  latest rule on `main` is in force, also when the item quotes an older
+  text.
 - Do not depend on a plan, a review report, a findings file, a file under
   `.context/`, a pull request, a chat, or another workspace.
 - When the source item has a **Screenshot**, give its sentence only.
@@ -185,10 +186,12 @@ it stands alone. A later change can make such a copy wrong.
   `finish-work` skill says when a fix pull request starts.
 - When the user asks for the next item, or for more than one, take the
   items in the order of `scripts/follow-ups.sh`.
-- Before you work on an item, read on `main` each protocol section that
-  the item names or quotes. When the section and the item differ, follow
-  the section. Correct each field of the item that the difference makes
-  wrong.
+- Before you work on an item or give it to the user, run
+  `git fetch origin main`. Then read each protocol section that the item
+  names or quotes from `origin/main`, not from the local `main`. When the
+  branch targets a primary branch, fetch and read that branch instead.
+  When the section and the item differ, follow the section. Correct each
+  field of the item that the difference makes wrong.
 - The branch that fixes an item deletes its file. Name the item in the
   commit message.
 - The commit that closes an item, by deleting its file, also removes or

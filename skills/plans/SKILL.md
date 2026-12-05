@@ -201,9 +201,10 @@ needs. Its layout is [templates/follow-up.md](templates/follow-up.md). Read
 [references/follow-up-items.md](references/follow-up-items.md) before you
 add, fix, or drop an item, or choose the next one. Read it also when a
 change replaces a decision. Such a change updates each item that names
-that decision. An item names each protocol rule by its section, and the
-rule on `main` is in force. Before the commit that adds or rewrites
-items, run the fresh check of new items that the reference gives.
+that decision. An item names each protocol rule by its section. The
+latest rule on `main` is in force: read it from `origin/main` after a
+fetch. Before the commit that adds or rewrites items, run the fresh check
+of new items that the reference gives.
 `scripts/follow-ups.sh` lists the open items, highest priority score first.
 
 ## Deleting the plan
