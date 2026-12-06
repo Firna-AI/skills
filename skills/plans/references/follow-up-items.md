@@ -23,6 +23,9 @@ layout.
   Update that item instead of adding a second one.
 - Commit the item in the branch that finds it, so that it merges with
   that branch. The pull request description lists it.
+- An item can build behaviour that a protocol doc states and the code
+  lacks. Then give that doc a status line that links the item, as the
+  `documentation` skill says.
 
 ## Writing an item
 
