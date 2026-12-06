@@ -92,14 +92,15 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   When the plan has no mockup work, the documentation milestone is
   Milestone 1. It updates the relevant documentation and protocol or spec
   docs so that they state the requirements and the decisions for the work
-  that follows. The plan itself holds the design: the approach, the
+  that follows. It gives a status line to each protocol doc that it writes
+  ahead of the code. The plan itself holds the design: the approach, the
   components, and the mechanics. See the `documentation` skill for what
-  belongs in a protocol doc.
+  belongs in a protocol doc and for the status line.
 - The documentation milestone does not freeze the protocol docs. A later
   milestone that keeps the behaviour needs no protocol doc change. A later
   milestone that changes a requirement proposes the change as a decision.
   The `documentation` skill says when the protocol doc then changes, and
-  when its page gets a status line.
+  what its status line says.
 - A mockup milestone holds only mockup work. No other milestone holds
   mockup work. Keep backend changes and UI implementation in separate
   milestones too. Mockups complete before UI implementation begins.

@@ -196,9 +196,8 @@ Protocol docs describe the current requirements. They are not fixed rules.
   milestone, and a later milestone can build the change. Then update the
   doc in the commit that records the answer, so that no reader depends on
   the old requirement. Until that milestone is complete, the change is
-  pending behaviour. When the page can carry a status line, its status
-  line names the new behaviour and links that milestone. See "Status
-  lines" below.
+  pending behaviour. The status line of the doc names the new behaviour
+  and links that milestone. See "Status lines" below.
 - A detail that a requirement settles but does not spell out is not a
   gap. Apply the decision test in the `decisions-and-findings` skill.
   Make and record the call as the test says.
@@ -216,10 +215,19 @@ Protocol docs describe the current requirements. They are not fixed rules.
 ## Status lines
 
 A status line is one line directly below the title of a page. It says
-which behaviour of the page is not built yet. The repository `AGENTS.md`
-names the kinds of page that can carry a status line. Other pages carry
-none.
+which behaviour of the page is not built yet. Every protocol doc that
+states pending behaviour starts with a status line, in every repository.
+The repository `AGENTS.md` names the other kinds of page that can carry
+a status line. Other pages carry none.
 
+- Add the line in the commit that makes a protocol doc state pending
+  behaviour. That commit can be:
+  - a commit of the documentation milestone of a plan,
+  - the commit that records a change of a requirement,
+  - the commit that adds a follow-up item to build behaviour that the
+    doc states.
+- When a page that has a status line gets more pending behaviour, add
+  that behaviour to the line.
 - Link the heading of the plan milestone, or the follow-up item, that
   owns the missing behaviour. Do not link the plan as a whole. The exact
   link lets the commit that ends the work find the line. When the line
