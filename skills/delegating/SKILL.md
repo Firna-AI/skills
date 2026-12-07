@@ -76,9 +76,16 @@ the command of each route.
 A block is a refusal, or a rejection that stays after one retry.
 Examples: a usage limit, an input limit, or a missing or revoked
 credential. A model id that the model list of your app does not give is
-not a block. The `models` skill says which model to use. When an
-action's model blocks a request, ask the user, with the refusal text
-verbatim. Only the user can override the action, for one task.
+not a block. The `models` skill says which model to use.
+
+When an action's model blocks a request, do not stop the work, and do
+not wait for the user. Send the same request at once to the closest
+model, at the same effort. The `models` skill says which model is
+closest. When that model blocks too, use the next closest. Ask the user
+only when every listed model blocks. The next request of the action
+tries the action's model first again. In the final report, give each
+switch: the action, the blocked model, the refusal text verbatim, and
+the model that ran the step.
 
 A blocked item stays in its workspace. Its next delegate gets the
 prompt and the diff so far. Do not rewrite the request to hide what it
@@ -86,9 +93,9 @@ does, and do not skip the step.
 
 | The record says | The answer |
 | --- | --- |
-| "Codex rejected the generated review prompt [...] so no review findings were emitted." | Split the review by area, or ask the user with the refusal text. A missing review is not a result. |
-| "retry this task when reviewer capacity resets." | Ask the user now, with the retry time. The review still runs before the merge. |
-| "the cloud Codex CLI is unauthenticated (HTTP 401), so no review findings were produced." | Ask the user now, with the error text. The review is the step. The tool is not. |
+| "Codex rejected the generated review prompt [...] so no review findings were emitted." | Run the review on the closest model now. A missing review is not a result. |
+| "retry this task when reviewer capacity resets." | Run the review on the closest model now. Do not wait for the reset. |
+| "the cloud Codex CLI is unauthenticated (HTTP 401), so no review findings were produced." | Run the review on the closest model now, and report the error text. The review is the step. The tool is not. |
 
 ## Subagents in one session
 
@@ -202,7 +209,8 @@ Codex and Claude sessions. One combined gate verified them.
 - [ ] Every parallel task passed the independence test.
 - [ ] Every prompt has the six fields, from Scope to Output.
 - [ ] Each workspace branch starts and merges from the primary branch.
-- [ ] Delegates ran their actions. A blocked step went to the user.
+- [ ] Delegates ran their actions. A blocked step ran on the closest
+      model, and the final report names the switch.
 - [ ] You ran the combined gate and closed each merged workspace.
 - [ ] The ledger and the reports are under `.context/`, not in the plan.
 - [ ] Open findings never block a workspace merge. They block dependent
