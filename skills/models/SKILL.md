@@ -37,11 +37,26 @@ name for `gpt-6.2-sol`, because it is another release. When no listed
 model has a close name, the table is stale. Tell the user. Then use the
 nearest model that the list gives.
 
+## Blocked models
+
+When the model of an action blocks a request, the `delegating` skill
+sends the request to the closest model. The closest model is the first
+listed model in this order that does not block:
+
+1. The same family and tier at another release, the newest first, such
+   as `gpt-6.1-sol` for `gpt-6.2-sol`.
+2. Another tier of the same family and release.
+3. The model of the other agent in the table, such as `opus-5-5-1m` for
+   `gpt-6.2-sol`, or `gpt-6.2-sol` for `opus-5-5-1m`.
+
+Keep the effort of the action.
+
 The user can override an action for one task in a message. Nothing else
-overrides the table.
+overrides the table, except a block for one request.
 
 ## Checklist
 
 - [ ] The delegation names an action from the table, not a model id.
+- [ ] A blocked request went to the closest model, not to the user.
 - [ ] The command or the Agent tool call passes the agent, the model, and
       the effort of that action.
