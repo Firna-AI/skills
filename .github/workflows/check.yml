@@ -11,7 +11,7 @@ permissions:
 jobs:
   skills:
     name: Validate skills
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     steps:
       - uses: actions/checkout@v4
       - name: Validate skill frontmatter, references, and scripts
