@@ -25,6 +25,8 @@ with examples and take precedence when the two differ in detail:
   change.
 - Add external dependencies with `cargo add` without a version. Add
   workspace internal crates manually with `dependency = { workspace = true }`.
+  Before you add, replace, or upgrade an external crate, or change its
+  features, read the `dependencies` skill.
 - Prefer `clap` for CLI parsing and `diesel` for database access.
 
 ## Architecture
