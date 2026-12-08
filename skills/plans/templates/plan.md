@@ -74,7 +74,8 @@ Depends on: every other milestone
 - [ ] Delete this plan when the `plans` skill says, under "Deleting the
       plan".
 - [ ] Open the pull request as the `finish-work` skill says. Its
-      description starts with the `Needs an answer before merge` section.
+      description into `main` starts with the `Needs an answer before
+      merge` section.
       It also gives the decisions and the design calls of this plan with
       their dates, a permalink to this plan, and the follow-up items that
       the change adds.
