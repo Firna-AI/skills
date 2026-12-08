@@ -22,7 +22,8 @@ layout.
   Fix the existing findings, or list them in a baseline that only
   shrinks, as the repository does for its other lints.
 - Add a dependency with `npm install` in its workspace package, so that
-  the manifest and the lockfile change together.
+  the manifest and the lockfile change together. Before you add, replace,
+  or upgrade a package, read the `dependencies` skill.
 
 ## Typing
 

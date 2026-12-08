@@ -33,8 +33,10 @@ below. A weak test cannot fail, was weakened or special-cased to pass, is
 over-mocked, or uses a hand-written fake store. A missing-test finding
 names the requirement or the defect that no test covers. It also names a
 code change that no existing test catches. Pay particular attention to
-<review focus> in that scope. Do not treat speculative or purely theoretical
-concerns as findings. Do not modify files or automatically fix findings.
+<review focus> in that scope. When the diff adds or changes an external
+dependency, check it against the record and the rules of the `dependencies`
+skill. Do not treat speculative or purely theoretical concerns as findings.
+Do not modify files or automatically fix findings.
 
 A leftover layer is code that keeps an old way working beside the new way
 of the diff. These are leftover layers:
