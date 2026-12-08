@@ -169,7 +169,7 @@ Codex and Claude sessions. One combined gate verified them.
    says. Wait for its pass. Never open a pull request to make CI run
    the gate. Each workspace ran the gate on its own tree only. The
    combined gate proves the milestone. Then start the milestones that
-   depend on it, unless step 6 blocks one.
+   depend on it.
 
    | The record says | The answer |
    | --- | --- |
@@ -183,16 +183,20 @@ Codex and Claude sessions. One combined gate verified them.
    that the user agrees to abandon.
 4. Merge `main` into the primary branch before each delegation batch,
    before each branch merge, and before the final pull request.
-5. An open finding never blocks the merge of a workspace branch. Record
-   each finding that the fix rounds leave open as a follow-up item, as the
-   `plans` skill says. Fix it after the user answers, on a route from
-   "Routes and blocks". A branch that waits diverges. Its conflicts grow.
-6. A High or Medium finding blocks only the work that depends on the
-   affected code or contract. A Low finding never blocks. Every open
-   finding closes before the final pull request merges, unless the user
-   moves it to the post-merge follow-up section.
-7. Ask the user at once for a blocking decision, and stop the dependent
-   work until the answer comes. Blocking decisions are:
+5. An open item holds only the merge into `main`. A merge into any other
+   branch never waits for an open item, for example the merge of a
+   workspace branch into the primary branch. Record each finding that
+   the fix rounds leave open as a follow-up item, as the `plans` skill
+   says. Fix it after the user answers, on a route from "Routes and
+   blocks". A branch that waits diverges. Its conflicts grow.
+6. An open item does not stop other work, also work that depends on the
+   affected code or contract. Start the dependent milestones. Do not
+   apply an option of an open decision before the user answers, as the
+   always-on rules say. The final pull request opens with its open items
+   listed first, as the `finish-work` skill says. The user decides
+   whether it merges into `main` with them open.
+7. Ask the user at once for an urgent decision. Do not keep it for the
+   next batch boundary. Urgent decisions are:
    - a deletion against `origin/main`,
    - a requirement change in a protocol doc,
    - an irreversible or outward-facing action,
@@ -213,5 +217,5 @@ Codex and Claude sessions. One combined gate verified them.
       model, and the final report names the switch.
 - [ ] You ran the combined gate and closed each merged workspace.
 - [ ] The ledger and the reports are under `.context/`, not in the plan.
-- [ ] Open findings never block a workspace merge. They block dependent
-      work only and close before the final pull request.
+- [ ] Open items held no merge into a branch other than `main`, and no
+      dependent milestone. The final pull request lists them first.
