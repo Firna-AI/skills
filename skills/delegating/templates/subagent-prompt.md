@@ -31,6 +31,8 @@ Constraints:
   `git-commit` skill. Do not push.>
 - Do not increase a timeout, add a retry, or skip a test.
 - Do not change <production code | the tests>.
+- <Do not change <what item N affects> while item N waits for the user.
+  Apply none of its options.>
 - When the fix needs a change outside the scope, stop and report it.
 
 Output:

@@ -183,18 +183,20 @@ Codex and Claude sessions. One combined gate verified them.
    that the user agrees to abandon.
 4. Merge `main` into the primary branch before each delegation batch,
    before each branch merge, and before the final pull request.
-5. An open item holds only the merge into `main`. A merge into any other
-   branch never waits for an open item, for example the merge of a
-   workspace branch into the primary branch. Record each finding that
+5. A merge into a branch other than `main` never waits for an open item,
+   for example the merge of a workspace branch into the primary branch.
+   The `finish-work` skill says which items hold the merge into `main`.
+   Record each finding that
    the fix rounds leave open as a follow-up item, as the `plans` skill
    says. Fix it after the user answers, on a route from "Routes and
    blocks". A branch that waits diverges. Its conflicts grow.
 6. An open item does not stop other work, also work that depends on the
-   affected code or contract. Start the dependent milestones. Do not
-   apply an option of an open decision before the user answers, as the
-   always-on rules say. The final pull request opens with its open items
-   listed first, as the `finish-work` skill says. The user decides
-   whether it merges into `main` with them open.
+   affected code or contract. Start the dependent milestones. Build them
+   on the current code. Apply no option of an open item, and change
+   nothing that the item affects, as the always-on rules say. Only that
+   work waits for the answer. In the prompt of the dependent work, list
+   under Constraints each open item that the work builds on and what it
+   affects. This step is the only text of this rule.
 7. Ask the user at once for an urgent decision. Do not keep it for the
    next batch boundary. Urgent decisions are:
    - a deletion against `origin/main`,
@@ -218,4 +220,5 @@ Codex and Claude sessions. One combined gate verified them.
 - [ ] You ran the combined gate and closed each merged workspace.
 - [ ] The ledger and the reports are under `.context/`, not in the plan.
 - [ ] Open items held no merge into a branch other than `main`, and no
-      dependent milestone. The final pull request lists them first.
+      dependent milestone. Each prompt of dependent work lists them under
+      Constraints.

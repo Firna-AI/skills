@@ -113,15 +113,21 @@ name the blocker, and list the checks that did run.
   the user asks for it. Do not ask for permission to open it. Open it
   ready for review, not as a draft. An item that waits for the user does
   not hold the pull request. An item waits for the user when its outcome
-  is `ask the user`.
+  is `ask the user`. The claim pull request of a CI fix is the only
+  draft, as [references/ci.md](references/ci.md) says.
 - An item that waits for the user and is about the change holds only the
-  merge into `main`. Do not merge into `main` while such an item waits.
-  The user can merge with it open. Then it stays a follow-up item.
+  merge into `main`. An item is about the change when it is a finding of
+  the review of this change, or when its recommended option changes the
+  diff of this pull request. Do not merge into `main` while such an item
+  waits. The user can merge with it open. Then it stays a follow-up item.
+  This bullet is the only text of this rule. The other skills point here.
 - A merge into any other branch never waits for an item, as the
   `delegating` skill says.
 - Write the title and the description with the `git-commit` skill. The
-  description starts with each item that waits for the user, under the
-  heading `Needs an answer before merge`. The description also lists
+  description starts with each item that is about the change and waits
+  for the user, under the heading `Needs an answer before merge`. Other
+  waiting items go under **Open** in the report, not in that section.
+  The description also lists
   each follow-up item that the change adds, so that the user can bring
   one back into the branch before the merge.
 
@@ -196,7 +202,7 @@ the failure, as [references/ci.md](references/ci.md) says.
       follow-up items.
 - [ ] Pull request opened ready, without a request, once the
       implementation was complete, also while items waited for the user.
-      Its description starts with the items that wait.
+      Its description starts with the waiting items about the change.
 - [ ] CI watched to its end after the last change that can start CI. Each
       failure fixed in the branch, given to a fix pull request, or
       reported.
