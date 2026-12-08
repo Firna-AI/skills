@@ -197,10 +197,10 @@ Codex and Claude sessions. One combined gate verified them.
    - A `fix now` finding changes an interface that the dependent
      milestone uses, such as an API, a type, a schema, or a message.
      Start that milestone after the fix round merges.
-   - Work that applies an option of an open item waits for the answer,
-     as the always-on rules say.
-   - Work that changes what an open item affects waits for the answer,
-     as the always-on rules say.
+   - Work that applies an option of an open item waits for the user's
+     answer. Do not apply an option as an interim step.
+   - Work that changes what an open item affects waits for the user's
+     answer.
    In the prompt of the dependent milestone, list under Constraints each
    open item and each running fix that the work builds on, with what it
    affects.
@@ -214,8 +214,9 @@ Codex and Claude sessions. One combined gate verified them.
    Send the other decisions in one numbered message at the next batch
    boundary, in the layout of the `decisions-and-findings` skill.
    Continue the independent work meanwhile. An unanswered decision stays
-   open, as the always-on rules say. The `decisions-and-findings` skill
-   says which findings you fix without the user.
+   open. Silence is not approval, so apply none of its options. The
+   `decisions-and-findings` skill says which findings you fix without
+   the user.
 
 ## Checklist
 
