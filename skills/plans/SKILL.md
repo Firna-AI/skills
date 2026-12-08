@@ -11,18 +11,20 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 
 ## Creating a plan
 
-- Write the code of a change only after the user approves its plan.
-- Create a plan only with the user's consent, and only after the relevant
-  spec or protocol docs give enough context to plan the work safely. A
-  request for the change gives that consent. The user's choice of its
-  approach in a brainstorm also gives it. Do not ask for consent in
-  either case.
+- The plan is your tool to track your work. The user does not approve
+  it. Do not ask for approval of the plan. Do not stop to report it.
+- Change the live content of the plan freely as you learn: the design,
+  the milestones, and the TODOs. A change to the plan needs no approval.
+- Start when you have enough context. Enough context is the request,
+  the answers to the first design decisions, and the relevant spec or
+  protocol docs. Then write the plan and start the implementation at
+  once. Do not ask for permission to plan or to start.
 - When no user message or recorded decision chooses the approach of the
   change, brainstorm first with the `brainstorming` skill. The plan starts
   from the approach that the brainstorm chose.
-- A new plan is a plan-only change. Write the plan. Run the options check
-  over its decisions, as the section below says. Commit it. Push the
-  branch. Then report, as the `finish-work` skill says.
+- Commit the plan with the work of the first milestone. Do not commit a
+  new plan alone to report it. When an open decision blocks all milestone
+  work, commit and push the plan with its open decisions.
 - The status paragraph names the branch and says that no pull request
   exists yet. Do not open a pull request to fill the status paragraph.
   The pull request opens when the implementation is complete, or when
@@ -49,6 +51,12 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 
 ## Decisions
 
+- A design decision can come up during the implementation too. Record
+  it in the plan when you find it. Do the work that the answer does not
+  affect. Then ask, and wait for the answer before you build what it
+  affects.
+- Ask only when the decision test of the `decisions-and-findings` skill
+  makes the choice a decision. Make every other choice a design call.
 - Write each decision in the layout of the `decisions-and-findings`
   skill. Its options rule applies: write the root question, widen and
   narrow the approaches, and name each assumption that all options share.
@@ -168,7 +176,7 @@ new way into the old way, so that a consumer can stay as it is.
 
 ## Implementing a plan
 
-When the plan is approved, the orchestrator session of the workspace
+When the plan is written, the orchestrator session of the workspace
 implements all milestones by delegation. The `models` skill defines each
 action. The `delegating` skill gives its route.
 
@@ -226,7 +234,7 @@ plan that is already on `main` without the user's approval.
   of the branch, beside its findings file. The `implementation-review`
   skill gives the folder.
 - A plan keeps only its summary, replaced ways, milestones, TODOs,
-  contracts, decisions, design calls, user approvals, and short review
+  contracts, decisions, design calls, user answers, and short review
   summaries. Agents read the whole plan, so logs in a plan slow every
   session.
 
