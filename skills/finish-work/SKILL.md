@@ -116,9 +116,9 @@ name the blocker, and list the checks that did run.
   is `ask the user`. The claim pull request of a CI fix is the only
   draft, as [references/ci.md](references/ci.md) says.
 - An item that waits for the user and is about the change holds only the
-  merge into `main`. An item is about the change when it is a finding of
-  the review of this change, or when its recommended option changes the
-  diff of this pull request. Do not merge into `main` while such an item
+  merge into `main`. A finding of the review of this change is about the
+  change. Another item is about the change when one of its options
+  changes the diff of this pull request. Do not merge into `main` while such an item
   waits. The user can merge with it open. Then it stays a follow-up item.
   This bullet is the only text of this rule. The other skills point here.
 - A merge into any other branch never waits for an item, as the

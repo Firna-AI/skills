@@ -144,9 +144,9 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 - Record each open or deferred finding, each blocked or split-off
   wider fix, and each problem outside the review scope as a follow-up
   item, not as a line in the plan. The section "Follow-up items" says how.
-- An open finding holds no work. The `finish-work` skill says which items
-  hold the merge into `main`. The `delegating` skill says which work goes
-  on.
+- The `finish-work` skill says which open findings hold the merge into
+  `main`. The `delegating` skill says which work goes on and which work
+  waits.
 
 ## Replacing an old way
 
