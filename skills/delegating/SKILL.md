@@ -186,17 +186,18 @@ Codex and Claude sessions. One combined gate verified them.
 5. A merge into a branch other than `main` never waits for an open item,
    for example the merge of a workspace branch into the primary branch.
    The `finish-work` skill says which items hold the merge into `main`.
-   Record each finding that
-   the fix rounds leave open as a follow-up item, as the `plans` skill
-   says. Fix it after the user answers, on a route from "Routes and
-   blocks". A branch that waits diverges. Its conflicts grow.
-6. An open item does not stop other work, also work that depends on the
-   affected code or contract. Start the dependent milestones. Build them
-   on the current code. Apply no option of an open item, and change
-   nothing that the item affects, as the always-on rules say. Only that
-   work waits for the answer. In the prompt of the dependent work, list
-   under Constraints each open item that the work builds on and what it
-   affects. This step is the only text of this rule.
+   Record each finding that the fix rounds leave open as a follow-up
+   item, as the `plans` skill says. Fix it after the user answers, on a
+   route from "Routes and blocks". A branch that waits diverges. Its
+   conflicts grow.
+6. Start each dependent milestone, also when an open item is about the
+   code or the contract that it builds on. Build it on the code as it is
+   now. Only two kinds of work wait for the user's answer, as the
+   always-on rules say:
+   - work that applies an option of the open item,
+   - work that changes what the open item affects.
+   In the prompt of the dependent milestone, list each such open item
+   under Constraints, with what it affects.
 7. Ask the user at once for an urgent decision. Do not keep it for the
    next batch boundary. Urgent decisions are:
    - a deletion against `origin/main`,
