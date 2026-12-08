@@ -99,9 +99,10 @@ Some stages run only in some cases:
   the approach.
 - The mockup milestone runs only when the plan changes something that a
   mockup shows. Without it, the docs milestone is Milestone 1.
-- The code of a change waits until the user approves its plan. A change
-  without code, such as a docs-only change, can go without a plan. It then
-  has no plan stage and no milestones.
+- The plan is the agent's tool to track its work. The user does not
+  approve it. The agent writes it and starts the implementation at once.
+  A change without code, such as a docs-only change, can go without a
+  plan. It then has no plan stage and no milestones.
 - The CI stage runs after each push that starts CI. The first CI run often
   starts when the pull request opens.
 
