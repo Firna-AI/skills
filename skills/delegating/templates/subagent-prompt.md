@@ -33,6 +33,8 @@ Constraints:
 - Do not change <production code | the tests>.
 - <Do not change <what item N affects> while item N waits for the user.
   Apply none of its options.>
+- <Do not change <the code of finding N>. Its fix runs in another
+  workspace.>
 - When the fix needs a change outside the scope, stop and report it.
 
 Output:

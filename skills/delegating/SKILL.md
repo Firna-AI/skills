@@ -190,14 +190,20 @@ Codex and Claude sessions. One combined gate verified them.
    item, as the `plans` skill says. Fix it after the user answers, on a
    route from "Routes and blocks". A branch that waits diverges. Its
    conflicts grow.
-6. Start each dependent milestone, also when an open item is about the
-   code or the contract that it builds on. Build it on the code as it is
-   now. Only two kinds of work wait for the user's answer, as the
-   always-on rules say:
-   - work that applies an option of the open item,
-   - work that changes what the open item affects.
-   In the prompt of the dependent milestone, list each such open item
-   under Constraints, with what it affects.
+6. Start each dependent milestone at the first merge of the milestones
+   that it depends on. Do not wait for their fix rounds or for the
+   answers to open items. Build it on the code as it is now. Only these
+   cases wait:
+   - A `fix now` finding changes an interface that the dependent
+     milestone uses, such as an API, a type, a schema, or a message.
+     Start that milestone after the fix round merges.
+   - Work that applies an option of an open item waits for the answer,
+     as the always-on rules say.
+   - Work that changes what an open item affects waits for the answer,
+     as the always-on rules say.
+   In the prompt of the dependent milestone, list under Constraints each
+   open item and each running fix that the work builds on, with what it
+   affects.
 7. Ask the user at once for an urgent decision. Do not keep it for the
    next batch boundary. Urgent decisions are:
    - a deletion against `origin/main`,
@@ -220,6 +226,7 @@ Codex and Claude sessions. One combined gate verified them.
       model, and the final report names the switch.
 - [ ] You ran the combined gate and closed each merged workspace.
 - [ ] The ledger and the reports are under `.context/`, not in the plan.
-- [ ] Open items held no merge into a branch other than `main`, and no
-      dependent milestone. Each prompt of dependent work lists them under
-      Constraints.
+- [ ] Open items held no merge into a branch other than `main`. Each
+      dependent milestone started at the first merge of its dependencies,
+      unless a `fix now` finding changed an interface that it uses. Its
+      prompt lists the open items and the running fixes under Constraints.

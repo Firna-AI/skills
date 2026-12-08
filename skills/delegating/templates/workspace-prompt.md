@@ -47,6 +47,8 @@ Constraints:
 - <Do not change the protocol docs. | Do not add a dependency.>
 - <Do not change <what item N affects> while item N waits for the user.
   Apply none of its options.>
+- <Do not change <the code of finding N>. Its fix runs in another
+  workspace.>
 - When the work needs a change outside the scope, stop and report it.
 
 Output, in your final message:
