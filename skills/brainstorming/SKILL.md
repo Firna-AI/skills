@@ -92,7 +92,7 @@ way. Then write one message with every item, in the layout of the
    kept approaches. Give the earlier work from step 1 under
    **Previous examples**.
 6. The final report. **Changed** says that the repository did not change.
-   **Decisions** lists the design calls. Do not ask for consent to the
+   **Decisions** lists the design calls. Do not ask for approval of the
    plan or the change.
 
 Ask about the goal as an item only when a wrong guess changes the
@@ -138,4 +138,4 @@ recommended approach.
       is a design call in the final report.
 - [ ] Nothing in the repository changed.
 - [ ] The plan or the change started only after the user chose the
-      approach. No message asked for consent to it.
+      approach. No message asked for approval of it.

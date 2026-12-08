@@ -135,10 +135,10 @@ a command list. Hand-written reference drifts on every addition.
 ## Protocol docs (`docs/protocol`), the specs
 
 A protocol doc holds the requirements and the decisions in force for one
-area. A human reviews it before implementation starts. The post-push review
-checks the behaviour of the code against it. Every change to a protocol doc
-is therefore a change to a requirement or to a decision, and is worth a
-review.
+area. Each requirement in it comes from the user's request or a user
+decision. The post-push review checks the behaviour of the code against
+it. Every change to a protocol doc is therefore a change to a requirement
+or to a decision, and is worth a review.
 
 - A requirement states observable behaviour at a boundary: an interface, a
   wire format, a state transition, an error, a limit, or what a user sees.

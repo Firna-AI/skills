@@ -42,8 +42,9 @@ name the blocker, and list the checks that did run.
 - A flaky test that the diff adds or changes may be fixed without asking
   only under the flaky-test rule of the `testing` skill.
 - Documentation-only or plan-only changes do not require the gate.
-  Validate the changed Markdown and review the diff instead. For a plan with a new decision, run the options check over it,
-  as the `plans` skill says.
+  Validate the changed Markdown and review the diff instead. For a plan
+  with a new decision, run the options check over it, as the `plans`
+  skill says.
 
 ## 3. Keep the spec aligned
 

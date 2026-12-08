@@ -12,18 +12,19 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 ## Creating a plan
 
 - The plan is your tool to track your work. The user does not approve
-  it. Do not ask for approval of the plan, and do not stop to report it.
+  it. Do not ask for approval of the plan. Do not stop to report it.
 - Change the live content of the plan freely as you learn: the design,
   the milestones, and the TODOs. A change to the plan needs no approval.
-- Start when you have enough context: the request, the answers to the
-  first design decisions, and the relevant spec or protocol docs. Then
-  write the plan and start the implementation at once. Do not ask for
-  permission to plan or to start.
+- Start when you have enough context. Enough context is the request,
+  the answers to the first design decisions, and the relevant spec or
+  protocol docs. Then write the plan and start the implementation at
+  once. Do not ask for permission to plan or to start.
 - When no user message or recorded decision chooses the approach of the
   change, brainstorm first with the `brainstorming` skill. The plan starts
   from the approach that the brainstorm chose.
 - Commit the plan with the work of the first milestone. Do not commit a
-  new plan alone to report it.
+  new plan alone to report it. When an open decision blocks all milestone
+  work, commit and push the plan with its open decisions.
 - The status paragraph names the branch and says that no pull request
   exists yet. Do not open a pull request to fill the status paragraph.
   The pull request opens when the implementation is complete and no
@@ -51,13 +52,12 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 
 ## Decisions
 
-- Ask a design decision when you find it, also during the
-  implementation. Ask only when the decision test of the
-  `decisions-and-findings` skill says so: the request does not settle
-  the choice, or no option is clearly best. Make every other choice a
-  design call.
-- Before you ask, do the work that the answer does not affect. Do not
-  build what the answer affects until the user answers.
+- A design decision can come up during the implementation too. Record
+  it in the plan when you find it. Do the work that the answer does not
+  affect. Then ask, and wait for the answer before you build what it
+  affects.
+- Ask only when the decision test of the `decisions-and-findings` skill
+  makes the choice a decision. Make every other choice a design call.
 - Write each decision in the layout of the `decisions-and-findings`
   skill. Its options rule applies: write the root question, widen and
   narrow the approaches, and name each assumption that all options share.
