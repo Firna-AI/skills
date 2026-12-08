@@ -17,23 +17,23 @@ else does. The `delegating` skill says where and how each action runs.
 | --- | --- | --- | --- | --- |
 | `brainstorming` | claude | `opus-5-5-1m` | `max` | Goal reviews, design options, and candidate changes before a plan exists. |
 | `default orchestrator` | claude | `opus-5-5-1m` | `max` | The session that manages a workspace. It plans, delegates the milestones, checks the delegated work, and reports. |
-| `non-ui implementor` | codex | `gpt-6.2-sol` | `max` | Code that is not UI: backend, scripts, tests, and tooling. |
-| `ui implementor` | claude | `opus-5-5-1m` | `max` | Screens, components, styles, and mockups. |
-| `docs implementor` | claude | `opus-5-5-1m` | `max` | Internal docs, for the team: protocol docs, architecture docs, READMEs, and plans. |
-| `external docs implementor` | codex | `gpt-6.2-sol` | `max` | External docs, for readers outside the team: user guides, API guides, help articles, and release notes. |
-| `merge-conflict resolver` | codex | `gpt-6.2-sol` | `max` | The conflict resolution of a merge or a rebase, path by path, as the `git-merge` skill says. |
-| `first-pass review agent` | codex | `gpt-6.2-sol` | `max` | The implementation review and plan reviews. |
+| `non-ui implementor` | claude | `opus-5-5-1m` | `max` | Code that is not UI: backend, scripts, tests, and tooling. |
+| `ui implementor` | claude | `opus-5-5-1m` | `high` | Screens, components, styles, and mockups. |
+| `docs implementor` | claude | `opus-5-5-1m` | `high` | Internal docs, for the team: protocol docs, architecture docs, READMEs, and plans. |
+| `external docs implementor` | claude | `opus-5-5-1m` | `high` | External docs, for readers outside the team: user guides, API guides, help articles, and release notes. |
+| `merge-conflict resolver` | claude | `opus-5-5-1m` | `high` | The conflict resolution of a merge or a rebase, path by path, as the `git-merge` skill says. |
+| `first-pass review agent` | claude | `sonnet-5-5` | `max` | The implementation review and plan reviews. |
 | `second-pass review agent` | claude | `opus-5-5-1m` | `max` | The finding checks of a review, the options check of plan decisions, and investigations of a decision or a finding. |
 
-Every action runs at the `max` effort. Take each model id from the model
+Run each action at the effort of its row. Take each model id from the model
 list of your app, for example `conductor model` or
 `conductive models list`. An app can name a model a little differently
 from this table, for example `claude-opus-5-5` for `opus-5-5-1m`. Then
 use the listed model with the closest name. A close name has the same
-family, release, and tier, such as `gpt`, `6.2`, and `sol`. Only a
+family, release, and tier, such as `claude`, `5-5`, and `sonnet`. Only a
 vendor prefix, a context-size suffix, or a separator can differ. The
-label in the list can confirm the release. `gpt-6.1-sol` is not a close
-name for `gpt-6.2-sol`, because it is another release. When no listed
+label in the list can confirm the release. `sonnet-5-4` is not a close
+name for `sonnet-5-5`, because it is another release. When no listed
 model has a close name, the table is stale. Tell the user. Then use the
 nearest model that the list gives.
 
@@ -44,10 +44,11 @@ sends the request to the closest model. The closest model is the first
 listed model in this order that does not block:
 
 1. The same family and tier at another release, the newest first, such
-   as `gpt-6.1-sol` for `gpt-6.2-sol`.
-2. Another tier of the same family and release.
-3. The model of the other agent in the table, such as `opus-5-5-1m` for
-   `gpt-6.2-sol`, or `gpt-6.2-sol` for `opus-5-5-1m`.
+   as `sonnet-5-4` for `sonnet-5-5`.
+2. Another tier of the same family and release, such as `opus-5-5-1m`
+   for `sonnet-5-5`, or `sonnet-5-5` for `opus-5-5-1m`.
+3. The newest model of another agent in the model list, such as
+   `gpt-6.2-sol` for `opus-5-5-1m`.
 
 Keep the effort of the action.
 
