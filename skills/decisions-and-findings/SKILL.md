@@ -161,7 +161,7 @@ the same branch.
   - **<Term>:** <One sentence: what it is, and where it lives when that helps the reader find it.>
 - **Background:** <Two to five sentences: what the feature does and where it is. Use plain words and defined terms only.>
 - **Problem:** <One to three sentences that say what is wrong. Use plain words and defined terms only.>
-- **Picture:** <For each finding given in full. A design question may leave it out. One sentence: what the picture shows and what the mark marks. In a message, then the picture as an inline image and as a file link. In a saved file, then its path as text. Or `None, because <the blocker>`.>
+- **Picture:** <For each finding given in full. A design question may leave it out. One sentence: what the picture shows and what the mark marks. In a message, then the picture as an inline image and as a file link. In a saved file, then its path and commit as text. Or `None, because <the blocker>`.>
 - **Impact if no action:** <One or two sentences.>
 - **Root question:** <One question in the words of the goal, not of the current mechanism. The options answer it.>
 - **Options:**

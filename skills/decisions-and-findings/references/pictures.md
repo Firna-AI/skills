@@ -13,8 +13,11 @@ A picture has one of two kinds:
 ## When to give one
 
 - Give the **Picture** field for each finding that a message gives in
-  full to the user. A finding in one line, such as under **Fixed** or
-  **Open** in a final report, needs no picture.
+  full to the user.
+- A finding in one line needs no picture. Examples are the lines under
+  **Fixed** and **Open** in a final report.
+- A finding that a check removed needs no picture. Its problem is not
+  real, so a mark would show a false problem.
 - A design question may have a picture. It does not need one.
 - A problem shows on a screen when a person who opens the screen in one
   state can see it. Examples are a layout, a colour, an overlap, a wrong
@@ -27,13 +30,16 @@ A picture has one of two kinds:
   gets an illustration. A doc problem shows on a screen only when the
   rendered page shows it and the source does not. Examples are a broken
   list, table, link, or image.
-- When the fix of a screen problem is committed, give a before-and-after
-  screenshot. Put the screen before the fix and after it side by side,
-  and label each half. Give it also when the fix only stops an action.
+- A fixed finding gets a before-and-after picture. A fixed finding has a
+  committed fix in its record. Give the picture also when the fix only
+  stops an action.
+  - The before half shows the commit before the first fix commit.
+  - The after half shows the last fix commit.
+  - Label each half with its word and its commit.
 - When you cannot take a screenshot of a screen problem, give an
-  illustration of the screen. Add one sentence that names the blocker,
-  such as no browser in the session or a screen that needs data that the
-  session does not have.
+  illustration of the screen. Add one sentence that names the blocker.
+  Examples are no browser in the session, or a screen that needs data
+  that the session does not have.
 - When you can make no picture, write
   `**Picture:** None, because <the blocker>.` Then name the finding under
   **Checks** in the final report, as the "Final report" section of the
@@ -46,16 +52,19 @@ A picture has one of two kinds:
   pictures. The reviewer gives a **Picture** line for each finding. For a
   screen problem, the line names the screen, the state, and what to mark.
   For another problem, the line says what the illustration must show.
-- The working agent makes the picture after the finding checks, for each
-  confirmed finding that it gives in full to the user. It does this also
-  when the reviewer gave no line. Then it replaces the line in the
-  findings file, or adds the field, as "Saved files" below says.
+- The working agent makes the picture when it writes the first message
+  that gives the finding in full. It does this also when the reviewer
+  gave no line.
+- Draw an open finding from the branch as it is then. Draw a fixed
+  finding from the commits that its halves name.
+- Then replace the line in the findings file, or add the field. "Saved
+  files" below gives the form.
 
 ## Screenshot
 
-1. Open the screen in the state that shows the problem. Use the branch as
-   it is now. For the before half of a fixed problem, use the commit
-   before the fix, in a temporary worktree.
+1. Open the screen in the state that shows the problem. Use the commit
+   that "Who makes it" names. Check out an older commit in a temporary
+   worktree.
 2. Use only test or seed data. Do not capture a secret, a token, or
    personal data. Crop or cover it when the screen shows it.
 3. Capture a PNG file. Use a screenshot tool of your session that writes a
@@ -65,6 +74,9 @@ A picture has one of two kinds:
    google-chrome --headless=new --window-size=1280,800 \
      --screenshot="$PWD/<folder>/raw-<number>.png" "<url>"
    ```
+
+   On macOS, use the Chrome program in place of `google-chrome`:
+   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`.
 
 4. Use the mobile width of the screen when the problem shows only there.
 5. Mark only the problem. Use a box around the problem and a short label
@@ -97,13 +109,14 @@ Write the SVG as text. Choose the form that shows the problem best:
   message, or data path. A red mark shows where the flow goes wrong.
 - **Timeline:** the events of two actors on parallel lines, in time
   order. A red mark shows the event that comes in the wrong order.
-- **Before and after:** two halves side by side, each with a label. Use
-  this form for a state or an output that changes wrongly.
+- **Before and after:** two halves, one above the other, each with a
+  label. Use this form for a fixed finding. Use it also for a state or an
+  output that changes wrongly.
 
 Follow these rules:
 
-- Show only what the problem needs. Use the real names and the real lines
-  of the code. Do not invent a detail.
+- Show only what the problem needs. Do not invent a detail.
+- Copy the names and the lines from the commit that the picture shows.
 - Mark the problem in red, with a label such as `1: deletes the old link`.
   Draw all other parts in black or grey on a white background.
 - Set `width`, `height`, and `viewBox`. Keep the width at 900 pixels or
@@ -130,19 +143,29 @@ This skeleton marks one line of code:
 ## Check
 
 Look at the picture before you send it. For an illustration, render a
-PNG copy and open it. Use `rsvg-convert`, or headless Chrome with the
-`file://` path of the SVG:
+PNG copy and open it. Use the first way that works:
 
-```sh
-rsvg-convert -o <number>.png <number>.svg
-```
+- `rsvg-convert -o <number>.png <number>.svg`
+- Headless Chrome with the `file://` path of the SVG, as in the
+  screenshot capture step.
+- On macOS, Quick Look: `qlmanage -t -s 900 -o <folder> <number>.svg`.
+  It writes `<number>.svg.png`.
+- A screenshot tool of your session, on the `file://` path of the SVG.
+
+Check these points:
 
 - The mark must surround the problem, and the label must be readable.
 - No text may overlap another text or run off the edge.
-- The quoted lines and names of an illustration must match the code.
+- The quoted lines and names must match the commit that the picture
+  shows.
 - The picture must show no secret.
 
 Fix the picture and look again when one of these fails.
+
+When no way to render works, check the SVG text. Check the quoted lines
+and the secrets there. Send the SVG, and say in its sentence that nobody
+looked at its layout. Name the blocked render check under **Checks** in
+the final report.
 
 ## Store
 
@@ -160,9 +183,14 @@ Fix the picture and look again when one of these fails.
 ## Link in a message
 
 In a message to the user, give the picture in the **Picture** field in
-three parts: one sentence that says what the picture shows and what the
-mark marks, the inline image, and a link to the file. Use the path from
-the repository root in both links:
+three parts:
+
+1. One sentence that says what the picture shows and what the mark
+   marks.
+2. The inline image.
+3. A link to the file.
+
+Use the path from the repository root in both links:
 
 ```markdown
 - **Picture:** The Save and Cancel buttons overlap on the invoice form. The red box marks them.
@@ -176,13 +204,15 @@ The sentence must explain the problem without the picture.
 
 ## Saved files
 
-A saved file gives the sentence and the path as text, with no image and
-no link. Saved files are the findings file and the other notes under
-`.context/`. A Markdown link in a saved file resolves from the folder of
-that file, so a path from the repository root breaks there.
+A saved file gives the sentence, the path, and the commit as text. It
+gives no image and no link. The commit is the one that the picture shows.
+A before-and-after picture gives both commits. Saved files are the
+findings file and the other notes under `.context/`. A Markdown link in a
+saved file resolves from the folder of that file. So a path from the
+repository root breaks there.
 
 ```markdown
-- **Picture:** The Save and Cancel buttons overlap on the invoice form. The red box marks them. Path: `.context/reviews/<branch>/pictures/1.png`.
+- **Picture:** The Save and Cancel buttons overlap on the invoice form. The red box marks them. Path: `.context/reviews/<branch>/pictures/1.png`. Commit: `4f2a9c1`.
 ```
 
 A plan, a follow-up item, a commit message, and a pull request
@@ -195,9 +225,13 @@ and neither can reach a file under `.context/`.
   file link from the recorded path.
 - An older record names the field **Screenshot**. Read it as the
   **Picture** field.
-- Make a new picture when a commit changed the screen or the code at the
-  finding's location since the last picture. When that commit is the fix
-  of a screen problem, take the before-and-after screenshot.
-- When the record has no picture, make it now. This applies also when
-  the record has `None, because` with a blocker that is gone. Record the
-  new path in the saved file of the finding.
+- Make a new picture of an open finding when a later commit changed its
+  location. Compare with the recorded commit. The location is the screen
+  or the code of the finding.
+- Make a new picture when the record names no commit.
+- When the finding became fixed after its last picture, make the
+  before-and-after picture.
+- Keep the picture of a fixed finding when its two commits are recorded.
+- When the record has no picture, make it now. Do this also when the
+  record has `None, because` with a blocker that is gone.
+- Record the new path and commit in the saved file of the finding.

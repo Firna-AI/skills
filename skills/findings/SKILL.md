@@ -48,9 +48,9 @@ the user asks for it.
    the fix commits, the deferrals with their follow-up items, and each
    changed field.
 5. Check each open item against the current code. Update each field that
-   the code changed. For each finding that you give in full and that has
-   no picture, make the picture, as the "Again" section of the picture
-   rules says.
+   the code changed. Give each finding that you give in full its
+   picture. The "Again" section of the picture rules says when to make a
+   new one.
 6. Find each open item that changed since the last message that gave it
    in full. The "Open items" section says what counts as a change.
 7. Write each item with the rules in the "Explaining items again" section
@@ -92,3 +92,5 @@ lines:
       under the label of its outcome.
 - [ ] The recorded numbers and option letters are kept.
 - [ ] Each open item was checked against the current code.
+- [ ] Each finding given in full has a picture, or its blocker is under
+      **Checks**.

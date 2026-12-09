@@ -11,18 +11,17 @@
     - `skills/databases/SKILL.md`: 40, 43.
     - `skills/decisions-and-findings/references/explaining-items-again.md`: 3.
     - `skills/decisions-and-findings/references/outcomes.md`: 64, 148, 179, 192, 244.
-    - `skills/decisions-and-findings/references/screenshots.md`: 89.
     - `skills/documentation/SKILL.md`: 105.
-    - `skills/findings/SKILL.md`: 70.
+    - `skills/findings/SKILL.md`: 72.
     - `skills/finish-work/SKILL.md`: 64.
     - `skills/git-commit/SKILL.md`: 109, 138.
     - `skills/git-merge/SKILL.md`: 71.
-    - `skills/implementation-review/SKILL.md`: 15, 100, 108.
-    - `skills/implementation-review/references/review-prompt.md`: 15, 29, 57, 139, 146, 149, 150, 153, 159.
+    - `skills/implementation-review/SKILL.md`: 15, 99, 107.
+    - `skills/implementation-review/references/review-prompt.md`: 15, 29, 59, 144, 151, 154, 155, 158, 164.
     - `skills/implementation-review/templates/findings.md`: 23.
     - `skills/mockups/SKILL.md`: 50.
     - `skills/plans/SKILL.md`: 112, 145, 152, 220.
-    - `skills/plans/references/follow-up-items.md`: 150.
+    - `skills/plans/references/follow-up-items.md`: 153.
     - `skills/plans/templates/follow-up.md`: 26, 48.
     - `skills/plans/templates/plan.md`: 17, 76.
     - `skills/product-ui/SKILL.md`: 15, 82, 86.
@@ -47,8 +46,8 @@
 - **Background:**
   - `global/AGENTS.md` asks for STE in every response: "short sentences, one instruction per sentence, active voice, and simple, consistent words". `skills/writing-skills/SKILL.md` line 72 asks for it in skill text: "Write in Simplified Technical English, as the always-on rules say."
   - The standard ASD-STE100 sets two caps on the length of a sentence: 20 words in a procedural sentence, which gives an instruction, and 25 words in a descriptive sentence. So the caps apply to skill text through the rule of `writing-skills`.
-  - `skills/decisions-and-findings/SKILL.md` repeats the caps for messages at lines 63 and 64: "Use a maximum of 20 words in an instruction." and "Use a maximum of 25 words in a description." Lines 75 and 76 add: "To give more detail, add sentences or list items. Do not make a sentence longer."
-  - A sentence of more than 25 words passes both caps, whatever its kind. A sentence of 21 to 25 words passes a cap only when it gives an instruction, for example `global/AGENTS.md` line 59, with 21 words, and `skills/decisions-and-findings/SKILL.md` line 213, with 23 words.
+  - `skills/decisions-and-findings/SKILL.md` repeats the caps for messages at lines 64 and 65: "Use a maximum of 20 words in an instruction." and "Use a maximum of 25 words in a description." Lines 76 and 77 add: "To give more detail, add sentences or list items. Do not make a sentence longer."
+  - A sentence of more than 25 words passes both caps, whatever its kind. A sentence of 21 to 25 words passes a cap only when it gives an instruction, for example `global/AGENTS.md` line 59, with 21 words, and `skills/decisions-and-findings/SKILL.md` line 214, with 23 words.
   - `skills/writing-skills/SKILL.md` lines 40 to 54 give the form of a description: it starts with "Use when", "Use before", or "Use after", it lists triggers, and it targets 300 characters, under 500. Line 58 of that file and line 90 of `skills/writing-skills/references/forms.md` each hold a sentence of 33 words that quotes an example description of 32 words.
   - `skills/agents-md/templates/AGENTS.md` repeats rules of `global/AGENTS.md`. The repository `AGENTS.md` keeps its `## Communication` section a copy of the same section of the template. A change to a rule that two of these files state changes both in one branch.
   - How the count was made: it read the 55 files that `git ls-files 'skills/*.md' global/AGENTS.md` lists. It left out the frontmatter, code blocks, tables, headings, and HTML comments. It joined each paragraph and each list item across wrapped lines. It ended a sentence at ".", "?", or "!" before a space, also when only closing code marks, quotes, or brackets stand between them. It did not count a checkbox `[ ]` as a word. It counted each inline code span as one word.
@@ -61,16 +60,18 @@
   - **C.** Do B. Also split each of the 21 descriptions into sentences of 25 words or fewer, for example one sentence for each group of triggers, and the two quoted examples with them. Every description changes, and each must still load its skill at the same moments. Effort: Medium.
   - **D.** Add a warning to `scripts/check.sh` for a sentence of more than 25 words, as it warns for a `SKILL.md` of more than 200 lines. The split of Markdown into sentences is a heuristic, and a new lint needs the user's approval. Effort: Medium.
   - **E.** Do B. Also split each sentence of 21 to 25 words that gives an instruction. Each of the 235 sentences first needs a call on its kind. Effort: Large.
+  - **F.** Do B. Also state the two caps in `skills/writing-skills/SKILL.md`, next to its STE rule, with the words of `skills/decisions-and-findings/SKILL.md` lines 64 and 65. Add a checklist item to that skill: "Each sentence that the change adds or edits has at most 20 words when it instructs and at most 25 when it describes." It adds no lint, so it needs no user decision. The author still counts by hand. Effort: Medium.
 - **Left out:** None.
-- **Wider fix:** None. The rule is in force: `skills/writing-skills/SKILL.md` line 72 asks for STE in skill text. D would detect the class, but a new lint needs the user.
+- **Wider fix:** F. The rule at `skills/writing-skills/SKILL.md` line 72 asks for STE in skill text, but it gives no caps, and its checklist has no item for sentence length. F completes that rule at writing time. D would detect the class, but a new lint needs the user.
 - **Previous examples:**
   - Commit `fbd6783` (#22): its review split two new rule sentences, so that each holds one instruction of 20 words or fewer.
   - Pull request #115, on 2026-12-03: its review found a sentence of 31 words in `skills/git-merge/SKILL.md`. Its fix shortened the sentence to 20 words.
+  - The branch `calummoore/annotated-screenshot-illustration-hm9j`, on 2026-12-09: its review found six new sentences over the caps, and its fix split them.
 - **Related:**
   - `plans/follow-ups/git-merge-skill-has-no-checklist.md`: the same file, `skills/git-merge/SKILL.md`, which has the sentence of 28 words at lines 71 to 73. A branch that adds that checklist can split this sentence too.
-  - `plans/follow-ups/closed-item-place-beside-open-items.md`: the same files, `skills/findings/SKILL.md` with a sentence of 32 words at line 70, and `skills/decisions-and-findings/references/explaining-items-again.md` with one of 27 words at line 3. A branch that edits them can split these sentences too.
+  - `plans/follow-ups/closed-item-place-beside-open-items.md`: the same files, `skills/findings/SKILL.md` with a sentence of 32 words at line 72, and `skills/decisions-and-findings/references/explaining-items-again.md` with one of 27 words at line 3. A branch that edits them can split these sentences too.
   - `plans/follow-ups/mockups-skill-names-only-two-product-ui-rules.md`: the same file, `skills/mockups/SKILL.md`, which has a sentence of 32 words at line 50. A branch that edits it can split this sentence too.
   - `plans/follow-ups/route-commands-name-only-conductor.md`: the same line under option C only, `skills/delegating/SKILL.md` line 3, the `delegating` description. Option C of that item updates this description, and option C here splits it. The two branches must agree on its text.
   - `plans/follow-ups/mockup-alignment-rule-ignores-mockup-milestone.md`: the same lines. That item quotes the sentence at `skills/decisions-and-findings/references/outcomes.md:64` and cites lines of `skills/finish-work/SKILL.md` and `skills/implementation-review/references/review-prompt.md`. A split in these files can move those lines. The branch that fixes either item updates the line citations of the other.
-- **Recommendation:** B. It removes each sentence that passes both caps, whatever its kind, in one reviewed change. The sentences of 21 to 25 words each need a call on their kind, and the descriptions keep the form that their own rule gives.
-- **Action:** fix after merge, apply B, because each split keeps the meaning of its rule and needs no new decision.
+- **Recommendation:** F. It removes each sentence that passes both caps, whatever its kind, in one reviewed change, and it stops new long sentences at writing time. The sentences of 21 to 25 words each need a call on their kind, and the descriptions keep the form that their own rule gives.
+- **Action:** fix after merge, apply F, because each split keeps the meaning of its rule, and the caps in `writing-skills` add no lint.

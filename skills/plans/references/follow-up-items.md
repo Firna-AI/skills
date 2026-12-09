@@ -39,9 +39,10 @@ not have the plan, the review report, or the findings file.
 - Do not depend on a plan, a review report, a findings file, a file under
   `.context/`, a pull request, a chat, or another workspace.
 - When the source item has a **Picture**, give its sentence only.
-  Describe in words what the picture showed. When the source item has
-  `None, because <the blocker>`, say what the picture must show and name
-  the blocker, so that the later branch makes the picture.
+  Describe in words what the picture showed.
+- When the source item has `None, because <the blocker>`, say what the
+  picture must show. Name the blocker. Then the later branch can make the
+  picture.
 - In the body, do not use a number that only another document explains,
   such as "user item 104", "finding 11", "M14", or "condition 3". Say
   what it stands for. For a decision, give its choice and its date.
@@ -172,6 +173,10 @@ it stands alone. A later change can make such a copy wrong.
   heading of each protocol section that the change edits. Also search for
   the words of each decision that the change replaces: its subject and
   its old choice.
+- A change that edits a file can move the lines that an item cites. In
+  the same change, correct each cited line that moved.
+- To find these items, search `plans/follow-ups/` for the path of each
+  file that the change edits. Check the lines that each item cites.
 - In each item that you find, correct each field that the change makes
   wrong. Give the new decision with its choice and its date.
 
