@@ -17,12 +17,12 @@ else does. The `delegating` skill says where and how each action runs.
 | --- | --- | --- | --- | --- |
 | `brainstorming` | claude | `opus-5-5-1m` | `max` | Goal reviews, design options, and candidate changes before a plan exists. |
 | `default orchestrator` | claude | `opus-5-5-1m` | `max` | The session that manages a workspace. It plans, delegates the milestones, checks the delegated work, and reports. |
-| `non-ui implementor` | claude | `opus-5-5-1m` | `max` | Code that is not UI: backend, scripts, tests, and tooling. |
+| `non-ui implementor` | codex | `gpt-6.2-sol`, backup `opus-5-5-1m` | `max` | Code that is not UI: backend, scripts, tests, and tooling. |
 | `ui implementor` | claude | `opus-5-5-1m` | `high` | Screens, components, styles, and mockups. |
 | `docs implementor` | claude | `opus-5-5-1m` | `high` | Internal docs, for the team: protocol docs, architecture docs, READMEs, and plans. |
 | `external docs implementor` | claude | `opus-5-5-1m` | `high` | External docs, for readers outside the team: user guides, API guides, help articles, and release notes. |
 | `merge-conflict resolver` | claude | `opus-5-5-1m` | `high` | The conflict resolution of a merge or a rebase, path by path, as the `git-merge` skill says. |
-| `first-pass review agent` | claude | `opus-5-5-1m` | `max` | The implementation review and plan reviews. |
+| `first-pass review agent` | codex | `gpt-6.2-sol`, backup `opus-5-5-1m` | `max` | The implementation review and plan reviews. |
 | `second-pass review agent` | claude | `opus-5-5-1m` | `max` | The finding checks of a review, the options check of plan decisions, and investigations of a decision or a finding. |
 
 Run each action at the effort of its row. Take each model id from the model
@@ -35,13 +35,16 @@ vendor prefix, a context-size suffix, or a separator can differ. The
 label in the list can confirm the release. `opus-5-4` is not a close
 name for `opus-5-5-1m`, because it is another release. When no listed
 model has a close name, the table is stale. Tell the user. Then use the
+backup model of the row, when the row names one. Otherwise use the
 nearest model that the list gives.
 
 ## Blocked models
 
 When the model of an action blocks a request, the `delegating` skill
-sends the request to the closest model. The closest model is the first
-listed model in this order that does not block:
+sends the request to the closest model. When the row of the action
+names a backup model, the backup model is the closest model. When the
+row names none, or the backup model blocks too, the closest model is the
+first listed model in this order that does not block:
 
 1. The same family and tier at another release, the newest first, such
    as `opus-5-4` for `opus-5-5-1m`.
