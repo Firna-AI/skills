@@ -49,12 +49,13 @@ item. It holds the two outcome rules. The decision test says when an item
 waits for the user. The fix rule says how the agent acts on a finding
 that does not wait.
 
-## Screenshots
+## Pictures
 
-Read [references/screenshots.md](references/screenshots.md) before you
-give an item whose problem shows on a screen, such as a product screen, a
-mockup, or a rendered doc. It says when to give a marked picture, and how
-to capture, mark, check, store, and link it.
+Read [references/pictures.md](references/pictures.md) before you give a
+finding in full to the user. Each such finding needs a picture. A problem
+that shows on a screen gets a marked screenshot. Each other problem gets
+an illustration, a drawing in an SVG or PNG file. The file says how to
+make, check, store, and link the picture.
 
 ## Simplified Technical English
 
@@ -160,7 +161,7 @@ the same branch.
   - **<Term>:** <One sentence: what it is, and where it lives when that helps the reader find it.>
 - **Background:** <Two to five sentences: what the feature does and where it is. Use plain words and defined terms only.>
 - **Problem:** <One to three sentences that say what is wrong. Use plain words and defined terms only.>
-- **Screenshot:** <Only when the problem shows on a screen. One sentence: what the picture shows and what the box marks. In a message, then the marked picture as an inline image and as a file link. In a saved file, then its path as text.>
+- **Picture:** <For each finding given in full. A design question may leave it out. One sentence: what the picture shows and what the mark marks. In a message, then the picture as an inline image and as a file link. In a saved file, then its path as text. Or `None, because <the blocker>`.>
 - **Impact if no action:** <One or two sentences.>
 - **Root question:** <One question in the words of the goal, not of the current mechanism. The options answer it.>
 - **Options:**
@@ -181,7 +182,7 @@ final report lists it under **Open**, for a separate branch. Its
 follow-up item uses this layout, as the `plans` skill says.
 
 Keep every label, also when the user asks for more detail or for a shorter
-answer. An item leaves out **Terms**, **Screenshot**, and **Related**
+answer. An item leaves out **Terms**, **Picture**, and **Related**
 only under their rules. For more detail, write **Background** as a list with one fact in
 each item.
 
@@ -295,7 +296,8 @@ End every task with a final report. Under **Fixed**, **Deferred**, and
 - **Checks:** each check and its result. Give the output of a failed
   check. Name each check that was skipped or blocked, and give the reason.
   Name each unrelated flaky test with its failure text, rerun outcome, and
-  suspected source.
+  suspected source. Name each finding given in full without a picture,
+  with the blocker.
 - **Open:** one line for each open item. The line gives the number, the
   title, the severity, the recommended option in a few words with its
   letter, and what the item blocks. Add the open plan TODOs. Add the follow-up items of the

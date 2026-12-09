@@ -61,9 +61,10 @@ first round, and read the file itself after a context summary.
    "Merging a check report" of the findings file reference says. Name each
    removed finding in one line under **Checks** in the final message. Give
    its number, its title, and the check that failed.
-7. For each confirmed finding with a **Screenshot** line, take the marked
-   picture, as the screenshot rules of the `decisions-and-findings` skill
-   say. Put its sentence and its path in the finding's entry, as text.
+7. Make the pictures of the confirmed findings that you give in full to
+   the user, as the "Who makes it" section of the picture rules of the
+   `decisions-and-findings` skill says. Those rules also say what to
+   write when you cannot make one.
 
 ## Finding format
 
@@ -86,9 +87,10 @@ gives the layout that shows them to the user.
 - The background: enough codebase and feature context for a reader with
   no prior knowledge.
 - The problem: what is wrong, in plain words and defined terms.
-- When the problem shows on a screen, a **Screenshot** line from the
-  reviewer: the screen, the state, and what to mark. The working agent
-  takes the marked picture after the checks.
+- A **Picture** line from the reviewer. For a screen problem: the
+  screen, the state, and what to mark. For another problem: what the
+  illustration must show. The working agent makes the picture after the
+  checks.
 - The impact of making no change.
 - The root question, in the words of the goal.
 - Solution options labelled A, B, and so on, from the smallest effort to
