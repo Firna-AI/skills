@@ -1,14 +1,22 @@
 # Ecosystem detail
 
 Commands and files that give the facts of the record. Use the tools that
-the repository already has. Each command reads and changes nothing.
+the repository already has. Each command reads and changes nothing, except
+where this file says so.
 
 ## Rust
 
 - **Where a crate comes from:** `cargo tree -i <crate>` shows each path to
   the crate. `cargo tree -d` lists crates at two versions.
-- **What it adds:** compare `cargo tree --prefix none | sort -u` before and
-  after the change, or count the new `[[package]]` entries in `Cargo.lock`.
+- **What it adds:** the build graph of a crate is
+  `cargo tree -p <crate> -e normal,build`. The script `crate-growth.sh` in
+  the `scripts/` folder of this skill compares the build graph of each
+  crate of the workspace at the merge base and in the working tree. Run it
+  from the workspace directory, with the base branch as its argument when
+  the base is not `origin/main`. Like a build, it can update `Cargo.lock`
+  after a manifest edit. Do not use the new `[[package]]` entries in
+  `Cargo.lock`, a diff of `cargo tree --workspace`, or a tree with
+  `--prune`. Each one misses a package that another crate already builds.
 - **Features:** `cargo tree -e features -i <crate>` shows which features are
   on and why. Declare the crate with `default-features = false` and list
   the features that the code uses.

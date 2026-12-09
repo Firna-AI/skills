@@ -78,8 +78,16 @@ reason in the record.
 
 ## 3. What it brings into the build
 
-- List the transitive packages that it adds. Look for a package that
-  duplicates one that the repository already has, at another version.
+- List the transitive packages that it adds to the build of each crate or
+  package that gains it, and of each shipped artifact that builds it. Look
+  for a package that duplicates one that the repository already has, at
+  another version.
+- In a Rust workspace, run
+  [scripts/crate-growth.sh](scripts/crate-growth.sh) from the workspace
+  directory. It prints the packages that the build graph of each crate
+  gains and loses against the merge base. Do not count the new packages in
+  the lockfile or in the tree of the whole workspace. These counts miss a
+  package that another crate already builds.
 - Turn off the default features. Turn on only the features that the code
   uses.
 - Find native code: a crate that compiles or links a C library, or an npm
@@ -141,7 +149,7 @@ Write "none" when a label has nothing.
 - **Need:** <what it does. Why the standard library, an existing dependency, or your own code does not do it>
 - **Candidates:** <each other candidate and why it lost>
 - **Signals:** <last release, last commit, downloads or stars, maintainers, open advisories>
-- **Brings:** <the number of new transitive packages, and each native library with how it links: bundled or system>
+- **Brings:** <for each crate or package whose build grows: the package count before and after. Each native library with how it links: bundled or system>
 - **Artifact needs:** <libraries or tools on a user's machine, or "none">
 - **Licence:** <the licences of the code it adds, and the notices that the artifact must carry>
 - **Consumers inherit:** <features, peers, or a minimum version, or "none">
@@ -168,6 +176,8 @@ Each other choice is a design call with its record.
       were checked before a new dependency.
 - [ ] Each candidate's identity, activity, adoption, security, and
       licence were checked.
+- [ ] The growth of each build that gains the dependency was measured,
+      not the lockfile count.
 - [ ] The default features are off, and only the used features are on.
 - [ ] Each native library is bundled, or a decision covers it.
 - [ ] Each licence is on the list, or a decision covers it.
