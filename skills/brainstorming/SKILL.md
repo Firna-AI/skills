@@ -73,8 +73,10 @@ read is not anchored on yours.
 - The root question is always an item for the user. Giving the user the
   options is the point of a brainstorm.
 - Apply the decision test of the `decisions-and-findings` skill to each
-  other open question. A question that passes is an item. Make every
-  other question a design call, and list it.
+  other open question. A question that passes and that the change needs
+  is an item. A question that passes and can wait until after the merge
+  gets a follow-up item, as the outcome rules of that skill say. Make
+  every other question a design call, and list it.
 
 ## 5. Ask the user
 

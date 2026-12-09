@@ -58,8 +58,9 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   it in the plan when you find it. Do the work that the answer does not
   affect. Then ask, and wait for the answer before you build what it
   affects.
-- Ask only when the decision test of the `decisions-and-findings` skill
-  makes the choice a decision. Make every other choice a design call.
+- Ask only when the outcome rules of the `decisions-and-findings` skill
+  give `ask the user`. Record a `decide after merge` choice as a
+  follow-up item. Make every other choice a design call.
 - Write each decision in the layout of the `decisions-and-findings`
   skill. Its options rule applies: write the root question, widen and
   narrow the approaches, and name each assumption that all options share.

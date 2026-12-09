@@ -9,7 +9,7 @@ layout.
 
 - Add an item for each of these:
   - a finding with `Action: fix after merge`
-  - a finding with `Action: ask the user`
+  - a finding with `Action: ask the user` or `Action: decide after merge`
   - a blocked wider fix of a fixed finding, one item per class
   - a wider fix that the agent split off a fixed finding, one item per
     class

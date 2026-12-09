@@ -1,24 +1,67 @@
 # Outcomes
 
-Every item ends with an outcome: the item waits for the user, or the agent
-acts on it without the user. This file holds the two outcome rules:
+Every item ends with an outcome. The outcome says when the item needs
+action, and whether the user or the agent acts. Find it in this order:
 
-- The decision test says when an item waits for the user. It applies in
-  the same way to every item: a finding or a question, from design, from
-  implementation, or from a review.
-- The fix rule says how the agent fixes a finding that does not wait:
-  which option it applies, and when.
+1. Choose the option to recommend. For a finding, "The option to apply"
+   below says which one.
+2. Decide when the item needs action: now, in this branch, or after the
+   merge. The section "Now or after merge" says how.
+3. Apply the decision test. It says whether the user must choose.
 
-The working agent pastes this file into the prompt of a fresh reviewer, as
-the `implementation-review` skill says. So the reviewer and the working
-agent read the same text.
+| | The agent acts | The user decides |
+| --- | --- | --- |
+| Now | `fix now` | `ask the user` |
+| After the merge | `fix after merge` | `decide after merge` |
+
+Only an item with `ask the user` goes to the user during the branch. An
+item that waits until after the merge gets a follow-up item. It never
+interrupts the user, whatever its options change. The user decides a
+`decide after merge` item when a later branch takes its follow-up item.
+
+These rules apply in the same way to every item: a finding or a question,
+from design, from implementation, or from a review. The working agent
+pastes this file into the prompt of a fresh reviewer, as the
+`implementation-review` skill says. So the reviewer and the working agent
+read the same text.
+
+## Now or after merge
+
+An item needs action now, before the merge into `main`, when one of these
+holds:
+
+- The severity is High.
+- Work of this branch waits for the answer or the fix. Examples are a
+  plan TODO, the root question of a brainstorm, and the fix of another
+  item that needs action now.
+- The fix gets much harder after the merge. Examples are a migration, a
+  stored data format, or a public API or message that the diff adds.
+- The problem breaks a gate or a test, or the diff adds or changes a
+  flaky test.
+- A doc contradicts the changed code, and the difference is not pending
+  behaviour.
+- The diff adds behaviour at a boundary that no requirement covers.
+- The user asked to decide the item now.
+
+A product bug with the likelihood Rare needs action now only when its
+severity is High or its fix gets much harder after the merge. Its fix adds
+code for a case that seldom happens, and the re-review reads that code
+too. The `decisions-and-findings` skill gives the likelihood scale.
+
+For an item that needs action now, apply the decision test. When it
+holds, the outcome is `ask the user`. Otherwise, it is `fix now`.
+
+When none of these holds, the item can wait. Apply the decision test. When
+it holds, the outcome is `decide after merge`. Record a follow-up item,
+and do not ask the user. Otherwise, the agent fixes the item, and the
+section "When the agent fixes" says whether it fixes it now or after the
+merge. A question that can wait and fails the test is a design call.
 
 ## The decision test
 
 Apply this test to each finding and to each question that you raise. Look
-at the option that you recommend. For a finding, the fix rule below says
-which option to recommend. The item is a decision for the user only when
-one of these conditions holds:
+at the option that you recommend. The user must choose only when one of
+these conditions holds:
 
 - The recommended option changes an explicit user choice, and no later
   answer of the user covers the change. An explicit user choice is one
@@ -46,8 +89,9 @@ requirement does not make the item a decision when you do not recommend
 that option.
 
 A behaviour at the boundary that a change adds and no requirement covers
-is a spec gap. Report it as one finding. The finding waits for the user,
-because the user reviews each new requirement.
+is a spec gap. Report it as one finding. When the diff adds the behaviour,
+the finding gets `ask the user`, because the user reviews each new
+requirement before it reaches `main`.
 
 When no condition holds, apply the recommended option without the user:
 
@@ -118,17 +162,24 @@ Each finding ends with one `Action` line:
 - `Action: fix after merge, apply <letter>, because <reason>`. The agent
   records a follow-up item. A later branch applies the option without the
   user.
-- `Action: ask the user, because <reason>`. The finding waits for the
-  user. The agent records a follow-up item so that the finding is not lost.
+- `Action: ask the user, because <reason>`. The finding needs action now
+  and waits for the user. The agent records a follow-up item so that the
+  finding is not lost.
+- `Action: decide after merge, because <reason>`. The finding can wait,
+  and the user must choose. The agent records a follow-up item with the
+  kind Needs decision. It does not ask the user now. A later branch asks
+  the user before it applies an option.
 - `Action: fix now, apply <letter>, and fix after merge, apply <letter>,
   because <reason>`. The agent splits the finding. It applies the direct
   fix now and records the wider fix as a follow-up item. The section
   "Split a finding" says when.
 
-The reason of `ask the user` says in plain words which condition of the
-decision test holds, with its evidence. It does not cite a condition by a
-number. Example: "ask the user, because no option is clearly best until a
-reproduction names the source."
+The reason of `ask the user` says in plain words which condition of "Now
+or after merge" holds and which condition of the decision test holds,
+with the evidence. The reason of `decide after merge` says which
+condition of the decision test holds. Neither cites a condition by a
+number. Example: "ask the user, because the diff adds this message, and
+no option is clearly best until a reproduction names the source."
 
 ### Rules for some kinds of finding
 
@@ -207,34 +258,28 @@ apply the wider fix after the merge.
   such as doc prose or a one-time proof, is not a wider fix.
 
 When the best option on the merits is blocked and is not a wider fix,
-recommend that option, so the finding waits for the user.
+recommend that option, so the user must choose. "Now or after merge" says
+whether the user chooses now or after the merge.
 
-### Fix now or after merge
+### When the agent fixes
 
-When the agent may fix a finding, it decides when. The outcome is
-`fix now` when one of these holds:
+A finding that needs action now and fails the decision test gets
+`fix now`. The section "Now or after merge" says which findings need
+action now.
 
-- The severity is High.
-- The fix gets much harder after the merge. Examples are a migration, a
-  stored data format, or a public API or message that the diff adds.
-- The problem breaks a gate or a test, or the diff adds or changes a
-  flaky test.
-- A doc contradicts the changed code, and the difference is not pending
-  behaviour.
+A finding that can wait and fails the decision test also gets `fix now`
+when the fix is Small and stays in the files that the diff changes. A
+follow-up item for such a fix costs more than the fix. This rule is for
+fixes that the agent makes without the user only. A small fix does not
+make a decision of the user need action now. The effort of a finding is
+the grade of its applied or recommended option, under the effort scale
+of the `decisions-and-findings` skill.
 
-Otherwise, the outcome is `fix now` when the fix is Small and stays in the
-files that the diff changes. A follow-up item for such a fix costs more
-than the fix. The effort of a finding is the grade of its applied or
-recommended option, under the effort scale of the `decisions-and-findings`
-skill.
+A product bug with the likelihood Rare that can wait gets
+`fix after merge`, also when the fix is Small.
 
-A product bug with the likelihood Rare gets `fix now` only when its
-severity is High or its fix gets much harder after the merge. Otherwise
-its outcome is `fix after merge`, also when the fix is Small. Its fix adds
-code for a case that seldom happens, and the re-review reads that code
-too. The `decisions-and-findings` skill gives the likelihood scale.
-
-For every other finding, the agent decides. It weighs these questions:
+For every other finding that the agent fixes, the agent decides. It
+weighs these questions:
 
 - Does the fix serve the purpose of the branch? The plan of the change,
   when it has one, gives the purpose.

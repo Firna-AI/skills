@@ -52,8 +52,10 @@ Each entry has one status:
   failed.
 - **Fix now:** the finding is confirmed, and its fix is not committed yet.
 - **Fixed:** the fix is committed. Give the commit.
-- **Deferred:** the outcome is `fix after merge`. Give the follow-up item.
-- **Open:** the finding waits for the user. Give the follow-up item.
+- **Deferred:** the outcome is `fix after merge` or `decide after merge`.
+  Give the follow-up item.
+- **Open:** the outcome is `ask the user`, and the finding waits for the
+  user. Give the follow-up item.
 - **Repeat:** the finding repeats an earlier finding. Give its number.
 - **Dropped:** the user dropped the finding.
 
