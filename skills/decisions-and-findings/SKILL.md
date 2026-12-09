@@ -191,9 +191,12 @@ each item.
 ## Options
 
 Give one lettered option for each real choice. Order the options from the
-smallest effort to the largest, and give each its own grade. When you
-explain an item again, keep the recorded letters and their order. The
-wider fix of an item is one of these options.
+smallest effort to the largest, and give each its own grade. Then give
+the letters in list order: A, B, C. Always list the options in
+alphabetical order of their letters. When you explain an item again, keep
+the recorded letters. An option that you add gets the next free letter
+and goes at the end, also when its effort is smaller. The wider fix of an
+item is one of these options.
 
 Every writer of options follows these steps: the reviewer, the finding
 check, a plan decision, and a brainstorm.
