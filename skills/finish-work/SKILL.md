@@ -95,9 +95,9 @@ name the blocker, and list the checks that did run.
 - A review can find a `fix now` finding after the second fix round. Give
   it `fix after merge` and a follow-up item. Only a critical finding goes
   to the user, for a third fix round. The `implementation-review` skill
-  says which findings are critical. A `fix after merge` finding does not
-  hold the pull request. A critical finding holds it until the user
-  answers, as step 6 says.
+  says which findings are critical. Neither finding holds the pull
+  request. A critical finding holds only the merge into `main` until the
+  user answers, as step 6 says.
 
 ## 6. Pull request
 
@@ -109,20 +109,28 @@ name the blocker, and list the checks that did run.
 - When the change has a plan, read "Deleting the plan" in the `plans`
   skill before you open the pull request. It says when the plan goes,
   when it stays, and the steps.
-- Open the pull request when the implementation is complete and no
-  finding waits for the user, or when the user asks for it. Do not ask
-  for permission to open it. A finding waits for the user when its
-  outcome is `ask the user`. A deferred finding with a follow-up item
-  does not wait.
-- When a finding waits for the user, do not open the pull request.
-  Report the branch and the findings. Open the pull request when the
-  user has answered each finding and the fixes are reviewed, or when the
-  user asks for it.
-- A workspace branch that merges into a primary branch follows the
-  `delegating` skill. An open finding never blocks that merge.
-- Write the title and the description with the `git-commit` skill. The
-  description lists each follow-up item that the change adds, so that the
-  user can bring one back into the branch before the merge.
+- Open the pull request when the implementation is complete, or when
+  the user asks for it. Do not ask for permission to open it. Open it
+  ready for review, not as a draft. An item that waits for the user does
+  not hold the pull request. An item waits for the user when its outcome
+  is `ask the user`. The claim pull request of a CI fix is the only
+  draft, as [references/ci.md](references/ci.md) says.
+- An item that waits for the user and is about the change holds only the
+  merge into `main`. A finding of the review of this change is about the
+  change. Another item is about the change when one of its options
+  changes the diff of this pull request. Do not merge into `main` while such an item
+  waits. The user can merge with it open. Then it stays a follow-up item.
+  This bullet is the only text of this rule. The other skills point here.
+- A merge into any other branch never waits for an item, as the
+  `delegating` skill says.
+- Write the title and the description with the `git-commit` skill. When
+  the pull request targets `main`, the description starts with each item
+  that is about the change and waits for the user, under the heading
+  `Needs an answer before merge`. Other waiting items go under **Open**
+  in the report, not in that section. A pull request into another branch
+  has no such section. The description also lists each follow-up item
+  that the change adds, so that the user can bring one back into the
+  branch before the merge.
 
 ## 7. CI
 
@@ -193,8 +201,10 @@ the failure, as [references/ci.md](references/ci.md) says.
 - [ ] When the change has a plan, the plan deleted or kept as the `plans`
       skill says. The pull request description gives its record and the
       follow-up items.
-- [ ] Pull request opened without a request once the implementation was
-      complete and no finding waited for the user, or when the user asked.
+- [ ] Pull request opened ready, without a request, once the
+      implementation was complete, also while items waited for the user.
+      Into `main`, its description starts with the waiting items about
+      the change.
 - [ ] CI watched to its end after the last change that can start CI. Each
       failure fixed in the branch, given to a fix pull request, or
       reported.

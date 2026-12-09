@@ -169,7 +169,7 @@ Codex and Claude sessions. One combined gate verified them.
    says. Wait for its pass. Never open a pull request to make CI run
    the gate. Each workspace ran the gate on its own tree only. The
    combined gate proves the milestone. Then start the milestones that
-   depend on it, unless step 6 blocks one.
+   depend on it.
 
    | The record says | The answer |
    | --- | --- |
@@ -183,16 +183,29 @@ Codex and Claude sessions. One combined gate verified them.
    that the user agrees to abandon.
 4. Merge `main` into the primary branch before each delegation batch,
    before each branch merge, and before the final pull request.
-5. An open finding never blocks the merge of a workspace branch. Record
-   each finding that the fix rounds leave open as a follow-up item, as the
-   `plans` skill says. Fix it after the user answers, on a route from
-   "Routes and blocks". A branch that waits diverges. Its conflicts grow.
-6. A High or Medium finding blocks only the work that depends on the
-   affected code or contract. A Low finding never blocks. Every open
-   finding closes before the final pull request merges, unless the user
-   moves it to the post-merge follow-up section.
-7. Ask the user at once for a blocking decision, and stop the dependent
-   work until the answer comes. Blocking decisions are:
+5. A merge into a branch other than `main` never waits for an open item,
+   for example the merge of a workspace branch into the primary branch.
+   The `finish-work` skill says which items hold the merge into `main`.
+   Record each finding that the fix rounds leave open as a follow-up
+   item, as the `plans` skill says. Fix it after the user answers, on a
+   route from "Routes and blocks". A branch that waits diverges. Its
+   conflicts grow.
+6. Start each dependent milestone at the first merge of the milestones
+   that it depends on. Do not wait for their fix rounds or for the
+   answers to open items. Build it on the code as it is now. Only these
+   cases wait:
+   - A `fix now` finding changes an interface that the dependent
+     milestone uses, such as an API, a type, a schema, or a message.
+     Start that milestone after the fix round merges.
+   - Work that applies an option of an open item waits for the user's
+     answer. Do not apply an option as an interim step.
+   - Work that changes what an open item affects waits for the user's
+     answer.
+   In the prompt of the dependent milestone, list under Constraints each
+   open item and each running fix that the work builds on, with what it
+   affects.
+7. Ask the user at once for an urgent decision. Do not keep it for the
+   next batch boundary. Urgent decisions are:
    - a deletion against `origin/main`,
    - a requirement change in a protocol doc,
    - an irreversible or outward-facing action,
@@ -201,8 +214,9 @@ Codex and Claude sessions. One combined gate verified them.
    Send the other decisions in one numbered message at the next batch
    boundary, in the layout of the `decisions-and-findings` skill.
    Continue the independent work meanwhile. An unanswered decision stays
-   open, as the always-on rules say. The `decisions-and-findings` skill
-   says which findings you fix without the user.
+   open. Silence is not approval, so apply none of its options. The
+   `decisions-and-findings` skill says which findings you fix without
+   the user.
 
 ## Checklist
 
@@ -213,5 +227,7 @@ Codex and Claude sessions. One combined gate verified them.
       model, and the final report names the switch.
 - [ ] You ran the combined gate and closed each merged workspace.
 - [ ] The ledger and the reports are under `.context/`, not in the plan.
-- [ ] Open findings never block a workspace merge. They block dependent
-      work only and close before the final pull request.
+- [ ] Open items held no merge into a branch other than `main`. Each
+      dependent milestone started at the first merge of its dependencies,
+      unless a `fix now` finding changed an interface that it uses. Its
+      prompt lists the open items and the running fixes under Constraints.

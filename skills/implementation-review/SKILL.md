@@ -172,11 +172,9 @@ after the merge.
    decides on a third fix round. A finding is critical when it is a
    security problem, can lose data, or is a High product bug with the
    likelihood Common. Record a follow-up item for each of these findings.
-   A `fix after merge` finding does not hold the pull request. An `ask
-   the user` finding holds it until the user answers, as the
-   `finish-work` skill says. Neither holds the merge of a workspace
-   branch into its primary branch. The `delegating` skill says which
-   work an open finding blocks.
+   Neither finding holds the pull request. The `finish-work` skill says
+   which findings hold the merge into `main`. Step 6 of "Check, merge,
+   and continue" in the `delegating` skill says which work goes on.
 7. In the final message, keep three lists: the fixed findings, the
    deferred findings, and the findings that need a decision. Build them
    from the findings file. Give each fixed finding its number, its

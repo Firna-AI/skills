@@ -20,8 +20,16 @@ at the option that you recommend. For a finding, the fix rule below says
 which option to recommend. The item is a decision for the user only when
 one of these conditions holds:
 
-- The recommended option changes a requirement or a decision in force,
-  and no recorded user decision covers the change.
+- The recommended option changes an explicit user choice, and no later
+  answer of the user covers the change. An explicit user choice is one
+  of these:
+  - content on `origin/main`, such as a requirement in a protocol doc,
+    because the user merged it,
+  - the user's answer to an item, such as a decision, a finding, or the
+    root question of a brainstorm.
+
+  A design call that an agent made on the branch is not an explicit user
+  choice. Replace it when a better choice passes this test.
 - The recommended option adds behaviour at a boundary that no
   requirement covers.
 - The recommended option is blocked. The section "Blocked options" gives

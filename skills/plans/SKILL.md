@@ -27,9 +27,8 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   work, commit and push the plan with its open decisions.
 - The status paragraph names the branch and says that no pull request
   exists yet. Do not open a pull request to fill the status paragraph.
-  The pull request opens when the implementation is complete and no
-  finding waits for the user, or when the user asks for it. See the
-  `finish-work` skill.
+  The pull request opens when the implementation is complete, or when
+  the user asks for it. See the `finish-work` skill.
 - One plan file per change, named after the change in concise kebab-case,
   for example `tool-request-error-contract-alignment.md`. Do not combine
   unrelated work in one plan.
@@ -49,6 +48,9 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   choice, the reason, and the date. The `decisions-and-findings` skill
   says which questions are design calls. Put each call in the design of
   the change, marked as your call.
+- When you replace a design call of the branch, keep the old call and
+  add the new one below it, with its date and reason. Name the change in
+  the final report.
 
 ## Decisions
 
@@ -153,7 +155,9 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 - Record each open or deferred finding, each blocked or split-off
   wider fix, and each problem outside the review scope as a follow-up
   item, not as a line in the plan. The section "Follow-up items" says how.
-- An open finding blocks only dependent work, as the `delegating` skill says.
+- The `finish-work` skill says which open findings hold the merge into
+  `main`. The `delegating` skill says which work goes on and which work
+  waits.
 
 ## Replacing an old way
 

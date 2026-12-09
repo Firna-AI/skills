@@ -138,6 +138,8 @@ body. The format enables automated changelogs and readable history.
   - for a change that deletes its plan: each user decision and design
     call of the plan with its date, and a permalink to the plan at the
     commit before the deletion
+  - in the description of a pull request into `main`, first, the section
+    `Needs an answer before merge`, as the `finish-work` skill says
   - each follow-up item that the change adds or deletes
   - the finding that a fix commit resolves, by number
 - When a later commit changes what the pull request description says,
