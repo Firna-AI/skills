@@ -124,11 +124,13 @@ gives the layout that shows them to the user.
 ## Fix rule
 
 The outcome rules are in the `decisions-and-findings` skill, in its file
-`outcomes.md` under `references/`. They hold the decision test and the
-fix rule. Read them before you make the final call on a finding. The
-decision test says which findings wait for the user. The fix rule says
-which option you apply to the others, and whether you fix it now or
-after the merge.
+`outcomes.md` under `references/`. Read them before you make the final
+call on a finding. First they say whether a finding needs action now or
+can wait until after the merge. Then the decision test says whether the
+user must choose. Only a finding that needs action now goes to the user
+during the branch, with `ask the user`. A finding that can wait and needs
+the user gets `decide after merge` and a follow-up item. The fix rule
+says which option you apply to the other findings.
 
 ## After the review
 
@@ -148,7 +150,7 @@ after the merge.
    Apply the option that the `Action` line names. Leave the
    `Outside the scope` problems alone.
 4. Record a follow-up item for each `fix after merge` finding, each
-   `ask the user` finding, each blocked or split-off wider fix of a fixed
+   `ask the user` finding, each `decide after merge` finding, each blocked or split-off wider fix of a fixed
    finding, and each `Outside the scope` problem. The `plans` skill gives
    the layout. Give a wider fix one item per class. An open finding keeps
    its wider fix as one of its options. Count the occurrences of the class
@@ -180,7 +182,8 @@ after the merge.
    from the findings file. Give each fixed finding its number, its
    severity, a plain explanation, the applied option, what changed, and
    the commit. Give each deferred finding and each split-off wider fix its
-   reason and its follow-up item. Give each open finding a clear
+   reason and its follow-up item, in one line. A `decide after merge`
+   finding is a deferred finding. Give each open finding a clear
    recommendation, with its check merged in. Order each list by severity,
    High first. Use the `decisions-and-findings` skill.
 8. List under **Open** the follow-up items of the blocked wider fixes and

@@ -113,7 +113,8 @@ name the blocker, and list the checks that did run.
   the user asks for it. Do not ask for permission to open it. Open it
   ready for review, not as a draft. An item that waits for the user does
   not hold the pull request. An item waits for the user when its outcome
-  is `ask the user`. The claim pull request of a CI fix is the only
+  is `ask the user`. An item with `decide after merge` does not wait. It
+  is a follow-up item and holds nothing. The claim pull request of a CI fix is the only
   draft, as [references/ci.md](references/ci.md) says.
 - An item that waits for the user and is about the change holds only the
   merge into `main`. A finding of the review of this change is about the

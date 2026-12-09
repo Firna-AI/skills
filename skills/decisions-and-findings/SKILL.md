@@ -45,9 +45,11 @@ a question tool.
 
 Read [references/outcomes.md](references/outcomes.md) before you raise a
 question as a decision, and before you write the **Action** line of an
-item. It holds the two outcome rules. The decision test says when an item
-waits for the user. The fix rule says how the agent acts on a finding
-that does not wait.
+item. It holds the outcome rules, in the order that you apply them. First
+decide whether the item needs action now or can wait until after the
+merge. Then the decision test says whether the user must choose. Only an
+item that needs action now goes to the user during the branch. An item
+that can wait gets a follow-up item instead.
 
 ## Screenshots
 
@@ -96,8 +98,9 @@ Write in Simplified Technical English (ASD-STE100):
 ## Open items
 
 An open item is an item of this conversation that waits for the user's
-answer. It stays open until the user answers it, also while you work on
-other tasks. The user must not miss it. While an item is open, each final
+answer. Its outcome is `ask the user`. An item with `decide after merge`
+is not open. It is deferred, and it goes under **Deferred**. An open item
+stays open until the user answers it, also while you work on other tasks. The user must not miss it. While an item is open, each final
 report and each message with items does these things:
 
 - It starts with a warning line that names the open items, in its own
@@ -172,7 +175,7 @@ the same branch.
 - **Previous examples:** <Earlier cases of this class, with commits or files, or "None found".>
 - **Related:** <Only when the item has a link to another item. Each link: the item number, the kind of link, and what it means. A link is a shared wider fix, the same cause, the same code, options that conflict, a repeat, or work that waits for the answer.>
 - **Recommendation:** <Letter>. <One sentence of reasoning.> <When another option best protects the codebase, one sentence that names it.>
-- **Action:** <`fix now, apply` and a letter. Or `fix after merge, apply` and a letter, with one sentence of reason. Or a split: `fix now, apply` the direct fix, `and fix after merge, apply` the wider fix, with one sentence of reason. Or `ask the user, because` and one sentence that says in plain words which condition of the decision test holds, with its evidence. Do not cite the condition by a number.>
+- **Action:** <`fix now, apply` and a letter. Or `fix after merge, apply` and a letter, with one sentence of reason. Or a split: `fix now, apply` the direct fix, `and fix after merge, apply` the wider fix, with one sentence of reason. Or `ask the user, because` and one sentence that says in plain words why the item needs action now and which condition of the decision test holds, with the evidence. Or `decide after merge, because` and one sentence that says which condition of the decision test holds. Do not cite a condition by a number.>
 ```
 
 In a review and in a message, a problem outside the review scope is not
@@ -285,8 +288,10 @@ End every task with a final report. Under **Fixed**, **Deferred**, and
   request.
 - **Fixed:** each item that the agent fixed. Give its number, its severity,
   a plain explanation, the applied option, what changed, and the commit.
-- **Deferred:** each item or wider fix with `fix after merge`. Give the
-  item number, its severity, the reason, and the follow-up item. When the
+- **Deferred:** each item or wider fix with `fix after merge` or
+  `decide after merge`, in one line. Give the item number, its severity,
+  the reason, and the follow-up item. Do not give a deferred item in
+  full, and do not ask the user to answer it. When the
   repository has a `plans/` directory, give the number of open follow-up
   items. The `plans` skill gives the script that counts them.
 - **Decisions:** each item that the user answered, and its outcome. Then

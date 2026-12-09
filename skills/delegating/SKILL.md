@@ -211,6 +211,8 @@ Codex and Claude sessions. One combined gate verified them.
    - an irreversible or outward-facing action,
    - a High finding with `Action: ask the user`,
    - a choice where any assumption wastes the work.
+   A finding with `Action: decide after merge` is not a decision of this
+   branch. It goes into a follow-up item, not into a message.
    Send the other decisions in one numbered message at the next batch
    boundary, in the layout of the `decisions-and-findings` skill.
    Continue the independent work meanwhile. An unanswered decision stays

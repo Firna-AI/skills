@@ -34,7 +34,7 @@ Fix after merge.>
 - **Previous examples:** <Earlier cases of this class, with commits or files, or "None found".>
 - **Related:** <Each other follow-up item with a link to this one: its path, the kind of link, and what it means. Or delete the slot when the item has no link.>
 - **Recommendation:** <Letter>. <One sentence of reasoning.>
-- **Action:** <`fix after merge, apply` and a letter, with one sentence of reason. Or `ask the user, because` and one sentence that says which condition of the decision test holds.>
+- **Action:** <`fix after merge, apply` and a letter, with one sentence of reason. Or `ask the user` or `decide after merge`, then `because` and one sentence that says which condition of the decision test holds. The branch that takes a Needs decision item asks the user first.>
 
 <A post-merge task.>
 
