@@ -48,6 +48,9 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   choice, the reason, and the date. The `decisions-and-findings` skill
   says which questions are design calls. Put each call in the design of
   the change, marked as your call.
+- When you replace a design call of the branch, keep the old call and
+  add the new one below it, with its date and reason. Name the change in
+  the final report.
 
 ## Decisions
 
