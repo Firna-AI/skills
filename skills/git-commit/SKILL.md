@@ -12,7 +12,9 @@ The section "Dead code" below says when code is dead. A test that the
 removal rule of the `testing` skill covers needs no approval either. The
 plan of the change and a follow-up item that the change fixes are not
 functionality.
-The change deletes them, as the `plans` skill says. Merges and rebases
+The change deletes them, as the `plans` skill says. A fix of a defect,
+behaviour that no requirement, decision, or mockup chose, does not
+override functionality. Merges and rebases
 have their own procedure in the `git-merge` skill.
 
 ## Before and after each commit

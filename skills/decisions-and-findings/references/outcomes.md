@@ -128,7 +128,13 @@ An option is blocked when:
   predicate in the `git-commit` skill. It includes live code, its tests,
   an API, a doc, a mockup, a plan, a migration, and schema. A deletion of
   dead code is not blocked. The plan of the change and a follow-up item
-  that the change fixes are not functionality.
+  that the change fixes are not functionality. A fix of a defect does not
+  override functionality. A defect is behaviour that no requirement,
+  decision, or mockup chose, such as a garbled line or a crash. The fix
+  can change that behaviour on `origin/main`, in every place that has
+  the same defect. Example: a fix that stops secret redaction from
+  garbling the fixed words of the error lines of all commands is not
+  blocked.
 - It deletes, skips, or weakens a test of live code or a gate, or raises
   a time limit. A removal under the removal rule of the `testing` skill
   is not blocked.
