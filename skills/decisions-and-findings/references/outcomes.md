@@ -23,8 +23,8 @@ one of these conditions holds:
 - The recommended option changes an explicit user choice, and no later
   answer of the user covers the change. An explicit user choice is one
   of these:
-  - content on `origin/main`, such as a requirement in a protocol doc or
-    a decision in a plan, because the user merged it,
+  - content on `origin/main`, such as a requirement in a protocol doc,
+    because the user merged it,
   - the user's answer to an item, such as a decision, a finding, or the
     root question of a brainstorm.
 
