@@ -3,25 +3,30 @@
 - **Severity:** Low. **Effort:** Small. **Confidence:** Medium. **Harder later:** No.
 - **Kind:** Fix after merge.
 - **Added:** 2026-12-09, from the branch `calummoore/annotated-screenshot-illustration-hm9j`, review round 1, the wider fix of the finding "The findings checklist lost the PR #108 line".
-- **Location:** `skills/git-merge/SKILL.md`. `skills/git-commit/SKILL.md`, the list "Record in the commit or PR description".
+- **Location:** `skills/git-merge/SKILL.md`, a new section before "After each merge commit" at line 47. `skills/git-commit/SKILL.md`, the list "Record in the commit or PR description" at lines 129 to 144.
 - **Reason:** The fix edits the `git-merge` and `git-commit` skills, which the branch that found the problem did not change.
 
 - **Terms:**
   - **Fold:** the user moves the work of one open pull request into another branch, and then closes that pull request.
+  - **Merge audit:** `skills/git-merge/scripts/audit-merge.sh`, which the section "After each merge commit" of the `git-merge` skill runs after each merge commit.
 - **Background:**
-  - On 2026-12-09 the user chose to fold pull request #108 into the branch `calummoore/annotated-screenshot-illustration-hm9j`. Pull request #108 made a marked screenshot required for each item that shows on a screen.
+  - On 2026-12-09 the user chose to fold pull request #108, branch `calummoore/skills-finding-screenshot-needed-661o`, into the branch `calummoore/annotated-screenshot-illustration-hm9j`. Pull request #108 made a marked screenshot required for each item that shows on a screen.
   - The agent copied the rules of #108 by hand into the new text. It did not merge the branch of #108.
-  - The copy dropped one line of #108: the checklist line of the `findings` skill. The review found the drop, and the fix added the line again.
+  - The copy dropped one line of #108, the last checklist line of the `findings` skill: "Each item whose problem shows on a screen has a picture, or its blocker is under **Checks**." The review found the drop, and the fix added the line again.
   - A preview with `git merge-tree` showed that a merge would have kept that line with no conflict.
 - **Problem:** No rule says how a branch takes in a folded pull request. A hand copy can drop a line, and no record shows the drop.
+- **Picture:** An illustration in the Code form of the section headings of `skills/git-merge/SKILL.md`, with a red mark before "After each merge commit" labelled `1: no section for a folded pull request`.
 - **Impact if no action:** A later fold can lose a rule of the folded pull request, and nobody sees it until a review finds it by chance.
 - **Root question:** When a branch takes in a folded pull request, how does each of its lines stay or get a recorded reason?
 - **Options:**
-  - **A.** Add an entry to the "Record in the commit or PR description" list of the `git-commit` skill: each line of a folded pull request that the change drops, with the reason. Effort: Small.
-  - **B.** Add a rule to the `git-merge` skill: merge the branch of a folded pull request with the merge steps. Do not copy its text by hand. Resolve each conflict, run the merge audit, and record each dropped line with its reason. Put a pointer in the list of the `git-commit` skill. Effort: Small.
-  - **C.** Do A, but list each hunk of the folded pull request, with the place in the change that carries it or the reason for the drop. Effort: Small.
+  - **A.** Add an entry to the "Record in the commit or PR description" list of the `git-commit` skill: each line of a folded pull request that the change drops, with the reason. Cost: it records only a drop that the agent sees. Effort: Small.
+  - **B.** Add a section to the `git-merge` skill, before "After each merge commit": merge the branch of a folded pull request with the steps of the skill. Do not copy its text by hand. Resolve each conflict, run the merge audit, and record each dropped line with its reason. Put a pointer in the list of the `git-commit` skill. Cost: a merge can have conflicts where the branch rewrote the same text. Effort: Small.
+  - **C.** Do A, but list each hunk of the folded pull request, with the place in the change that carries it or the reason for the drop. Cost: a long commit message in a rare case. Effort: Small.
 - **Left out:** A test of the checklist. The `testing` skill gives skills no test.
 - **Wider fix:** B. A merge keeps each line by default, and the merge audit shows each line that a resolution drops.
-- **Previous examples:** Pull request #108, folded on 2026-12-09.
+- **Previous examples:** None found before pull request #108.
+- **Related:**
+  - `plans/follow-ups/git-merge-skill-has-no-checklist.md`: the same file. Its option B lists each step of `skills/git-merge/SKILL.md` by line, and B here adds a section that moves those lines.
+  - `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`: the same files. It cites `skills/git-merge/SKILL.md` line 71 and `skills/git-commit/SKILL.md` line 138, which A and B can move.
 - **Recommendation:** B. It prevents the drop instead of only recording a drop that the agent saw.
 - **Action:** fix after merge, apply B, because it edits the `git-merge` and `git-commit` skills outside the branch that found it.

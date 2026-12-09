@@ -3,7 +3,7 @@
 - **Severity:** Low. **Effort:** Small. **Confidence:** Medium. **Harder later:** No.
 - **Kind:** Fix after merge.
 - **Added:** 2026-12-09, from the branch `calummoore/annotated-screenshot-illustration-hm9j`, review round 1, the wider fix of the finding "The render check names tools a Mac lacks".
-- **Location:** `AGENTS.md` and `CLAUDE.md` of this repository, the section `## Review focus`. `skills/writing-skills/SKILL.md`, the section "The SKILL.md file".
+- **Location:** `AGENTS.md` line 109, the section `## Review focus`. `CLAUDE.md` is a symlink to `AGENTS.md`. `skills/writing-skills/SKILL.md`, the section "The SKILL.md file", lines 62 to 86. `skills/decisions-and-findings/references/pictures.md`, the sections "Screenshot" and "Check".
 - **Reason:** The fix edits the repository rules and the `writing-skills` skill, which the branch that found the problem did not change.
 
 - **Terms:**
@@ -11,17 +11,22 @@
 - **Background:**
   - Skill text names shell commands that an agent runs on the machine of a user. These machines run Linux or macOS.
   - The picture rules first named only `rsvg-convert` and `google-chrome` to render an SVG. A default macOS has neither command. `rsvg-convert` comes from the Homebrew package `librsvg`, and Chrome on macOS installs no `google-chrome` command.
-  - The fix named the macOS Chrome program, Quick Look (`qlmanage -t`), and a last step for a machine where no way works. Nobody ran these on a Mac.
+  - The fix named the macOS Chrome program, Quick Look (`qlmanage -t`), `xmllint`, and a last step for a machine where no way works. Nobody ran these on a Mac.
   - The `## Review focus` of this repository names macOS only for changes under `scripts/`.
-- **Problem:** No rule says that a command in skill text must work on macOS and on Linux. The review of the picture rules found the gap only by chance.
+- **Problem:** No rule says that a command in skill text must work on macOS and on Linux. The review of the picture rules found the gap only by chance. The capture step of the screenshot rules named only `google-chrome` from commit `c4b28da` (#103) until this branch.
+- **Picture:** An illustration in the Code form of the capture step of `screenshots.md` at commit `c4b28da`, with a red box on `google-chrome` labelled `1: no macOS way`.
 - **Impact if no action:** An agent on a Mac meets a command that does not exist. It skips the step or spends time to find another way.
 - **Root question:** How does each command that skill text names work on every machine that runs the skills?
 - **Options:**
-  - **A.** Run the macOS ways of the picture rules once on a Mac, and correct them. Effort: Small.
-  - **B.** Do A. Also add a line to `## Review focus` in `AGENTS.md` and `CLAUDE.md`: a command that skill text names works on macOS and on Linux, or the text names a way for each. Add the same rule to "The SKILL.md file" in the `writing-skills` skill. Effort: Small.
+  - **A.** Run the macOS ways of the picture rules once on a Mac, and correct them. The `run_mac_command` tool of Conductive runs a command on the Mac of a member, after that member approves it. Cost: one approval of a member. It fixes only the picture rules. Effort: Small.
+  - **B.** Do A. Also add a line to `## Review focus` in `AGENTS.md`: a command that skill text names works on macOS and on Linux, or the text names a way for each. Add the same rule to "The SKILL.md file" in the `writing-skills` skill. Cost: one more review point, and the author must know the tools of both platforms. Effort: Small.
   - **C.** Add a script to the `decisions-and-findings` skill that renders an SVG to PNG on Linux and on macOS. It needs a shell test with fake tools and one run on a Mac. Effort: Medium.
 - **Left out:** A check in `scripts/check.sh` that finds commands in skill text. It cannot tell a command from an example, and a new check needs the user.
 - **Wider fix:** B. It catches the class for every tool and every skill.
-- **Previous examples:** Commit `47be22c` (#128) wrote its script for Bash 3.2 and BSD tools. The `## Review focus` names GNU `timeout` as a tool that macOS lacks.
+- **Previous examples:** `google-chrome` with no macOS way in the screenshot rules, from commit `c4b28da` (#103). The `## Review focus` names GNU `timeout` as a tool that macOS lacks.
+- **Related:**
+  - `plans/follow-ups/route-commands-name-only-conductor.md`: the same class. Skill text names `conductor`, which a Conductive computer lacks.
+  - `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`: the same file. Its option F also adds a rule to `skills/writing-skills/SKILL.md`, and B moves line 131, which that item cites.
+  - `plans/follow-ups/git-merge-skill-has-no-checklist.md`: the same file. It cites `skills/writing-skills/SKILL.md` line 86, inside the section where B adds its rule.
 - **Recommendation:** B. It proves the current text and prevents the class at small cost.
-- **Action:** fix after merge, apply B, because it edits the repository rules and the `writing-skills` skill outside the branch that found it.
+- **Action:** fix after merge, apply B, because it edits the repository rules and the `writing-skills` skill outside the branch that found it. A Mac is available through the `run_mac_command` tool, so B is not blocked.

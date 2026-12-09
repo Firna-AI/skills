@@ -126,7 +126,7 @@ Follow these rules:
 - Use only shapes and text. Do not use a script, an external image, or an
   external font.
 - Write `&lt;`, `&gt;`, and `&amp;` for `<`, `>`, and `&` in a text.
-- Replace a secret, a token, or personal data with `<redacted>`.
+- Replace a secret, a token, or personal data with `[redacted]`.
 
 This skeleton marks one line of code:
 
@@ -162,10 +162,18 @@ Check these points:
 
 Fix the picture and look again when one of these fails.
 
-When no way to render works, check the SVG text. Check the quoted lines
-and the secrets there. Send the SVG, and say in its sentence that nobody
-looked at its layout. Name the blocked render check under **Checks** in
-the final report.
+When no way to render works, check the SVG text:
+
+1. Check the quoted lines and the secrets in the text.
+2. Check that the SVG parses. Use `xmllint --noout <number>.svg`, or this
+   command:
+
+   ```sh
+   python3 -c 'import sys, xml.dom.minidom as m; m.parse(sys.argv[1])' <number>.svg
+   ```
+
+3. Send the SVG. Say in its sentence that nobody looked at its layout.
+4. Name the blocked render check under **Checks** in the final report.
 
 ## Store
 
@@ -215,9 +223,22 @@ repository root breaks there.
 - **Picture:** The Save and Cancel buttons overlap on the invoice form. The red box marks them. Path: `.context/reviews/<branch>/pictures/1.png`. Commit: `4f2a9c1`.
 ```
 
-A plan, a follow-up item, a commit message, and a pull request
-description give the sentence only. Git tracks them or GitHub shows them,
-and neither can reach a file under `.context/`.
+Git tracks a plan, a follow-up item, a commit message, and a pull
+request description, or GitHub shows them. None of them can reach a file
+under `.context/`. So they give no path:
+
+- A commit message and a pull request description give the sentence
+  only.
+- A plan and a follow-up item give a picture plan. It is one sentence
+  that says what a picture of the item's own problem must show at its
+  **Location**, and what the mark must mark.
+- When the picture of the source finding was blocked, the picture plan
+  also names the blocker.
+- A wider fix that is split off plans a picture of its class problem,
+  not of the fixed finding.
+
+A picture plan stays true when the source picture is planned, made, or
+blocked. The later branch makes a new picture from it.
 
 ## Again
 

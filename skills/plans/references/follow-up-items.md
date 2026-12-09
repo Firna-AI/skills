@@ -38,11 +38,10 @@ not have the plan, the review report, or the findings file.
   Copy a failure text, a count, or a command. Do not point to it.
 - Do not depend on a plan, a review report, a findings file, a file under
   `.context/`, a pull request, a chat, or another workspace.
-- When the source item has a **Picture**, give its sentence only.
-  Describe in words what the picture showed.
-- When the source item has `None, because <the blocker>`, say what the
-  picture must show. Name the blocker. Then the later branch can make the
-  picture.
+- Give a picture plan in the **Picture** slot. The "Saved files"
+  section of the picture rules of the `decisions-and-findings` skill
+  says what it holds. An older item can lack the slot. Add it when a
+  change next edits the item.
 - In the body, do not use a number that only another document explains,
   such as "user item 104", "finding 11", "M14", or "condition 3". Say
   what it stands for. For a decision, give its choice and its date.

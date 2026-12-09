@@ -21,7 +21,7 @@
     - `skills/implementation-review/templates/findings.md`: 23.
     - `skills/mockups/SKILL.md`: 50.
     - `skills/plans/SKILL.md`: 112, 145, 152, 220.
-    - `skills/plans/references/follow-up-items.md`: 153.
+    - `skills/plans/references/follow-up-items.md`: 152.
     - `skills/plans/templates/follow-up.md`: 26, 48.
     - `skills/plans/templates/plan.md`: 17, 76.
     - `skills/product-ui/SKILL.md`: 15, 82, 86.
@@ -37,7 +37,8 @@
     - `skills/writing-skills/references/forms.md`: 90.
   - The repository `AGENTS.md`, lines 24, 30, 37, 44, and 48: copies of the 5 long sentences of the template, in its `## Communication` section.
   - The descriptions: line 3 of each of the 21 files `skills/<name>/SKILL.md`.
-- **Reason:** The fix edits 31 files, and on 2026-12-03 the brief of the branch that found the problem allowed that branch only one sentence in one skill.
+  - For option F: `skills/writing-skills/SKILL.md` line 72, the STE rule, and its `## Checklist`.
+- **Reason:** The fix edits each file of the list above, and on 2026-12-03 the brief of the branch that found the problem allowed that branch only one sentence in one skill.
 
 - **Terms:**
   - **Simplified Technical English (STE):** the controlled English of the standard ASD-STE100, with short sentences, one instruction in each sentence, and the active voice.
@@ -52,11 +53,12 @@
   - `skills/agents-md/templates/AGENTS.md` repeats rules of `global/AGENTS.md`. The repository `AGENTS.md` keeps its `## Communication` section a copy of the same section of the template. A change to a rule that two of these files state changes both in one branch.
   - How the count was made: it read the 55 files that `git ls-files 'skills/*.md' global/AGENTS.md` lists. It left out the frontmatter, code blocks, tables, headings, and HTML comments. It joined each paragraph and each list item across wrapped lines. It ended a sentence at ".", "?", or "!" before a space, also when only closing code marks, quotes, or brackets stand between them. It did not count a checkbox `[ ]` as a word. It counted each inline code span as one word.
 - **Problem:** On 2026-12-03, 70 sentences of body text had more than 25 words, up to 44: 65 in 29 files under `skills/`, and 5 in `global/AGENTS.md`. Another 236 sentences in 48 files had 21 to 25 words, and each of them that gives an instruction passes the cap of 20 words. On 2026-12-06, 71 sentences in 31 files had more than 25 words, and 235 sentences had 21 to 25 words. Commit `6aca0f9` (#116) had made the sentence at `skills/testing/references/deterministic-tests.md:71` longer. Each of the 21 descriptions is one sentence of 31 to 97 words.
+- **Picture:** An illustration in the Code form of the **Checks** sentence of `skills/findings/SKILL.md` at line 72, with a red box on the sentence labelled `1: 32 words, cap 25`.
 - **Impact if no action:** An agent reads a long sentence with several clauses at the moment it must act, and it can miss a condition. New text copies the long form: the first text of the branch that added this item had a sentence of 31 words.
 - **Root question:** How does the text of the shared skills and the always-on rules keep each sentence within the STE caps?
 - **Options:**
   - **A.** Change nothing now. A later change splits each long sentence of a paragraph that it edits. The count falls slowly, and new long sentences can still come. Effort: Small.
-  - **B.** In one branch, split each of the 69 body sentences of more than 25 words that is not an example description, file by file, and keep each meaning. Keep the 21 descriptions and the two quoted examples of a description: each is one list of triggers, in the form that the `writing-skills` skill gives. Give the repository `AGENTS.md` the same 5 splits as the template. The diff touches 31 files: 29 under `skills/`, `global/AGENTS.md`, and the repository `AGENTS.md`. The split sentences of `global/AGENTS.md` load into every session. B leaves the 235 sentences of 21 to 25 words. Effort: Medium.
+  - **B.** In one branch, split each body sentence of the list above that is not an example description, file by file, and keep each meaning. Keep the 21 descriptions and the two quoted examples of a description: each is one list of triggers, in the form that the `writing-skills` skill gives. Give the repository `AGENTS.md` the same 5 splits as the template. The diff touches each file of the list and the repository `AGENTS.md`. The split sentences of `global/AGENTS.md` load into every session. B leaves the 235 sentences of 21 to 25 words. Effort: Medium.
   - **C.** Do B. Also split each of the 21 descriptions into sentences of 25 words or fewer, for example one sentence for each group of triggers, and the two quoted examples with them. Every description changes, and each must still load its skill at the same moments. Effort: Medium.
   - **D.** Add a warning to `scripts/check.sh` for a sentence of more than 25 words, as it warns for a `SKILL.md` of more than 200 lines. The split of Markdown into sentences is a heuristic, and a new lint needs the user's approval. Effort: Medium.
   - **E.** Do B. Also split each sentence of 21 to 25 words that gives an instruction. Each of the 235 sentences first needs a call on its kind. Effort: Large.
@@ -73,5 +75,9 @@
   - `plans/follow-ups/mockups-skill-names-only-two-product-ui-rules.md`: the same file, `skills/mockups/SKILL.md`, which has a sentence of 32 words at line 50. A branch that edits it can split this sentence too.
   - `plans/follow-ups/route-commands-name-only-conductor.md`: the same line under option C only, `skills/delegating/SKILL.md` line 3, the `delegating` description. Option C of that item updates this description, and option C here splits it. The two branches must agree on its text.
   - `plans/follow-ups/mockup-alignment-rule-ignores-mockup-milestone.md`: the same lines. That item quotes the sentence at `skills/decisions-and-findings/references/outcomes.md:64` and cites lines of `skills/finish-work/SKILL.md` and `skills/implementation-review/references/review-prompt.md`. A split in these files can move those lines. The branch that fixes either item updates the line citations of the other.
+  - `plans/follow-ups/follow-up-citations-need-a-name.md`: the same list. Its option C needs an exception for a long list of lines, such as this one.
+  - `plans/follow-ups/follow-up-citations-moved-on-main.md`: the same file. Its fix corrects lines of this list that commits on `main` moved, and adds the long sentences that the list lacks.
+  - `plans/follow-ups/skill-commands-lack-a-macos-way.md`: the same file. Its option B and option F here both add a rule to `skills/writing-skills/SKILL.md`.
+  - `plans/follow-ups/folded-pull-request-copied-by-hand.md`: the same files. Its fix edits `skills/git-merge/SKILL.md` and the list of `skills/git-commit/SKILL.md` that this list cites.
 - **Recommendation:** F. It removes each sentence that passes both caps, whatever its kind, in one reviewed change, and it stops new long sentences at writing time. The sentences of 21 to 25 words each need a call on their kind, and the descriptions keep the form that their own rule gives.
 - **Action:** fix after merge, apply F, because each split keeps the meaning of its rule, and the caps in `writing-skills` add no lint.
