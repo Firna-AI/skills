@@ -9,9 +9,11 @@
 <The body holds every fact that the work needs. A reader with only the
 repository and this file can understand it, decide, and do the work. Do
 not depend on a plan, a review report, a findings file, `.context/`, a
-pull request, or a link. Read "Writing an item" in
-`references/follow-up-items.md` of the `plans` skill. Keep the slots of
-the item's kind and delete the slots of the other kind.>
+pull request, or a link. For a protocol rule, name the path and the
+heading of its section: the latest rule is in force. Read "Writing an
+item" and "Working on an item" in `references/follow-up-items.md` of the
+`plans` skill. Keep the slots of the item's kind and delete the slots of
+the other kind.>
 
 <Every kind except a post-merge task. The slots are the item layout of the
 `decisions-and-findings` skill. Fill each slot. The item holds one root
