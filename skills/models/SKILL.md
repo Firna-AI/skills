@@ -17,11 +17,11 @@ else does. The `delegating` skill says where and how each action runs.
 | --- | --- | --- | --- | --- |
 | `brainstorming` | claude | `opus-5-5-1m` | `max` | Goal reviews, design options, and candidate changes before a plan exists. |
 | `default orchestrator` | claude | `opus-5-5-1m` | `max` | The session that manages a workspace. It plans, delegates the milestones, checks the delegated work, and reports. |
-| `non-ui implementor` | codex | `gpt-6.2-sol`, backup `opus-5-5-1m` | `max` | Code that is not UI: backend, scripts, tests, and tooling. |
+| `non-ui implementor` | claude | `opus-5-5-1m` | `max` | Code that is not UI: backend, scripts, tests, and tooling. |
 | `ui implementor` | claude | `opus-5-5-1m` | `high` | Screens, components, styles, and mockups. |
 | `docs implementor` | claude | `opus-5-5-1m` | `high` | Internal docs, for the team: protocol docs, architecture docs, READMEs, and plans. |
 | `external docs implementor` | claude | `opus-5-5-1m` | `high` | External docs, for readers outside the team: user guides, API guides, help articles, and release notes. |
-| `merge-conflict resolver` | claude | `opus-5-5-1m` | `high` | The conflict resolution of a merge or a rebase, path by path, as the `git-merge` skill says. |
+| `merge-conflict resolver` | codex | `gpt-6.2-sol` | `max` | The conflict resolution of a merge or a rebase, path by path, as the `git-merge` skill says. |
 | `first-pass review agent` | codex | `gpt-6.2-sol`, backup `opus-5-5-1m` | `max` | The implementation review and plan reviews. |
 | `second-pass review agent` | claude | `opus-5-5-1m` | `max` | The finding checks of a review, the options check of plan decisions, and investigations of a decision or a finding. |
 
