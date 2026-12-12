@@ -1,0 +1,31 @@
+# Follow-up citations need a name
+
+- **Severity:** Low. **Effort:** Medium. **Confidence:** Medium. **Harder later:** No.
+- **Kind:** Needs decision.
+- **Added:** 2026-12-09, from the branch `calummoore/annotated-screenshot-illustration-hm9j`, review round 2, the wider fix of the finding "Follow-up items keep facts this branch made stale".
+- **Location:** `skills/plans/templates/follow-up.md` line 6, the **Location** slot. `skills/plans/references/follow-up-items.md`, the sections "Writing an item" and "Checking new items".
+- **Reason:** The fix changes the form of every follow-up item in every repository, and the branch that found the problem was about pictures.
+
+- **Terms:**
+  - **Citation:** a path and a line number in a follow-up item that points at the text that the item is about.
+- **Background:**
+  - The follow-up template asks for "Each file path and line" in **Location**. Items also cite lines in **Background** and **Related**.
+  - A change that adds or removes lines above a cited line moves it.
+  - "Keeping an item current" in `follow-up-items.md` now says that a change corrects each cited line that it moves. That rule depends on the agent.
+- **Problem:** A citation with only a line number gives no way to find its text after a move. Commits `f0161e2` (#124), `31c74da` (#125), and `65edf24` (#127) moved cited lines and updated no item. In the branch `calummoore/annotated-screenshot-illustration-hm9j`, the commit that added the rule about moved lines also wrote "line 73" for an entry that was on line 75.
+- **Picture:** An illustration in the Code form of line 18 of `plans/follow-ups/mockup-alignment-rule-ignores-mockup-milestone.md` above the `outcomes.md` lines where the cited text now stands, with a red box on the number `124-126` labelled `1: no name to find the moved text`.
+- **Impact if no action:** Each later change can make citations wrong again. Each later branch spends time to find the cited text.
+- **Root question:** How does a follow-up item lead its reader to the cited text after a later change moves its lines?
+- **Options:**
+  - **A.** Change nothing in the form. Rely on "Keeping an item current". It costs nothing, but the rule broke in the commit that added it. Effort: Small.
+  - **B.** Pin each item to a commit. Each line number is correct at that commit. The reader maps the lines to the head. Cost: each reader maps each line, and the item check reports pinned lines that differ from the head. Effort: Small.
+  - **C.** In the **Location** slot of the template and in "Writing an item", ask for a name next to each cited line: a heading, a field, or the first words of the sentence. Allow a plain list of lines for a long list, with the commit at which the lines are correct. Add a point to the prompt of "Checking new items": each cited line has a name, or its list names a commit. An existing item takes the form when a change next edits it. The **Location** slot of the item layout in the `decisions-and-findings` skill stays, because the reader of a message reads it at once. Cost: longer citations. Effort: Medium.
+- **Left out:** Cite by a name only, with no line number. The line gives a fast lookup, and C keeps both. A lint over cited lines. A prose citation has no target that a script can check, and a new lint needs the user.
+- **Wider fix:** C. Each new item starts from the template, so each citation gets a name that still finds its text after a move.
+- **Previous examples:** Commits `f0161e2` (#124), `31c74da` (#125), and `65edf24` (#127). Both review rounds of the branch `calummoore/annotated-screenshot-illustration-hm9j`.
+- **Related:**
+  - `plans/follow-ups/follow-up-citations-moved-on-main.md`: a case of this class. When C applies first, its fix cites the corrected lines with a name.
+  - `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`: its long list of lines is the case that needs the exception of C. C also adds text above `follow-up-items.md` line 152, which that item cites.
+  - `plans/follow-ups/mockup-alignment-rule-ignores-mockup-milestone.md`: its line 18 is the example in **Picture**.
+- **Recommendation:** C. A name finds the text after any move, and the item check catches a citation without one.
+- **Action:** ask the user, because C changes the form of the follow-up template, which is on `main`, so it changes an explicit user choice.

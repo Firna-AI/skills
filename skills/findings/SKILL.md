@@ -48,7 +48,9 @@ the user asks for it.
    the fix commits, the deferrals with their follow-up items, and each
    changed field.
 5. Check each open item against the current code. Update each field that
-   the code changed.
+   the code changed. Give each finding that you give in full its
+   picture. The "Again" section of the picture rules says when to make a
+   new one.
 6. Find each open item that changed since the last message that gave it
    in full. The "Open items" section says what counts as a change.
 7. Write each item with the rules in the "Explaining items again" section
@@ -69,8 +71,9 @@ lines:
   **Decisions**.
 - **Checks:** the records that you opened in this turn, each entry that
   you rebuilt from a review report, each item that you could not rebuild,
-  and each finding that a check removed. Do not name a record that you
-  did not open.
+  and each finding that a check removed. Also each finding given in full
+  without a picture, with the blocker. Do not name a record that you did
+  not open.
 - **Open:** one line for each open item, as the "Final report" section
   says. A `fix now` finding without a commit goes here too, as work in
   progress.
@@ -89,3 +92,5 @@ lines:
       under the label of its outcome.
 - [ ] The recorded numbers and option letters are kept.
 - [ ] Each open item was checked against the current code.
+- [ ] Each finding given in full has a picture, or its blocker is under
+      **Checks**.

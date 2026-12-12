@@ -38,8 +38,10 @@ not have the plan, the review report, or the findings file.
   Copy a failure text, a count, or a command. Do not point to it.
 - Do not depend on a plan, a review report, a findings file, a file under
   `.context/`, a pull request, a chat, or another workspace.
-- When the source item has a **Screenshot**, give its sentence only.
-  Describe in words what the picture showed.
+- Give a picture plan in the **Picture** slot. The "Saved files"
+  section of the picture rules of the `decisions-and-findings` skill
+  says what it holds. An older item can lack the slot. Add it when a
+  change next edits the item.
 - In the body, do not use a number that only another document explains,
   such as "user item 104", "finding 11", "M14", or "condition 3". Say
   what it stands for. For a decision, give its choice and its date.
@@ -170,6 +172,10 @@ it stands alone. A later change can make such a copy wrong.
   heading of each protocol section that the change edits. Also search for
   the words of each decision that the change replaces: its subject and
   its old choice.
+- A change that edits a file can move the lines that an item cites. In
+  the same change, correct each cited line that moved.
+- To find these items, search `plans/follow-ups/` for the path of each
+  file that the change edits. Check the lines that each item cites.
 - In each item that you find, correct each field that the change makes
   wrong. Give the new decision with its choice and its date.
 

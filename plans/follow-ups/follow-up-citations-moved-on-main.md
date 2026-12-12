@@ -1,0 +1,32 @@
+# Follow-up citations moved by merges on main
+
+- **Severity:** Low. **Effort:** Small. **Confidence:** High. **Harder later:** No.
+- **Kind:** Outside the scope.
+- **Added:** 2026-12-09, from the branch `calummoore/annotated-screenshot-illustration-hm9j`, review rounds 1 and 2: new problems that the finding checks and the item check found.
+- **Location:**
+  - `plans/follow-ups/mockup-alignment-rule-ignores-mockup-milestone.md`: lines 6 and 19, the citations of `skills/finish-work/SKILL.md:181`. Line 18, the citation `outcomes.md:124-126`. Lines 22 and 34, the other citations of `outcomes.md`.
+  - `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`: line 13, the `outcomes.md` entry of the list of long sentences. Line 23, the `plans/SKILL.md` entry. Line 26, the `plan.md` entry. Line 35, the `typescript/SKILL.md` entry. The **Related** entry for `mockup-alignment-rule-ignores-mockup-milestone.md`, which cites `outcomes.md:64`.
+- **Reason:** Commits on `main` moved these lines, not the branch that found them. The `implementation-review` skill leaves a problem outside the diff to a separate branch.
+
+- **Terms:**
+  - **Long-sentences item:** `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`. It lists each skill sentence of more than 25 words by the line where the sentence starts.
+- **Background:** Two follow-up items cite lines of skill files by number. Commits on `main` added lines to the cited files and updated no item. On 2026-12-09, an item check counted these moves:
+  - `65edf24` (#127) moved the `outcomes.md` lines down by eight. For example, `outcomes.md:124-126` is now at 132-134. It also moved `finish-work/SKILL.md:181` to 189.
+  - `f0161e2` (#124) and later commits moved the `plans/SKILL.md` lines 112, 145, 152, and 220 to 122, 155, 164, and 232, and `plan.md` line 76 to 79.
+  - `typescript/SKILL.md` line 31 is now 32.
+  - New skills and edits on `main` added long sentences that the long-sentences item lacks: `skills/delegating/SKILL.md` lines 186 and 204, `skills/dependencies/SKILL.md` lines 9, 81, 100, and 114, `skills/dependencies/references/ecosystems.md` line 12, and `skills/finish-work/SKILL.md` line 126.
+- **Problem:** The two items send a reader to the wrong lines, and the long-sentences list misses eight sentences. The evidence is the count above, made with the method that the long-sentences item gives.
+- **Picture:** An illustration in the Code form of line 18 of `mockup-alignment-rule-ignores-mockup-milestone.md` above `outcomes.md` lines 124-134, with a red box on `outcomes.md:124-126` labelled `1: eight lines too low`.
+- **Impact if no action:** A later branch reads the wrong lines and must search for the cited text. The long-sentences fix misses eight sentences.
+- **Root question:** How do the two items point at the right lines at the head of `main`?
+- **Options:**
+  - **A.** Count the cited sentences again at the head of `main`. Correct each line number in the two items, and add the missing long sentences to the list. Cost: one count. A later change can move the lines again. Effort: Small.
+- **Left out:** Cite by a name instead of a line. It changes the form that the follow-up template sets, so `plans/follow-ups/follow-up-citations-need-a-name.md` weighs it. Fewer than three approaches are real, because the fix is a count.
+- **Wider fix:** None in this item. "Keeping an item current" in `skills/plans/references/follow-up-items.md` now asks each change to correct the lines that it moves. `plans/follow-ups/follow-up-citations-need-a-name.md` holds the wider fix of the class.
+- **Previous examples:** Commit `31c74da` (#125) moved `review-prompt.md` lines that `mockup-alignment-rule-ignores-mockup-milestone.md` cited.
+- **Related:**
+  - `plans/follow-ups/follow-up-citations-need-a-name.md`: the wider fix of the same class. When it applies first, cite the corrected lines with a name too.
+  - `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`: the same file. This fix edits its list, and a split of a long sentence there moves the lines again.
+  - `plans/follow-ups/mockup-alignment-rule-ignores-mockup-milestone.md`: the same file. This fix edits its citations.
+- **Recommendation:** A. It is the only real fix.
+- **Action:** fix after merge, apply A, because commits on `main` moved the lines, so the fix is outside the scope of the branch that found it.
