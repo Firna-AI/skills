@@ -143,6 +143,8 @@ body. The format enables automated changelogs and readable history.
   - in the description of a pull request into `main`, first, the section
     `Needs an answer before merge`, as the `finish-work` skill says
   - each follow-up item that the change adds or deletes
+  - each check that could not run before the merge, with what it needs,
+    as the `plans` skill says under "Completion boundary"
   - the finding that a fix commit resolves, by number
 - When a later commit changes what the pull request description says,
   update the description.
