@@ -1,6 +1,6 @@
 ---
 name: mockups
-description: Use before you create or change a mockup under docs/mockups, a screen component, a user flow, or a Mokly entry, component, or configuration, when a plan has a mockup milestone or a feature needs a new screen, when a mockup milestone ends, when a question is about what a screen shows, when a page needs more than five screens, when a user flow needs a screen that does not exist, and when generated mockup output looks wrong or is about to be edited or committed.
+description: Use before you create or change a mockup under docs/mockups, a screen component, a user flow, or a Mokly entry, component, or configuration, when a plan has a mockup milestone or a feature needs a new screen, when a mockup milestone ends, when an option changes what a screen shows, when a page needs more than five screens, when a user flow needs a screen that does not exist, and when generated mockup output looks wrong or is about to be edited or committed.
 ---
 
 # Mockups
@@ -24,40 +24,54 @@ skill apply to mockups too.
 
 The design gate is the stop after the first mockup milestone of a plan.
 The user reviews the design there before the work that builds it starts.
+The agent that owns the plan runs the gate. A delegate that does the
+mockup milestone reports to that agent. The delegate does not ask the
+user.
 
-1. Finish the mockup milestone. Run the mockup check named in `AGENTS.md`,
-   and smoke-test the changed pages.
-2. Send one message to the user. Give a screenshot of each new or changed
-   screen, as the `decisions-and-findings` skill says, and the path of its
-   mockup page. List the design calls that the mockups show. Give each
-   open design question as an item with its variations.
-3. Stop. Do not start a milestone that depends on the mockup milestone
-   until the user approves the design. Do the work that does not depend
-   on it.
-4. When the user asks for changes, add a mockup milestone for them. When
-   it is done, ask again.
-5. Record the approval and its date in the plan, as a user decision.
+1. Complete the other TODOs of the mockup milestone. Build the variations
+   of each open screen question. Commit and push the mockups.
+2. Send one message to the user. Give a picture of each new or changed
+   screen and the path of its mockup page. List the design calls that the
+   mockups show. Give each open screen question as an item with its
+   variations.
+3. Stop. A milestone that depends on the mockup milestone waits for the
+   approval. Do the work that does not depend on it.
+4. When the user asks for changes, add a mockup milestone for them. This
+   milestone ends at the design gate again.
+5. Record the approval and its date with the user decisions of the plan.
+   An approval needs no options check.
 
-Silence is not approval. A later mockup milestone has no design gate. Its
-design questions follow the next section.
+Silence is not approval. The approved mockups are an explicit user
+choice. A later change to them goes to the user under the decision test
+of the `decisions-and-findings` skill. Other later mockup milestones have
+no design gate.
 
-## Design questions
+## Screen questions
 
-A design question is a question about what a screen or a user flow shows:
-the layout, the content, the controls, or the steps. A variation is one
-mockup of one option of a design question.
+A screen question is an item whose options change what a screen or a
+user flow shows: the layout, the content, the controls, or the steps. It
+can be a question or a finding. A variation is one mockup of one option
+of a screen question.
 
-- When a design question goes to the user under the decision test of the
-  `decisions-and-findings` skill, build a variation for each option first.
-  Then ask, once all variations exist. Do not ask a design question with
-  words only.
-- Each variation has the mobile and the web variant, as the next section
-  says. Put the variations of one question on one mockup page, one
-  labelled section for each option letter.
-- In the item, give a screenshot of each variation under its option, and
-  the path of the page.
-- After the user chooses, keep the chosen variation as the mockup. Delete
-  the other variations.
+- When a screen question goes to the user, build a variation for each
+  option first. Ask only when all variations exist. Do not ask a screen
+  question with words only.
+- The decision test of the `decisions-and-findings` skill says whether a
+  screen question goes to the user. The root question of a brainstorm
+  always goes to the user.
+- Give each variation the mobile and the web variant, as the next section
+  says. Build its screens as separate screen components.
+- Put the variations of one question on one mockup page, with one
+  labelled section for each option letter. Link that page from the
+  owning screen-spec page. When the page would pass five screens, give
+  each option its own sub-page.
+- Take a picture of each variation as the screenshots reference of the
+  `decisions-and-findings` skill says, without marks. Put the mobile and
+  the web variant side by side. In the item, give the picture under its
+  option, and give the path of the page.
+- After the user chooses, move the chosen screens into the owning
+  screen-spec page and its user flows. Delete the question page and the
+  other variations.
 - When the question comes up before the mockup milestone, for example in
   a brainstorm, the mockup milestone builds its variations. The design
   gate asks it.

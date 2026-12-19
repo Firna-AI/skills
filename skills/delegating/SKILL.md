@@ -233,5 +233,6 @@ Codex and Claude sessions. One combined gate verified them.
 - [ ] The ledger and the reports are under `.context/`, not in the plan.
 - [ ] Open items held no merge into a branch other than `main`. Each
       dependent milestone started at the first merge of its dependencies,
-      unless a `fix now` finding changed an interface that it uses. Its
+      unless a `fix now` finding changed an interface that it uses, or it
+      waited for the design gate. Its
       prompt lists the open items and the running fixes under Constraints.

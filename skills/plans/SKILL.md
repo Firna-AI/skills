@@ -23,7 +23,9 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   once. Do not ask for permission to plan or to start.
 - When no user message or recorded decision chooses the approach of the
   change, brainstorm first with the `brainstorming` skill. The plan starts
-  from the approach that the brainstorm chose.
+  from the approach that the brainstorm chose. When the root question is
+  a screen question, the plan holds it as an open decision. The mockup
+  milestone builds its variations, and the design gate asks it.
 - Commit the plan with the work of the first milestone. Do not commit a
   new plan alone to report it. When an open decision blocks all milestone
   work, commit and push the plan with its open decisions.
@@ -59,8 +61,8 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 - A design decision can come up during the implementation too. Record
   it in the plan when you find it. Do the work that the answer does not
   affect. Then ask, and wait for the answer before you build what it
-  affects. A design question, about what a screen shows, gets a mockup
-  variation for each option before you ask, as the `mockups` skill says.
+  affects. A screen question gets a mockup variation for each option
+  before you ask. The `mockups` skill defines it.
 - Ask only when the outcome rules of the `decisions-and-findings` skill
   give `ask the user`. Record a `decide after merge` choice as a
   follow-up item. Make every other choice a design call.
@@ -98,12 +100,13 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   milestone. Include every product area of the plan. When the repository
   has no mockup catalogue tooling yet, the mockup milestone also sets up
   that tooling.
-- As the last TODOs of the mockup milestone, update the design and the
-  TODOs of the plan for each problem that the mockups show. Add a
-  decision when the decision test of the `decisions-and-findings` skill
-  says so. Then stop at the design gate of the `mockups` skill. The
-  milestones that depend on the first mockup milestone start only after
-  the user approves the design.
+- Near the end of the mockup milestone, update the design and the TODOs
+  of the plan for each problem that the mockups show. Add a decision when
+  the decision test of the `decisions-and-findings` skill says so. Then
+  build the variations of each open screen question.
+- The first mockup milestone ends at the design gate of the `mockups`
+  skill. The milestones that depend on it start only after the user
+  approves the design.
 - The documentation milestone comes directly after the mockup milestone.
   When the plan has no mockup work, the documentation milestone is
   Milestone 1. It updates the relevant documentation and protocol or spec
@@ -120,11 +123,14 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 - A mockup milestone holds only mockup work. No other milestone holds
   mockup work. Keep backend changes and UI implementation in separate
   milestones too. Mockups complete before UI implementation begins.
-- Add another mockup milestone only for review fixes, for the changes
-  that the user asks for at the design gate, for the variations of a
-  design question, or for a genuine mockup gap that implementation
-  finds. When you add milestones for review
-  fixes or for a mockup gap, put the new mockup milestone first among them.
+- Add another mockup milestone only for these reasons:
+  - review fixes,
+  - the changes that the user asks for at the design gate,
+  - the variations of a screen question, or the clean-up after its
+    answer,
+  - a genuine mockup gap that implementation finds.
+- When you add milestones for review fixes or for a mockup gap, put the
+  new mockup milestone first among them.
 - A milestone with UI or mockup work has a tag line directly below its
   heading: `Tags: ui` or `Tags: mockup`. A tagged milestone has no backend
   work. If backend work is missing while you implement a tagged milestone,
