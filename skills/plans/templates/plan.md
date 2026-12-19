@@ -35,6 +35,8 @@ of the plan.>
 - [ ] Run the mockup check named in `AGENTS.md`. Smoke-test the changed pages.
 - [ ] Update the design and the TODOs of this plan for each problem that the
       mockups show.
+- [ ] Design gate: send the mockups to the user for review, as the `mockups`
+      skill says. Record the approval and its date in this plan.
 
 ## Milestone 2: Documentation and protocol
 

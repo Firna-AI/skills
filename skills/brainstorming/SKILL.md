@@ -16,6 +16,13 @@ or plans, and do not commit. Do not build a mockup or a spike. The
 mockup milestone of the plan makes the pictures. Keep the notes, the
 reports, and the user's answers under `.context/<topic>/`.
 
+A design question is a question about what a screen or a user flow
+shows. Do not ask a design question in the brainstorm. Record it with its
+options. The mockup milestone builds a mockup variation for each option,
+and the design gate asks it, as the `mockups` skill says. When the root
+question is a design question, the brainstorm ends with its options. Then
+write the plan, as "The end" below says.
+
 When the user's message or a recorded decision already chooses the
 approach, skip the brainstorm. Go on with the request, and name the
 message or the decision that chose the approach. A decision covers the
@@ -71,7 +78,8 @@ read is not anchored on yours.
 - Keep each approach that has a real trade-off against the others.
   Recommend one.
 - The root question is always an item for the user. Giving the user the
-  options is the point of a brainstorm.
+  options is the point of a brainstorm. A design question is the one
+  exception: the design gate asks it with mockup variations.
 - Apply the decision test of the `decisions-and-findings` skill to each
   other open question. A question that passes and that the change needs
   is an item. A question that passes and can wait until after the merge
@@ -112,7 +120,7 @@ recommended approach.
 ## 7. The end
 
 - The brainstorm ends when the user chooses the approach. It also ends
-  when the user stops it.
+  when the user stops it, or when the root question is a design question.
 - For a question, give the answer and its reasons.
 - For a change, write the plan and start the implementation at once, as
   the `plans` skill says. Do not ask for approval of the plan.
@@ -135,9 +143,12 @@ recommended approach.
 - [ ] At least three distinct approaches. Each assumption that all the
       approaches share is named with its source.
 - [ ] Each approach that you left out has one line with its reason.
-- [ ] The root question is an item for the user. One message holds every
-      item, in the `decisions-and-findings` layout. Every other question
-      is a design call in the final report.
+- [ ] The root question is an item for the user, unless it is a design
+      question. One message holds every item, in the
+      `decisions-and-findings` layout. Every other question is a design
+      call in the final report.
 - [ ] Nothing in the repository changed.
+- [ ] Each design question went to the mockup milestone with its options.
 - [ ] The plan or the change started only after the user chose the
-      approach. No message asked for approval of it.
+      approach, or after a design root question. No message asked for
+      approval of it.

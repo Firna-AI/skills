@@ -13,6 +13,8 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 
 - The plan is your tool to track your work. The user does not approve
   it. Do not ask for approval of the plan. Do not stop to report it.
+  The user approves the design at the design gate of the `mockups` skill,
+  not the plan.
 - Change the live content of the plan freely as you learn: the design,
   the milestones, and the TODOs. A change to the plan needs no approval.
 - Start when you have enough context. Enough context is the request,
@@ -57,7 +59,8 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 - A design decision can come up during the implementation too. Record
   it in the plan when you find it. Do the work that the answer does not
   affect. Then ask, and wait for the answer before you build what it
-  affects.
+  affects. A design question, about what a screen shows, gets a mockup
+  variation for each option before you ask, as the `mockups` skill says.
 - Ask only when the outcome rules of the `decisions-and-findings` skill
   give `ask the user`. Record a `decide after merge` choice as a
   follow-up item. Make every other choice a design call.
@@ -95,10 +98,12 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   milestone. Include every product area of the plan. When the repository
   has no mockup catalogue tooling yet, the mockup milestone also sets up
   that tooling.
-- As the last TODO of the mockup milestone, update the design and the
-  TODOs of the plan. Do this for each problem that the mockups show. Add
-  a decision when the decision test of the `decisions-and-findings` skill
-  says so.
+- As the last TODOs of the mockup milestone, update the design and the
+  TODOs of the plan for each problem that the mockups show. Add a
+  decision when the decision test of the `decisions-and-findings` skill
+  says so. Then stop at the design gate of the `mockups` skill. The
+  milestones that depend on the first mockup milestone start only after
+  the user approves the design.
 - The documentation milestone comes directly after the mockup milestone.
   When the plan has no mockup work, the documentation milestone is
   Milestone 1. It updates the relevant documentation and protocol or spec
@@ -115,8 +120,10 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 - A mockup milestone holds only mockup work. No other milestone holds
   mockup work. Keep backend changes and UI implementation in separate
   milestones too. Mockups complete before UI implementation begins.
-- Add another mockup milestone only for review fixes or for a genuine
-  mockup gap that implementation finds. When you add milestones for review
+- Add another mockup milestone only for review fixes, for the changes
+  that the user asks for at the design gate, for the variations of a
+  design question, or for a genuine mockup gap that implementation
+  finds. When you add milestones for review
   fixes or for a mockup gap, put the new mockup milestone first among them.
 - A milestone with UI or mockup work has a tag line directly below its
   heading: `Tags: ui` or `Tags: mockup`. A tagged milestone has no backend
