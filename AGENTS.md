@@ -105,6 +105,9 @@ example `~/.futex/skills` in a cloud workspace. Read the copy under
   repository only. `scripts/install.sh` symlinks it only with `--opt-in`.
   `writing-skills` is opt-in. When your install lacks it, read
   `skills/writing-skills/SKILL.md` before you create or edit a skill.
+- Capy adds this repository as a plugin and rejects a plugin that holds a
+  symbolic link. So `CLAUDE.md` here is a file that imports `AGENTS.md`,
+  not a symlink. `scripts/check.sh` fails on any symbolic link.
 
 ## Review focus
 
