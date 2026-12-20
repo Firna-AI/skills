@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Validate every skill under skills/: frontmatter, name, description, size,
-# relative file references, and scripts. Exits 1 on any error.
+# relative file references, and scripts. Also rejects a symbolic link in the
+# repository. Exits 1 on any error.
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -47,6 +48,11 @@ for dir in "$repo"/skills/*/; do
     fi
   done
 done
+
+# Capy rejects a plugin that holds a symbolic link.
+while IFS= read -r link; do
+  err "$link: symbolic link; Capy cannot add the repository as a plugin"
+done < <(find "$repo" -type l -not -path "$repo/.git/*" -not -path "$repo/.context/*" | sed "s|^$repo/||")
 
 if (( errors > 0 )); then echo "$errors error(s)" >&2; exit 1; fi
 echo "all skills valid"

@@ -145,6 +145,8 @@ manifest in `.claude-plugin/plugin.json` and loads every skill under
 cloud machines. A plugin does not carry `global/AGENTS.md`. Put the
 always-on rules in an `AGENTS.md` at the root of a Capy Drive scope
 instead. Click Sync on the plugin page after a merge to get the new skills.
+Capy rejects a plugin that holds a symbolic link, so `scripts/check.sh`
+fails on one.
 
 An installed copy does not change when a pull request merges here. For a
 linked clone, see [Keep an install current](#keep-an-install-current). For
