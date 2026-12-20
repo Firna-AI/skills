@@ -1,0 +1,7 @@
+{
+  "name": "futex-skills",
+  "version": "1.0.0",
+  "description": "Shared agent skills for every futex repository: planning, testing, review, git, documentation, and language rules.",
+  "repository": "https://github.com/firna-ai/skills",
+  "license": "MIT"
+}
