@@ -138,6 +138,14 @@ On another machine, or in a cloud workspace setup script:
 npx skills add futex-ai/skills -a claude-code -a codex -g -y
 ```
 
+In Capy, add this repository as a plugin: Settings → MCP & plugins →
+From GitHub repository, then paste the repository URL. Capy reads the
+manifest in `.claude-plugin/plugin.json` and loads every skill under
+`skills/`, including the opt-in ones. The plugin skills run in threads on
+cloud machines. A plugin does not carry `global/AGENTS.md`. Put the
+always-on rules in an `AGENTS.md` at the root of a Capy Drive scope
+instead. Click Sync on the plugin page after a merge to get the new skills.
+
 An installed copy does not change when a pull request merges here. For a
 linked clone, see [Keep an install current](#keep-an-install-current). For
 an `npx skills` install, run `npx skills update -g -y`. The `agents-md`
