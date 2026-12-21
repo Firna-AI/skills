@@ -43,30 +43,10 @@ Codex, and with any other agent that reads the
 
 ## Skills
 
-| Skill | Read when |
-| --- | --- |
-| `finish-work` | Before you say work is complete, before you commit, push, or open a pull request, and when you choose which tests or gates to run. After a push that starts CI, when a CI run fails, and after the pull request merges. |
-| `brainstorming` | The user asks for a feature or a change, as in "can we", and no message or recorded decision chooses the approach. The user asks to brainstorm, discuss, or explore an idea, asks "should we" or "what do you think", or asks for a plan whose approach is not settled. |
-| `plans` | Before you write any code or start an implementation, when the user asks for a plan, before you create, edit, tick, or delete a plan, when you add a decision to a plan, when you find a TODO during implementation, when you add, list, or fix a follow-up item, and before you open a pull request for a plan. |
-| `implementation-review` | After you push, before you run or apply a review, when the user answers a review finding, when you decide whether to fix a finding now or after the merge, and when the user asks for a code review. |
-| `delegating` | When you work on a plan, before you delegate a task, create a Conductor workspace, session, or routine, start a subagent or a reviewer, or split work across workspaces, and when a model blocks a request. |
-| `decisions-and-findings` | Before you raise a question as a decision, and before you send decisions, findings, or a final report, when you write the options of a decision, also under a brief output style. |
-| `findings` | The user types `/findings`, or asks to see, list, or reprint the open items, the findings, or the decisions of the conversation. |
-| `testing` | Before you implement a feature, a behaviour change, or a bug fix, before you plan, write, change, port, or remove a test, when a plan, a review, or a brief asks for a test, when a test fails or flakes, when a test would sleep, retry, or assert elapsed time, and when the user asks to audit tests or cut test time. |
-| `git-commit` | Before and after you commit, and when you write a commit or pull request message. When a diff deletes or renames something, or when you find dead code. |
-| `git-merge` | Before you merge or rebase, when you resolve conflicts, and after each merge commit. |
-| `documentation` | Before you edit a README, a doc, or a protocol doc, before you add a rule to `AGENTS.md`, when a change could leave a doc stale, when you decide where a sentence belongs, and when a change or a review option conflicts with a protocol doc. |
-| `rust` | Before you edit Rust, add a crate or a dependency, or define an error type. |
-| `typescript` | Before you edit TypeScript or JavaScript, add an npm dependency, or set up a package. |
-| `dependencies` | Before you add, replace, upgrade, or remove a crate, an npm package, a system library, a build tool, or a CI action, and when you weigh a library against your own code. |
-| `databases` | Before you touch migrations, a schema, Diesel code, or store crates. |
-| `shared-types` | Before you add or change a type that crosses between Rust and TypeScript, or write a TypeScript type for backend data. |
-| `mockups` | Before you create or change a mockup, a screen component, or a user flow, at the design gate, and for a screen question. |
-| `product-ui` | Before you change a user-facing screen, state, or copy, hardcode data in a screen, or build a list row or a card that opens something. |
-| `agents-md` | A repository has no `AGENTS.md`, still has a monolithic one, or needs its rules aligned with the shared skills. |
-| `agents-setup` | A repository has no `.agents/setup`, or the user asks to set up, align, or speed up its Amp orb setup. Before you add sccache, `RUSTC_WRAPPER`, or another build cache to a setup script or to the Amp env vars. |
-| `writing-skills` | Before you create or edit a skill or its description. Opt-in: linked only with `install.sh --opt-in`. |
-| `models` | Before you delegate work, start a subagent or a reviewer, or choose an agent, a model, or an effort. Also when a skill names an action. |
+Each skill is a directory under `skills/`. The `description` in its
+`SKILL.md` says when an agent reads the skill. The table in
+[The flow of a feature](#the-flow-of-a-feature) names the skills of each
+stage.
 
 ## The flow of a feature
 

@@ -52,8 +52,6 @@ decides whether the agent loads the skill.
   every session on every turn, so each character has a cost. The
   repository check, `check.sh` under `scripts/`, warns above 500
   characters and fails above 1024.
-- An existing description can start with a noun phrase or end with a
-  `Covers` summary. It moves to this form when the skill is next edited.
 
 Example: "Use when a test fails and then passes on a rerun, when a test
 would assert elapsed time, timeouts, or performance, or when you choose
@@ -131,7 +129,8 @@ needs one to check against.
 1. Create `skills/<name>/SKILL.md` and the files that it links. A skill
    for work in the skills repository only also gets an `opt-in` file in
    its directory, so that the install script links it only on request.
-2. Add the row to the skills table in the repository `README.md`.
+2. When a stage of the feature flow loads the skill, add it to the flow
+   table in the repository `README.md`.
 3. Run the repository check, `shellcheck` on new scripts, and
    `tests/run.sh`.
 4. Add the skill to the `agents-md` template when product repositories
@@ -154,4 +153,5 @@ needs one to check against.
       artifact holds names it.
 - [ ] A rule restated from another skill says what the source says, or
       points to the source.
-- [ ] The README row exists. The repository check and `tests/run.sh` pass.
+- [ ] The README flow table names the skill at each stage that loads it.
+      The repository check and `tests/run.sh` pass.

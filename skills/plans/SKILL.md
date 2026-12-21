@@ -159,13 +159,11 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   reviewer to use the `implementation-review` skill against `origin/main`
   after the push. The reviewer reports the findings. Then the fix rule
   applies: fix the `fix now` findings, record follow-up items for the
-  rest, re-review once, and report. Read an older review TODO under the
-  same rule, also when it says "the review-fix rule", "without changing
-  the implementation", or "fix the `Auto-fix: yes` findings".
+  rest, re-review once, and report.
 - The last two milestone TODOs delete the plan and open the pull request.
   The section "Deleting the plan" says when they run, also when the user
   asks for the pull request early. The `finish-work` skill gives the pull
-  request. An older plan without these TODOs follows the same rule.
+  request.
 - Record each open or deferred finding, each blocked or split-off
   wider fix, and each problem outside the review scope as a follow-up
   item, not as a line in the plan. The section "Follow-up items" says how.
@@ -257,8 +255,5 @@ plan that is already on `main` without the user's approval.
 
 ## Live and history
 
-In an active plan, completed milestones and checked TODOs are history; all
-other content is live. In a completed plan, open findings and
-unchecked post-merge follow-ups are live; all other content is history. Do
-not change the words of history. See the `git-commit` skill for stale
-references and history links.
+The `git-commit` skill says which parts of a plan are live and which are
+history. Do not change the words of history.

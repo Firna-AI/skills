@@ -143,18 +143,15 @@ recommended approach.
 - [ ] You read the area and searched for earlier work on the same idea.
 - [ ] The root question uses the words of the goal, not of the current
       mechanism.
-- [ ] Steps 3 and 4 ran as the `brainstorming` action. Its brief held no
-      approaches of yours.
-- [ ] At least three distinct approaches. Each assumption that all the
-      approaches share is named with its source.
-- [ ] Each approach that you left out has one line with its reason.
-- [ ] The root question is an item for the user, unless it is a screen
-      question. One message holds every item, in the
-      `decisions-and-findings` layout. Every other question is a design
-      call in the final report.
+- [ ] Steps 3 and 4 ran as the `brainstorming` action, with no approaches
+      of yours in its brief.
+- [ ] At least three distinct approaches. Each shared assumption has its
+      source, and each approach that you left out has its reason.
+- [ ] One message holds every item, in the `decisions-and-findings`
+      layout. The root question is an item, unless it is a screen
+      question. Every other question is a design call.
 - [ ] Nothing in the repository changed.
-- [ ] Each screen question went into the plan with its options, for the
-      mockup milestone.
+- [ ] Each screen question went into the plan with its options.
 - [ ] The plan or the change started only after the user chose the
       approach, or after the message for a screen root question. No
       message asked for approval of it.
