@@ -11,11 +11,10 @@ docs, mockups, plans, migrations, and schema. Dead code needs no approval.
 The section "Dead code" below says when code is dead. A test that the
 removal rule of the `testing` skill covers needs no approval either. The
 plan of the change and a follow-up item that the change fixes are not
-functionality.
-The change deletes them, as the `plans` skill says. A fix of a defect,
-behaviour that no requirement, decision, or mockup chose, does not
-override functionality. Merges and rebases
-have their own procedure in the `git-merge` skill.
+functionality. The change deletes them, as the `plans` skill says. A fix
+of a defect, behaviour that no requirement, decision, or mockup chose,
+does not override functionality. The `git-merge` skill covers merges and
+rebases.
 
 ## Before and after each commit
 
@@ -27,27 +26,25 @@ git diff --diff-filter=D --name-status origin/main
 git diff --name-status origin/main..HEAD   # after the commit
 ```
 
-Stop unless each deletion removes no functionality, as the paragraph at the
-top of this skill defines it, or has the user's explicit approval. A
-feature-wide reduction is functionality. Record every removal and its
-related cleanup in the commit or PR description. For dead code, record the
-search that proved it dead. For functionality, record the approval.
+Stop unless each deletion removes no functionality or has the user's
+explicit approval. A feature-wide reduction is functionality. Record every
+removal and its related cleanup in the commit or PR description, as
+"Message format" below says.
 
-Run `git add -A` before you commit so that newly created files are tracked
-and included in the commit, the push, and the review diff. Do not commit
-scratch output; it lives under the git-ignored `.context/`.
+Run `git add -A` before you commit, so that the commit, the push, and the
+review diff include new files. Do not commit scratch output. It lives
+under the git-ignored `.context/`.
 
 ## Dead code
 
-Dead code is code that the product never runs. Deleting it needs no
-approval. Code is dead only when all of these hold:
+Dead code is code that the product never runs. Code is dead only when
+all of these hold:
 
 1. No product code, test of live code, script, configuration, build
    file, or generated artifact references it. Search the repository for
-   its name. An
-   unused-item warning from the compiler or the linter proves this for a
-   private item. The warning counts only when the build compiles every
-   feature, platform, and test target.
+   its name. An unused-item warning from the compiler or the linter
+   proves this for a private item. The warning counts only when the build
+   compiles every feature, platform, and test target.
 2. No indirect path reaches it: no route table, registry, plugin loader,
    file-name convention, string key, dynamic import, or reflection names
    it. Search for each string that could name it.
@@ -67,8 +64,7 @@ Everything else is functionality, also when the product runs it rarely:
 - A helper, a fixture, or a mock that a test of live code uses. Test code
   is not product code, but a test of live code is functionality.
 
-Deleting or overriding functionality needs explicit user approval. When a
-condition is in doubt, the code is functionality. Ask.
+When a condition is in doubt, the code is functionality. Ask.
 
 Example: a change deleted a backend, and a shell path that only that
 backend set stayed behind. No live code sets the path, so the path is
@@ -103,10 +99,10 @@ Record each plan edit in the commit or PR description.
 ## Live and history
 
 - `docs/` and every `README.md` are live content.
-- In an active plan, completed milestones and checked TODOs are history; all
-  other content is live.
-- In a completed plan, open findings and unchecked post-merge
-  follow-ups are live; all other content is history.
+- In an active plan, completed milestones and checked TODOs are history.
+  All other content is live.
+- In a completed plan, open findings and unchecked post-merge follow-ups
+  are live. All other content is history.
 - Do not change the words of history.
 - When the repository's link check fails on a link inside history content,
   replace the link with a GitHub permalink at a commit where the target
@@ -122,8 +118,8 @@ body. The format enables automated changelogs and readable history.
 
 - Pull request titles and their squash commit titles use at most 72
   Unicode code points.
-- The body has no strict length limit. Always include a body that explains
-  what changed and why, not only a title.
+- The body has no strict length limit. Always add a body that says what
+  changed and why.
 - A commit may hold multiple entries when it has distinct change types.
   Separate entries with a blank line. Order them by type priority: `feat`,
   `fix`, `perf`, `refactor`, `build`, `ci`, `test`, `docs`, `style`,

@@ -3,7 +3,7 @@
 A test that protects nothing that another test protects still costs run
 time on every gate. It also needs an edit when the code that it reads
 changes. The `testing` skill says when you remove such a test without
-asking the user. This file gives the steps.
+asking the user.
 
 ## Steps
 
@@ -19,8 +19,8 @@ asking the user. This file gives the steps.
    `git-commit` skill. A test that reaches live behaviour through the
    removed code moves to the live path with every assertion.
 5. For a test on the "never" list, check whether it also checks the
-   product. Move each product assertion to a test of its requirement
-   first. When no test runs a CI script that the test read, add one that
+   product. Move each product assertion to a test of its requirement.
+   When no test runs a CI script that the test read, add one that
    runs it.
 6. Delete the test and each helper or fixture that only it used.
 7. Run the deletion audit of the `git-commit` skill. Record each removal
