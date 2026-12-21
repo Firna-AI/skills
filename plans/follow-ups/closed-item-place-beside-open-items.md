@@ -24,7 +24,7 @@
 - **Wider fix:** B. One shared rule covers every message that gives a closed item in full.
 - **Previous examples:** Commit `7fc0faf` merged two item lists into one list, ordered by severity.
 - **Related:**
-  - `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`: the same files. `skills/findings/SKILL.md` has a sentence of 32 words at line 70, and `skills/decisions-and-findings/references/explaining-items-again.md` has one of 27 words at line 3. A branch that edits these files for this item can split those sentences too.
+  - `plans/follow-ups/skill-sentences-longer-than-ste-allows.md`: the same files. `skills/findings/SKILL.md` has a sentence of 32 words at line 72, and `skills/decisions-and-findings/references/explaining-items-again.md` has one of 27 words at line 3. A branch that edits these files for this item can split those sentences too.
   - `plans/follow-ups/git-merge-skill-has-no-checklist.md`: the same file under its option C only. That option can add a checklist to `skills/decisions-and-findings/SKILL.md`, which this item edits. A checklist there must cover the text after this item's change.
 - **Recommendation:** B. It keeps the open items at the top, and it says plainly which items need no answer.
 - **Action:** ask the user, because B adds a layout rule for what the user sees, and it splits the one list that the user chose on 2026-10-29.
