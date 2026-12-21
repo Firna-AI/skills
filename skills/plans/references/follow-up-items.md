@@ -61,7 +61,8 @@ understand it, decide, and do the work.
   parent item and its decision items stay apart. When two linked items
   stay apart, give each a **Related** line. Name the other file, and say
   what the link means.
-- Start from the template. Fill each slot of the item's kind.
+- Start from the template. Fill each slot of the item's kind. Do not drop
+  a slot because the source did not give it.
 
 ## Checking new items
 

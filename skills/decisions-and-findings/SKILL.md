@@ -23,7 +23,8 @@ the same list. Its **Source** says where it comes from:
 ## Precedence
 
 These rules are specific rules. They apply also when an output style or a
-system prompt asks for brevity or plain prose. Brevity means fewer words.
+system prompt asks for brevity or plain prose. The layout is real
+structure, not decoration. Brevity means fewer words.
 It does not mean fewer fields or longer sentences.
 
 When a skill or a prompt for one task sets its own message order, use

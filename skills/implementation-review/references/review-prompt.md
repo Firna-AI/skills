@@ -152,9 +152,10 @@ that order, from <first number>. Use the item layout in the
   marker that excludes helper icons from autofocus removes it. Do not
   propose a test of something that the `testing` skill says never gets a
   test, such as doc prose, workflow literals, or a one-time proof. Give the
-  wider fix its own lettered option. Cite the previous examples of the class
-  that you find. Propose the wider fix even when you find none. When the
-  wider fix for the class is already in force, such as a skill rule or an
+  wider fix its own lettered option. Look for previous examples of the
+  class in the commit history, under `plans/`, and in earlier review
+  reports under `.context/`. Cite the examples that you find. Propose the
+  wider fix even when you find none. When the wider fix for the class is already in force, such as a skill rule or an
   existing lint, say so and propose no other wider fix. When two or more
   findings share one wider fix, say so in each of them.
 - Give each option an effort grade. Effort grades one option, not the
