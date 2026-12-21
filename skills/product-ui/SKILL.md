@@ -10,11 +10,10 @@ repository's `AGENTS.md` under `## Product`.
 
 ## Component reuse
 
-- Before you build UI, check the shared UI library named in `AGENTS.md`
-  first, then the app's reusable base components. Use them where possible.
-- If a component or pattern is used many times across the app, extract it
-  or add it to the shared components instead of duplicating the
-  implementation.
+- Before you build UI, check the shared UI library named in `AGENTS.md`,
+  then the app's reusable base components. Use them where possible.
+- If the app uses a component or a pattern many times, extract it or add
+  it to the shared components. Do not duplicate the implementation.
 
 ## Rows and click targets
 
@@ -53,7 +52,7 @@ repository's `AGENTS.md` under `## Product`.
   shadow, gradient, outline, or separate adjacent bar. A bar with
   rounded ends is the same pattern.
 - A thick strip in an accent or status colour on the top, right, or
-  bottom edge of a box is the same pattern. Do not use it either.
+  bottom edge of a box is the same pattern.
 - A left-edge border on an element that is not a box is fine, in any
   colour. Examples are a pull quote and a release timeline rail.
 - On a box, use the component system's typography, spacing, icons, or
@@ -73,8 +72,8 @@ environment configuration.
 
 ## Real data only
 
-- Dynamic user, business, and domain data displayed to the user is never
-  faked, stubbed, hardcoded, or mocked in product code. Metrics, entities,
+- Product code never fakes, stubs, hardcodes, or mocks dynamic user,
+  business, and domain data that the user sees. Metrics, entities,
   statuses, rows, and calculated values come from a real source: an API, a
   database, a store, or live computation.
 - Do not ship placeholder numbers, dummy rows, lorem-ipsum content, or

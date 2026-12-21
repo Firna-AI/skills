@@ -7,7 +7,7 @@
   name: `#[error("[crate/mod] <msg>")]`.
 - Public error enums are normally typed handled variants plus
   `Internal(InternalError)` when the boundary needs an internal fallback.
-  Only errors that callers explicitly branch on stay typed; storage,
+  Only errors that callers explicitly branch on stay typed. Storage,
   provider, serialization, and other unhandled failures collapse into
   `Internal(InternalError)`.
 - For reusable public library crates, downstream consumers count as
@@ -25,7 +25,7 @@
   cannot be used cleanly.
 - Prefer `Internal(#[from] InternalError)` over a manual `impl From` so that
   `?` promotes internal failures without boilerplate.
-- Define variants specifically; never use strings to differentiate them.
+- Define specific variants. Never use strings to tell them apart.
   Good: `return Err(Error::DiffNoFilePatches);` Bad:
   `return Err(Error::Parse { reason: "diff no file patches" });`
 - For base or originating errors, use variant fields for additional data
@@ -38,8 +38,8 @@
 - `anyhow` or `eyre`.
 - `#[error(transparent)]`.
 - `#[from]` on anything other than the canonical
-  `Internal(#[from] InternalError)` path; do not use it for public wrapper
-  variants or cross-crate error translation.
+  `Internal(#[from] InternalError)` path, such as public wrapper variants
+  or cross-crate error translation.
 - Matching errors with `.contains()` on error strings.
 - A generic catch-all such as `Other(String)`.
 - `format!` or `to_string()` at call sites for errors.

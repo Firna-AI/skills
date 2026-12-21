@@ -19,7 +19,7 @@ with examples and take precedence when the two differ in detail:
 ## Workspace and tooling
 
 - Use a workspace with multiple crates to split the code into concrete
-  units. Every crate has its own `README.md`; see the `documentation` skill.
+  units. Each crate has a `README.md`, as the `documentation` skill says.
 - Run `cargo fmt --all -- --check` after Rust changes. If it fails, run
   `cargo fmt --all` and re-run the check. Run `cargo clippy` after any
   change.
@@ -41,19 +41,18 @@ with examples and take precedence when the two differ in detail:
 - Pass back mocked data with `some_call` or `each_call`. Use `next_call`
   only when the order of the calls is the behaviour. See
   [references/architecture.md](references/architecture.md).
-- Use `tracing` for diagnostics in libraries, servers, and workers; never
-  `println!`, `eprintln!`, or `dbg!` there. Direct terminal output is only
-  for CLI results, prompts, raw data output, REPL messages, build-script
+- Use `tracing` for diagnostics in libraries, servers, and workers, not
+  `println!`, `eprintln!`, or `dbg!`. Direct terminal output is only for
+  CLI results, prompts, raw data output, REPL messages, build-script
   directives, tests, examples, and developer task output.
 - Prefer enums and structs over raw strings and `serde_json::Value`. Fully
   type domain, service, and interface code.
 - Types that cross to a TypeScript or JavaScript frontend are generated
   from the Rust types. See the `shared-types` skill.
 - When you replace a type, a format, or an API, move all code that uses
-  it to the new one. Do not add a converter so that old code keeps
-  working. A converter turns new data into the old type, or wraps a new
-  API in the old one. The `plans` skill says how a plan replaces an old
-  way.
+  it to the new one. Do not add a converter that keeps old code working.
+  A converter turns new data into the old type, or wraps a new API in the
+  old one. The `plans` skill says how a plan replaces an old way.
 
 ## Files and modules
 
@@ -67,7 +66,7 @@ with examples and take precedence when the two differ in detail:
 - Use the narrowest visibility that works. Keep `lib.rs`, `mod.rs`, and
   `bin.rs` as thin module roots. Use `#[path]` only for test modules. Use
   `#[expect(dead_code, reason = "...")]` rather than a silent `allow`.
-- Do not call `drop` unless absolutely necessary; end a borrow with a scope.
+- Do not call `drop` unless absolutely necessary. End a borrow with a scope.
 
 ## Tests
 

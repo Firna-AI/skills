@@ -4,7 +4,7 @@
 
 - Target 200 lines per file. The hard limit is 300 lines. A repository
   file-length lint enforces the cap where one exists, with no override.
-  Files over 300 lines are refactored into multiple modules.
+  Split a file over 300 lines into multiple modules.
 - Do not work around limits by removing blank lines or compacting code.
 - Do not use `include!` instead of the module system. If code cannot be
   cleanly split, leave it in one file. The only case to consider `include!`
@@ -12,11 +12,13 @@
 - Exceptions are acceptable for complex state machines or protocol
   implementations, generated code or large data structures, and files where
   splitting would harm cohesion.
-- Example split for a large `tools.rs`: `tools/mod.rs` holds module
-  declarations and intentionally exported types only; `tools/error.rs`
-  holds error definitions; `tools/types.rs` holds shared structs, enums,
-  and type aliases; `tools/<name>.rs` holds one coherent responsibility,
-  named after the function, struct, or feature it implements.
+- Example split for a large `tools.rs`:
+  - `tools/mod.rs` holds module declarations and intentionally exported
+    types only.
+  - `tools/error.rs` holds error definitions.
+  - `tools/types.rs` holds shared structs, enums, and type aliases.
+  - `tools/<name>.rs` holds one coherent responsibility, named after the
+    function, struct, or feature it implements.
 
 ## Imports
 
@@ -25,9 +27,9 @@
   (`self::`, `super::`).
 - Declare all imports at the top of the file. Never place `use` statements
   inside functions, methods, or nested blocks.
-- Before adding an import, check whether the item is already imported and
-  extend the existing group instead of duplicating.
-- Do not rename modules or crates with `as`; use the real path.
+- When the item is already imported, extend the existing group instead of
+  adding a duplicate.
+- Do not rename modules or crates with `as`. Use the real path.
 - Prefer imports over inline `crate::...` paths in code, type aliases, and
   `dyn` trait objects. Keep `crate::` paths in `use` declarations.
 - Where the repository has ast-grep import rules such as `no-inline-use`
@@ -48,7 +50,7 @@
 - For intentional dead code, use `#[expect(dead_code, reason = "...")]`,
   not a silent `#[allow(dead_code)]`.
 - Do not create a child module directory unless it has more than one
-  sibling module at the same level. A single nested module is pointless.
+  sibling module at the same level.
 - Keep `lib.rs`, `mod.rs`, and `bin.rs` as thin module roots: doc comments,
   module declarations, imports, and intentional type exports only. No
   runtime logic, business logic, function bodies, or impl blocks.
@@ -77,8 +79,8 @@
 ## Explicit drops
 
 Do not use `drop` unless absolutely necessary. If the code compiles without
-it, leave it out. Resources such as mutex guards that must be released
-early are released with a scope.
+it, leave it out. Release a resource early, such as a mutex guard, with a
+scope.
 
 Bad:
 

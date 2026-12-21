@@ -5,14 +5,14 @@ description: Use before you create or change a mockup, a screen component, a use
 
 # Mockups
 
-Mockups are part of the spec and stay aligned with the implementation at
-all times. The forbidden visual patterns and copy rules in the `product-ui`
-skill apply to mockups too.
+Mockups are part of the spec and always stay aligned with the
+implementation. The forbidden visual patterns and copy rules in the
+`product-ui` skill apply to mockups too.
 
 ## Design before implementation
 
-- Any work that needs design implementation updates an existing mockup or
-  creates a new one first, before the implementation lands. In a plan, the
+- Work that needs design implementation updates an existing mockup or
+  creates a new one before the implementation lands. In a plan, the
   mockup milestone comes first, as the `plans` skill says.
 - Consider where each screen sits in the wider app. Do not build an
   isolated mockup that cannot be reached from another relevant screen,
@@ -58,8 +58,8 @@ of a screen question.
 - The decision test of the `decisions-and-findings` skill says whether a
   screen question goes to the user. The root question of a brainstorm
   always goes to the user.
-- Give each variation the mobile and the web variant, as the next section
-  says. Build its screens as separate screen components.
+- Give each variation the mobile and the web variant. Build its screens
+  as separate screen components.
 - Put the variations of one question on one mockup page, with one
   labelled section for each option letter. Link that page from the
   owning screen-spec page. When the page would pass five screens, give
@@ -79,28 +79,25 @@ of a screen question.
 
 ## Variants and pages
 
-- Every mockup includes two variants: a mobile variant and a web or desktop
-  variant.
-- A generated screen-spec page renders no more than five screen mockups. If
-  a product area needs more states, screens, or flows, split it into linked
-  nested sub-pages instead of adding a sixth mockup. User-flow sequence
-  pages are exempt because they reuse screens from the owning screen-spec
-  pages.
-- A non-terminal page (one with child pages) renders one canonical "best
-  representation" screen, then lists links to its child sub-pages. Put each
-  child page in its own matching directory so that the generated output and
-  the page source tree mirror the visible page hierarchy. Pure gallery or
-  catalogue index pages are exempt from the canonical-screen requirement.
+- Every mockup has a mobile variant and a web or desktop variant.
+- A generated screen-spec page renders at most five screen mockups. If a
+  product area needs more states, screens, or flows, split it into linked
+  nested sub-pages. User-flow sequence pages are exempt because they reuse
+  screens from the owning screen-spec pages.
+- A page with child pages renders one canonical "best representation"
+  screen, then lists links to its child sub-pages. Put each child page in
+  its own matching directory so that the generated output and the page
+  source tree mirror the visible page hierarchy. Pure gallery or catalogue
+  index pages are exempt from the canonical-screen requirement.
 - Mockup screens contain no implementation hints, engineering notes, or
   explanatory annotations inside the rendered screen area. Put hints below
   the screen or in a separate non-screen section.
 
 ## Screen components and user flows
 
-- Each app screen is its own component: one screen, one component, for
-  both the mobile and the web variant. Screen components are the reusable
-  building blocks that user flows compose. Do not inline a screen's markup
-  into a flow.
+- Each app screen is its own component, for both the mobile and the web
+  variant. Screen components are the reusable building blocks that user
+  flows compose. Do not inline a screen's markup into a flow.
 - A user flow shows a sequence of screens across a scenario, not a single
   standalone screen.
 - User flows use only existing screen components, and each screen in a flow
@@ -111,15 +108,15 @@ of a screen question.
 
 ## Mokly-generated output
 
-- The mockup catalogue is generated from entry modules (`*.mockup.ts` or
-  `*.mockup.tsx`) and shared TSX components by the Mokly configuration.
+- The Mokly configuration generates the mockup catalogue from entry
+  modules, `*.mockup.ts` or `*.mockup.tsx`, and shared TSX components.
   Definitions and helpers compose TSX components, not large raw HTML
   strings or generated static-tree data.
 - Do not hand-edit generated HTML or the generated manifest as a source of
-  truth. Update the entry, helper, renderer, or shared component first,
-  then regenerate.
-- Never commit the generated directory. Commit authored files normally:
-  specs, configuration, CSS, and components.
+  truth. Update the entry, helper, renderer, or shared component, then
+  regenerate.
+- Never commit the generated directory. Commit the authored files: specs,
+  configuration, CSS, and components.
 - After changing entries, the renderer, configuration, or styles, rebuild,
   run the mockup check command named in `AGENTS.md`, and visually
   smoke-test the changed pages.

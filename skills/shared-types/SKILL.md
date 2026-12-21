@@ -17,10 +17,9 @@ the commands for each generator.
 - Rust owns every type that crosses the boundary: request and response
   bodies, query parameters, events, messages, and error payloads.
 - The frontend never hand-writes a type, interface, or data transfer
-  object for backend data. It imports the generated type.
-- Code that reads backend data uses the generated type directly. Do not
-  convert the data into a hand-written model so that old code keeps
-  working.
+  object for backend data. Code that reads backend data imports the
+  generated type and uses it directly. Do not convert the data into a
+  hand-written model that keeps old code working.
 - Use each value that the backend data holds, such as a bound, an order,
   or a status. Do not derive that value again in the frontend.
 - The generator reads the serde attributes, so the wire format and the
@@ -65,7 +64,7 @@ the commands for each generator.
   toolchain, and the review diff shows every contract change.
 - The repository gate regenerates the files and fails on a diff, once the
   user approves that check for the repository. A new check is a gate
-  decision; see the always-on safety rules.
+  decision under the always-on safety rules.
 - The frontend type check in the gate covers the generated files. Do not
   snapshot generated text in a test.
 - A JavaScript frontend references the generated types from JSDoc
@@ -78,4 +77,4 @@ the commands for each generator.
 - Generate every new boundary type from the start.
 - When you change a hand-written type, move that type to the generated
   set in the same change, and point its importers at the generated file.
-- Track the rest of the migration in a plan; see the `plans` skill.
+- Track the rest of the migration in a plan, as the `plans` skill says.
