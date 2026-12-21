@@ -1,7 +1,12 @@
 {
-  "name": "futex-skills",
+  "name": "firna-skills",
   "version": "1.0.0",
-  "description": "Shared agent skills for every futex repository: planning, testing, review, git, documentation, and language rules.",
+  "description": "Shared agent skills for every Firna repository: planning, testing, review, git, documentation, and language rules.",
   "repository": "https://github.com/firna-ai/skills",
-  "license": "MIT"
+  "license": "MIT",
+  "extensions": {
+    "ai.capy": {
+      "displayName": "Firna Skills"
+    }
+  }
 }
