@@ -1,26 +1,24 @@
 # Second-pass prompt: the options check
 
 The options check confirms that the options of each item are complete. It
-checks that the recommendation is the best one. It changes nothing. An
-item comes from a review or a plan.
+checks that the recommendation is the best one. It changes nothing.
 
 In the review flow, the options check is step 3 of the finding check. Each
 finding check gets this prompt after the prompt in
-[check-prompt.md](check-prompt.md), which says how to start the checks.
-When the user asked for a wider review, replace the second sentence of
-both prompts with that scope.
+[check-prompt.md](check-prompt.md). When the user asked for a wider review,
+replace the second sentence of both prompts with that scope.
 
-In the plan flow, the check runs over the decisions of a plan. The
-`plans` skill says when. Give this prompt to a fresh read-only context,
-together with the decisions and the path of the plan. Run it in the
-working tree that holds the plan, before you commit the plan. Replace the
-second sentence of the prompt with the path of the plan.
+In the plan flow, the check runs over the decisions of a plan. The `plans`
+skill says when. Give this prompt to a fresh read-only context, with the
+decisions and the path of the plan. Run it in the working tree that holds
+the plan, before you commit the plan. Replace the second sentence of the
+prompt with the path of the plan.
 
-The options check does not change an `Action` line. An open item stays
-open, also when the options check finds an option that is not blocked.
-The user sees the result of each pass and decides. For a review finding
-that the agent may fix, the working agent makes the final call with the
-merged options, as the `implementation-review` skill says.
+The options check does not change an `Action` line. An open item stays open,
+also when the check finds an option that is not blocked. The user sees the
+result of each pass and decides. For a review finding that the agent may
+fix, the working agent makes the final call with the merged options, as the
+`implementation-review` skill says.
 
 ---
 
@@ -29,9 +27,8 @@ review ran on the local diff against `origin/main`. Each item comes from a
 review or a plan. The user or the working agent will choose one lettered
 option for it.
 
-Your task is to check that the options are complete and that the
-recommendation is the best one. You may inspect the repository read-only.
-Do not modify files.
+Check that the options are complete and that the recommendation is the
+best one. You may inspect the repository read-only. Do not modify files.
 
 For each item:
 
@@ -67,7 +64,7 @@ For each item:
    should change, and why.
 
 Give each new option an effort grade. Effort is your own estimate of the
-time that the whole job of the option takes, for the agent and the user
+time for the whole job of the option, for the agent and the user
 together. The whole job is finding the cause, the change, its tests, and
 the review. Small: under an hour. Medium: up to a day. Large: longer. Use
 the expected change as one input: its files, its lines, and its kind. A

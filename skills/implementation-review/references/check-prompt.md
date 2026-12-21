@@ -1,9 +1,8 @@
 # Check prompt: one finding
 
-The finding check is the second pass of the review. One check runs for
-each new finding, before the fix round. The check confirms that its
-finding is real, finds the links to the other findings, and checks the
-options of its finding. It changes nothing.
+The finding check is the second pass of the review. It runs before the fix
+round. The check confirms that its finding is real, finds the links to the
+other findings, and checks the options of its finding. It changes nothing.
 
 ## Starting the checks
 
@@ -13,18 +12,17 @@ options of its finding. It changes nothing.
 - Run each check as an in-session subagent when the `delegating` skill
   allows one for your agent. Its report then comes straight back to you.
 - When the tool refuses a check because too many checks run at once,
-  start that check when an earlier check ends.
+  start it when an earlier check ends.
 - Start the checks before you edit any file, so that every check reads the
   code that the review read. A check needs no second checkout.
-- Give each check the prompt below, followed by the prompt in
+- Give each check the prompt below, then the prompt in
   [second-pass-prompt.md](second-pass-prompt.md). Replace `<number>` with
   the number of its finding. Replace `<findings file>` with the path of
   the findings file, relative to the repository root.
 - When a check runs outside this checkout, paste the findings file into
   its prompt in place of the path.
 - The scope of the prompt is the diff. When the user asked for a wider
-  review, replace the second sentence of the prompt with that scope. The
-  review prompt has the same rule.
+  review, replace the second sentence of the prompt with that scope.
 
 The `implementation-review` skill says how to merge each report into the
 findings file.
@@ -53,11 +51,11 @@ Check five things at the code, and a sixth for a missing test:
    is speculative.
 5. The severity, the likelihood, and the category fit the scales.
    Severity grades the harm when the problem happens, not how often it
-   happens. Harm to the users of the product weighs more than harm to the
-   people and agents who build it. Both count. High is wrong output, lost
-   data, a security problem, or blocked work. Medium is a visible defect,
-   a spec gap with a workaround, or a flaky test or check in the gate. Low
-   is wording, style, or a defect that costs little. Likelihood is for a
+   happens. Harm to product users weighs more than harm to the people and
+   agents who build it. Both count. High is wrong output, lost data, a
+   security problem, or blocked work. Medium is a visible defect, a spec
+   gap with a workaround, or a flaky test or check in the gate. Low is
+   wording, style, or a defect that costs little. Likelihood is for a
    product bug only. Common: normal use meets it, also when only now and
    then. Rare: normal use does not meet it. Only an unusual input, timing,
    platform, or setup does. A problem that an attacker can cause is a
@@ -96,8 +94,7 @@ Read the other findings in the file. A link is one of these:
   answer to the other
 
 For each link, give the number of the other finding, the kind of link,
-and what the link means for the options of your finding. A shared cause
-can give one fix for both findings.
+and what the link means for the options of your finding.
 
 ## Step 3: check the options
 

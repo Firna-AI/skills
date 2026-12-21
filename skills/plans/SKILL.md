@@ -5,22 +5,22 @@ description: Use before you write code, when the user asks for a plan, before yo
 
 # Plans
 
-A plan records the work needed to align the implementation with the spec
-docs, its milestones, and its TODOs. Plans live under `plans/`, one file per
-change. [templates/plan.md](templates/plan.md) is the starting point.
+A plan records the work needed to align the implementation completely with
+the spec docs, its milestones, and its TODOs. Plans live under `plans/`, one
+file per change. [templates/plan.md](templates/plan.md) is the starting
+point.
 
 ## Creating a plan
 
-- The plan is your tool to track your work. The user does not approve
-  it. Do not ask for approval of the plan. Do not stop to report it.
-  The user approves the design at the design gate of the `mockups` skill,
-  not the plan.
+- The plan is your tool to track your work. Do not ask for approval of
+  the plan. Do not stop to report it. The user approves the design at the
+  design gate of the `mockups` skill, not the plan.
 - Change the live content of the plan freely as you learn: the design,
-  the milestones, and the TODOs. A change to the plan needs no approval.
-- Start when you have enough context. Enough context is the request,
-  the answers to the first design decisions, and the relevant spec or
-  protocol docs. Then write the plan and start the implementation at
-  once. Do not ask for permission to plan or to start.
+  the milestones, and the TODOs. A change needs no approval.
+- Start when you have enough context: the request, the answers to the first
+  design decisions, and the relevant spec or protocol docs. Then write the
+  plan and start the implementation at once. Do not ask for permission to
+  plan or to start.
 - When no user message or recorded decision chooses the approach of the
   change, brainstorm first with the `brainstorming` skill. The plan starts
   from the approach that the brainstorm chose. When the root question is
@@ -33,16 +33,14 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   exists yet. Do not open a pull request to fill the status paragraph.
   The pull request opens when the implementation is complete, or when
   the user asks for it. See the `finish-work` skill.
-- One plan file per change, named after the change in concise kebab-case,
-  for example `tool-request-error-contract-alignment.md`. Do not combine
-  unrelated work in one plan.
+- Name the plan file after the change in concise kebab-case, for example
+  `tool-request-error-contract-alignment.md`. Do not combine unrelated
+  work in one plan.
 - There is no index file. Each plan records its own status in the first
   paragraph below its title. That paragraph starts with `Status: Active`
   while the plan is open. List open plans with `scripts/active-plans.sh`.
 - The `documentation` skill says what a `README.md` or a code comment
   can hold about a plan.
-- Each plan describes the work needed for complete alignment with the spec
-  docs.
 - The plan is the dated record of each decision: the choice, the
   alternatives, the reason, and the date. The protocol doc keeps only the
   decision in force. History, such as what the code did before the change,
@@ -73,8 +71,7 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   `implementation-review` skill over it. Do this before you report the
   decision. The check is a fresh read-only `second-pass review agent`
   with the second-pass prompt of that skill, the decisions, and the path
-  of the plan. It checks that the options are complete and that the
-  recommendation is the best one.
+  of the plan.
 - Merge the result of the check into the plan before you commit. A new
   option keeps the letter that the check gave it. When the recommendation
   changed, the **Recommendation** line gives the new letter and names the
@@ -85,8 +82,7 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 - Break the work into concrete units called milestones. At the end of each
   milestone the product works. Never leave the code base or feature broken.
 - Keep each milestone small. A small milestone is easier to delegate, to
-  check, and to review. Its checks find a problem early. Prefer several
-  small milestones to one large milestone.
+  check, and to review. Its checks find a problem early.
 - Each milestone has a short summary and a TODO checklist.
 - Each milestone has a `Depends on:` line: `none`, or the milestones that
   it needs. A plan review checks it. The `delegating` skill uses it.
@@ -138,7 +134,7 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
   blocked TODOs into an existing milestone. Create a new backend milestone
   directly after the current one. Then create a new tagged milestone after
   that backend milestone and move the blocked TODOs there, still unchecked.
-- Mark a milestone completed when all of its tasks are completed. Do not
+- Mark a milestone completed when all its tasks are completed. Do not
   reopen a milestone. Create a new milestone for new tasks that do not fit
   an existing open one.
 
@@ -157,9 +153,8 @@ change. [templates/plan.md](templates/plan.md) is the starting point.
 - Every plan ends with a commit-and-push TODO, a review TODO, a TODO that
   deletes the plan, and a pull request TODO. The review TODO directs a
   reviewer to use the `implementation-review` skill against `origin/main`
-  after the push. The reviewer reports the findings. Then the fix rule
-  applies: fix the `fix now` findings, record follow-up items for the
-  rest, re-review once, and report.
+  after the push. Then the fix rule applies: fix the `fix now` findings,
+  record follow-up items for the rest, re-review once, and report.
 - The last two milestone TODOs delete the plan and open the pull request.
   The section "Deleting the plan" says when they run, also when the user
   asks for the pull request early. The `finish-work` skill gives the pull
