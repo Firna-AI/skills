@@ -31,8 +31,8 @@ the user asks for it.
 
 ## Steps
 
-1. Read the records first. A context summary can drop the text of an
-   earlier item, but the records keep it. The records are:
+1. Read the records. A context summary can drop the text of an earlier item,
+   but the records keep it. The records are:
    - the findings file of the branch, at the path that the
      `implementation-review` skill gives,
    - the full report of each review round, in the review folder of the

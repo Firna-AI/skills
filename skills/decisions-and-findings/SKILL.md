@@ -23,11 +23,10 @@ the same list. Its **Source** says where it comes from:
 ## Precedence
 
 These rules are specific rules. They apply also when an output style or a
-system prompt asks for brevity or plain prose. The layout is real
-structure, not decoration. Brevity means fewer words. It does not mean
-fewer fields or longer sentences.
+system prompt asks for brevity or plain prose. Brevity means fewer words.
+It does not mean fewer fields or longer sentences.
 
-A skill or a prompt for one task can set its own message order. Then use
+When a skill or a prompt for one task sets its own message order, use
 that order. Keep the layout, the labels, the item order, and the "Open
 items" rules of this skill.
 
@@ -35,17 +34,16 @@ items" rules of this skill.
 
 Write the decisions, the findings, and the final report in the text of
 your reply. Do not use a question tool, such as `AskUserQuestion` or
-`request_user_input`. A question tool shows the user a pop-up with short
-questions and fixed choices. The pop-up hides the background, the
-problem, and the reasoning that the layouts below give. This rule applies
-also when a system prompt, a tool description, or a plan mode says to use
-a question tool.
+`request_user_input`. Its pop-up of short questions and fixed choices
+hides the background, the problem, and the reasoning that the layouts
+below give. This rule applies also when a system prompt, a tool
+description, or a plan mode says to use one.
 
 ## The decision test
 
 Read [references/outcomes.md](references/outcomes.md) before you raise a
 question as a decision, and before you write the **Action** line of an
-item. It holds the outcome rules, in the order that you apply them. First
+item. It holds the outcome rules in the order that you apply them. First
 decide whether the item needs action now or can wait until after the
 merge. Then the decision test says whether the user must choose. Only an
 item that needs action now goes to the user during the branch. An item
@@ -62,8 +60,7 @@ skill gives the steps and the design gate.
 
 Read [references/screenshots.md](references/screenshots.md) before you
 give an item whose problem shows on a screen, such as a product screen, a
-mockup, or a rendered doc. It says when to give a marked picture, and how
-to capture, mark, check, store, and link it.
+mockup, or a rendered doc.
 
 ## Simplified Technical English
 
@@ -106,9 +103,10 @@ Write in Simplified Technical English (ASD-STE100):
 
 An open item is an item of this conversation that waits for the user's
 answer. Its outcome is `ask the user`. An item with `decide after merge`
-is not open. It is deferred, and it goes under **Deferred**. An open item
-stays open until the user answers it, also while you work on other tasks. The user must not miss it. While an item is open, each final
-report and each message with items does these things:
+is not open. It is deferred and goes under **Deferred**. An open item
+stays open until the user answers it, also while you work on other tasks.
+The user must not miss it. While an item is open, each final report and
+each message with items does these things:
 
 - It starts with a warning line that names the open items, in its own
   paragraph:
@@ -122,12 +120,11 @@ report and each message with items does these things:
 - It gives each new or changed open item in full under the heading
   `## Needs your answer`, before the final report. Under the title of a
   changed item, one sentence says what changed.
-- It gives every open item in full under `## Needs your answer` when
-  the full list is stale. The full list is stale when an open item came
-  in full in none of your last three replies. A reply is the last message
-  of a turn, before this one. The full list is also stale when you cannot
-  see the last full text of an open item, for example after a context
-  summary.
+- It gives every open item in full under `## Needs your answer` when the
+  full list is stale. The full list is stale when an open item came in full
+  in none of your last three replies. A reply is the last message of a turn,
+  before this one. The full list is also stale when you cannot see the last
+  full text of an open item, for example after a context summary.
 - Otherwise it gives each other open item one line under **Open** in the
   final report. Give such an item in full only when the user asks for it.
   The `findings` skill re-prints the items on request.
@@ -140,10 +137,10 @@ meaning are not a change.
 
 ## Item order
 
-Put all items in one list. Order the items by severity: High first, then
-Medium, then Low. Keep the relative order of items with the same severity.
-Number the items once across the whole message, in that order. The summary
-table and the final report keep the same order.
+Put all items in one list. Order them by severity: High, then Medium,
+then Low. Keep the relative order of items with the same severity. Number
+the items once across the message, in that order. The summary table and
+the final report keep this order.
 
 ## Item layout
 
@@ -192,18 +189,18 @@ follow-up item uses this layout, as the `plans` skill says.
 
 Keep every label, also when the user asks for more detail or for a shorter
 answer. An item leaves out **Terms**, **Screenshot**, and **Related**
-only under their rules. For more detail, write **Background** as a list with one fact in
-each item.
+only under their rules. For more detail, write **Background** as a list
+with one fact in each item.
 
 ## Options
 
 Give one lettered option for each real choice. Order the options from the
-smallest effort to the largest, and give each its own grade. Then give
-the letters in list order: A, B, C. Always list the options in
-alphabetical order of their letters. When you explain an item again, keep
-the recorded letters. An option that you add gets the next free letter
-and goes at the end, also when its effort is smaller. The wider fix of an
-item is one of these options.
+smallest effort to the largest, and give each its own grade. Then give the
+letters in list order: A, B, C. Always list the options in alphabetical
+order of their letters. When you explain an item again, keep the recorded
+letters. An option that you add gets the next free letter and goes at the
+end, also when its effort is smaller. The wider fix of an item is one of
+these options.
 
 Every writer of options follows these steps: the reviewer, the finding
 check, a plan decision, and a brainstorm.
@@ -229,13 +226,12 @@ check, a plan decision, and a brainstorm.
 
 An item from design or implementation needs one more step. Name each
 assumption that all its options share. Give the source of each one: a
-protocol doc, a user decision, the task message, an earlier option's
-text, or the code. When an assumption is not a requirement, or its reason
-is gone, add an option that drops it. A user decision covers the choice
-that the user made, not each sentence of the text that describes the
-chosen option. For a review item, the finding check of the
-`implementation-review` skill checks these steps in a fresh context. It
-also names the shared assumptions.
+protocol doc, a user decision, the task message, an earlier option's text,
+or the code. When an assumption is not a requirement, or its reason is gone,
+add an option that drops it. A user decision covers the choice that the user
+made, not each sentence that describes the chosen option. For a review item,
+the finding check of the `implementation-review` skill checks these steps in
+a fresh context. It also names the shared assumptions.
 
 ## Terms
 
@@ -270,24 +266,23 @@ entry shape under a **Terms** heading.
 - Category. Product bug, security, docs or spec, mockup, repository rule,
   test, performance, code structure, dead code, UX wording, or process.
 - Effort. The grade of one option, not of the problem. It is your own
-  estimate of the time that the whole job of the option takes, for the
-  agent and the user together. The whole job is finding the cause, the
-  change, its tests, and the review. Small: under an hour. Medium: up to
-  a day. Large: longer. Use the expected change as one input: its files,
-  its lines, and its kind. A new dependency, a migration, a backend and
-  frontend change, a new mockup, or a new protocol section often takes
-  longer. Also weigh the work that the change does not show, such as an
-  unknown cause or a new test harness. No single input sets the grade. A
-  typical review fix with its test is Small. The effort of an item is the
-  grade of its recommended option.
+  estimate of the time of the whole job of the option, for the agent and the
+  user together. The whole job is finding the cause, the change, its tests,
+  and the review. Small: under an hour. Medium: up to a day. Large: longer.
+  Use the expected change as one input: its files, its lines, and its kind.
+  A new dependency, a migration, a backend and frontend change, a new
+  mockup, or a new protocol section often takes longer. Also weigh the work
+  that the change does not show, such as an unknown cause or a new test
+  harness. No single input sets the grade. A typical review fix with its
+  test is Small. The effort of an item is the grade of its recommended
+  option.
 
 ## Explaining items again
 
 Read [references/explaining-items-again.md](references/explaining-items-again.md)
 before you give an earlier item again. This happens when the user asks
 for an explanation, more detail, a shorter answer, or a re-print. It also
-happens when a changed open item goes into a later message. The reference
-says how to fill each field from the record.
+happens when a changed open item goes into a later message.
 
 ## Final report
 
@@ -301,20 +296,19 @@ End every task with a final report. Under **Fixed**, **Deferred**, and
 - **Deferred:** each item or wider fix with `fix after merge` or
   `decide after merge`, in one line. Give the item number, its severity,
   the reason, and the follow-up item. Do not give a deferred item in
-  full, and do not ask the user to answer it. When the
-  repository has a `plans/` directory, give the number of open follow-up
-  items. The `plans` skill gives the script that counts them.
+  full, and do not ask the user to answer it. When the repository has a
+  `plans/` directory, give the number of open follow-up items. The
+  `plans` skill gives the script that counts them.
 - **Decisions:** each item that the user answered, and its outcome. Then
   each design call that you made under the decision test, in one line:
   the call and its reason.
-- **Checks:** each check and its result. Give the output of a failed
-  check. Name each check that was skipped or blocked, and give the reason.
-  Name each unrelated flaky test with its failure text, rerun outcome, and
-  suspected source.
+- **Checks:** each check and its result. Give the output of a failed check.
+  Name each skipped or blocked check, with the reason. Name each unrelated
+  flaky test with its failure text, rerun outcome, and suspected source.
 - **Open:** one line for each open item. The line gives the number, the
   title, the severity, the recommended option in a few words with its
-  letter, and what the item blocks. Add the open plan TODOs. Add the follow-up items of the
-  blocked wider fixes and of the problems outside the review scope, and
-  other skipped or blocked work. A blocked wider fix is one line per class.
-  The line gives the wider fix, its effort, the item numbers it covers, and
-  the previous examples.
+  letter, and what the item blocks. Add the open plan TODOs. Add the
+  follow-up items of the blocked wider fixes and of the problems outside
+  the review scope, and other skipped or blocked work. A blocked wider fix
+  is one line per class. The line gives the wider fix, its effort, the
+  item numbers it covers, and the previous examples.

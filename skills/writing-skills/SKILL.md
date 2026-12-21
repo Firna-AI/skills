@@ -49,9 +49,8 @@ decides whether the agent loads the skill.
 - Do not write in the first person. Address the agent as you. Do not
   describe the skill's own method.
 - Target 300 characters. Keep under 500. Every description loads into
-  every session on every turn, so each character has a cost. The
-  repository check, `check.sh` under `scripts/`, warns above 500
-  characters and fails above 1024.
+  every session on every turn. The repository check, `check.sh` under
+  `scripts/`, warns above 500 characters and fails above 1024.
 
 Example: "Use when a test fails and then passes on a rerun, when a test
 would assert elapsed time, timeouts, or performance, or when you choose
@@ -68,9 +67,9 @@ between a real and a fake clock."
   `scripts/`. Link each file by its relative path. The check confirms that
   it exists.
 - Write in Simplified Technical English, as the always-on rules say.
-- Use one word for one thing. When a skill defines a term, use that term
-  each time. Give each word one meaning. When two things share a word,
-  rename one.
+- Use one word for one thing. When a skill defines a term, use it each
+  time. Give each word one meaning. When two things share a word, rename
+  one.
 - In a list, each item names its subject. A pronoun points to the lead-in
   sentence of the list only, never to another item.
 - When a reference prompt returns verdict lines or slots, say in the skill

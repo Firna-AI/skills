@@ -12,9 +12,8 @@ is stale.
 - Restate every field. Do not point to an earlier message for a field.
 - Keep the recorded option letters of each item. List the options in
   alphabetical order of their letters, not by effort.
-- When the record gives no wider fix, look for one. Add the wider fix that
-  you find as a new option with the next free letter, at the end of the
-  options.
+- When the record gives no wider fix, look for one. Add it as a new
+  option with the next free letter, at the end of the options.
 - Keep the recorded number when no other item in the message has it.
   Otherwise, give the next free number. Then add the record and the old
   number to the **Source** line.

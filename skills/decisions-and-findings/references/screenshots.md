@@ -2,8 +2,8 @@
 
 Use these rules for an item whose problem shows on a screen. Examples are
 a product screen, a mockup page, a rendered doc, and a terminal UI. A
-marked picture shows the reader what the words describe. Then the reader
-does not have to open the app to find the problem.
+marked picture shows what the words describe. Then the reader does not
+have to open the app to find the problem.
 
 ## When to give one
 
@@ -35,8 +35,8 @@ does not have to open the app to find the problem.
    before the fix, in a temporary worktree.
 2. Use only test or seed data. Do not capture a secret, a token, or
    personal data. Crop or cover it when the screen shows it.
-3. Capture a PNG file. Use a screenshot tool of your session that writes a
-   file, or headless Chrome:
+3. Capture a PNG file with a screenshot tool of your session that writes
+   a file, or with headless Chrome:
 
    ```sh
    google-chrome --headless=new --window-size=1280,800 \
@@ -69,9 +69,9 @@ convert raw-<number>.png \
 
 ## Check
 
-Open the marked PNG and look at it before you send it. The box must
-surround the problem, the label must be readable, and the picture must
-show no secret. Fix and look again when one of these fails.
+Look at the marked PNG before you send it. The box must surround the
+problem, the label must be readable, and the picture must show no secret.
+Fix and look again when one of these fails.
 
 ## Store
 
@@ -86,10 +86,10 @@ show no secret. Fix and look again when one of these fails.
 
 ## Link in a message
 
-In a message to the user, give the picture in the **Screenshot** field in
-three parts: one sentence that says what the picture shows and what the
-box marks, the inline image, and a link to the file. Use the path from
-the repository root in both links:
+In a message, give the picture in the **Screenshot** field in three parts:
+one sentence that says what the picture shows and what the box marks, the
+inline image, and a link to the file. Use the path from the repository root
+in both links:
 
 ```markdown
 - **Screenshot:** The Save and Cancel buttons overlap on the invoice form. The red box marks them.

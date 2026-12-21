@@ -20,10 +20,9 @@ interrupts the user, whatever its options change. The user decides a
 `decide after merge` item when a later branch takes its follow-up item.
 
 These rules apply in the same way to every item: a finding or a question,
-from design, from implementation, or from a review. The working agent
-pastes this file into the prompt of a fresh reviewer, as the
-`implementation-review` skill says. So the reviewer and the working agent
-read the same text.
+from design, implementation, or a review. The working agent pastes this
+file into the prompt of a fresh reviewer, as the `implementation-review`
+skill says.
 
 ## Now or after merge
 
@@ -53,15 +52,15 @@ holds, the outcome is `ask the user`. Otherwise, it is `fix now`.
 
 When none of these holds, the item can wait. Apply the decision test. When
 it holds, the outcome is `decide after merge`. Record a follow-up item,
-and do not ask the user. Otherwise, the agent fixes the item, and the
-section "When the agent fixes" says whether it fixes it now or after the
-merge. A question that can wait and fails the test is a design call.
+and do not ask the user. Otherwise, the agent fixes the item. The section
+"When the agent fixes" says whether it fixes it now or after the merge. A
+question that can wait and fails the test is a design call.
 
 ## The decision test
 
-Apply this test to each finding and to each question that you raise. Look
-at the option that you recommend. The user must choose only when one of
-these conditions holds:
+Apply this test to each finding and each question that you raise. Look at
+the recommended option. The user must choose only when one of these
+conditions holds:
 
 - The recommended option changes an explicit user choice, and no later
   answer of the user covers the change. An explicit user choice is one
@@ -77,10 +76,10 @@ these conditions holds:
   requirement covers.
 - The recommended option is blocked. The section "Blocked options" gives
   the list.
-- Two or more options have real trade-offs, and no option is clearly
-  best. This also holds when the options of two items conflict and no
-  rule settles which one wins. It holds when a fix depends on the answer
-  to an open item, because no option is clearly best before the answer.
+- Two or more options have real trade-offs, and no option is clearly best.
+  This also holds when the options of two items conflict and no rule settles
+  which one wins. It holds when a fix depends on the answer to an open item,
+  because no option is clearly best before the answer.
 - The user asked you to bring this choice to them.
 
 A detail that an existing requirement settles is not a gap, also when the
@@ -143,10 +142,10 @@ An option is blocked when:
 ## The fix rule
 
 The sections below are the fix rule. The agent that reports a finding
-proposes its outcome. That agent is the reviewer, or the agent that
-builds the change. The working agent makes the final call, because it
-knows the purpose of the branch. When the working agent changes the
-proposed outcome, it gives one sentence of reason.
+proposes its outcome: the reviewer, or the agent that builds the change. The
+working agent makes the final call, because it knows the purpose of the
+branch. When the working agent changes the proposed outcome, it gives one
+sentence of reason.
 
 In the outcome rules, the merge is the merge into `main`. A workspace
 branch that targets a primary branch, as the `delegating` skill
@@ -189,10 +188,9 @@ A kind that is not in this list has no rule of its own.
 - Docs or spec drift: a doc that contradicts the changed code. A doc that
   states pending behaviour, as the `documentation` skill defines it, is
   not drift. Change the side that is wrong. A protocol doc is not right
-  by default, as the `documentation` skill says. The wider fix for the
-  class is already in force, the `documentation` skill, so propose no
-  other wider fix. The doc side changes without the user only in these
-  cases:
+  by default. The wider fix for the class, the `documentation` skill, is
+  already in force. Propose no other wider fix. The doc side changes
+  without the user only in these cases:
   - The diff changes behaviour that a requirement states, and the plan
     records the user's decision for that change. The doc update is the
     named option. Without a recorded decision, the finding waits for the
@@ -208,8 +206,7 @@ A kind that is not in this list has no rule of its own.
   searches in the finding. The option deletes the dead code with the steps
   under "When you delete dead code" in the `git-commit` skill. Code that
   the product runs rarely, such as an error path or a fallback, is
-  functionality. When a condition is in doubt, the code is functionality,
-  as the `git-commit` skill says.
+  functionality. When a condition is in doubt, the code is functionality.
 - Tests that the removal rule of the `testing` skill covers: a duplicate
   of a named test, a test of removed behaviour, or a test of something
   that never gets a test. The option removes the test with the steps and
@@ -235,11 +232,10 @@ A kind that is not in this list has no rule of its own.
 ### The option to apply
 
 The letter names the best-ranked option that is not blocked: a structural
-wider fix, then a detection wider fix, then the direct fix. So a wider fix
-ranks before a direct fix, and a blocked wider fix does not block the fix.
-A blocked wider fix is not applied in the fix round. The direct fix is
-applied when it is not blocked. The agent can still split the finding and
-apply the wider fix after the merge.
+wider fix, then a detection wider fix, then the direct fix. A blocked
+wider fix does not block the fix. It is not applied in the fix round. The
+direct fix is applied when it is not blocked. The agent can still split
+the finding and apply the wider fix after the merge.
 
 - Rank wider fixes by how they prevent the class. A structural fix
   removes the wrong case: a helper or an abstraction that every call site
@@ -264,8 +260,7 @@ whether the user chooses now or after the merge.
 ### When the agent fixes
 
 A finding that needs action now and fails the decision test gets
-`fix now`. The section "Now or after merge" says which findings need
-action now.
+`fix now`.
 
 A finding that can wait and fails the decision test also gets `fix now`
 when the fix is Small and stays in the files that the diff changes. A
