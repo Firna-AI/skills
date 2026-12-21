@@ -27,10 +27,10 @@ message to another agent.
 
 - Only the working agent of the branch edits the file. The working agent
   is the session that runs the review and the fixes.
-- The finding checks read the file. They do not edit it.
+- The finding checks only read the file.
 - Write each new finding before the checks start. Merge the check reports
-  after every check ends. So no agent reads the file while another agent
-  edits it.
+  after every check ends. So no agent reads the file while another edits
+  it.
 - The reviewer does not read the review folder, so that each review stays
   independent of the earlier rounds.
 
@@ -85,9 +85,8 @@ earlier line.
 Each finding check returns a verdict line, a block of links and options,
 and a list of new problems. Merge them into the entry of the finding:
 
-- A Removed verdict gives the status Removed. The history gives the check
-  that failed. A finding outside the scope goes to the
-  `Outside the scope` list.
+- A Removed verdict gives the status Removed. A finding outside the scope
+  goes to the `Outside the scope` list.
 - A corrected severity, likelihood, or category replaces the finding's
   line. Then make the call on its outcome again, under the outcome rules.
 - Each link goes into the **Related** line of both findings. Drop a link

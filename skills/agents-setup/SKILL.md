@@ -36,7 +36,7 @@ When it is not installed, read https://ampcode.com/docs/orbs.
   SHA-256 against the checksum file of the release.
 - **Environment.** Write the toolchain paths and the build variables to
   one environment file. Setup rewrites that file on each run. Add one line
-  to `~/.bash_profile` that sources it, and add it only once. Amp and the
+  to `~/.bash_profile` that sources it, only once. Amp and the
   supervised services start in login shells that read that file.
 - **No build variables in Amp settings.** Do not put `RUSTC_WRAPPER`,
   `PATH`, or another build variable in the personal or workspace env vars
@@ -48,7 +48,7 @@ When it is not installed, read https://ampcode.com/docs/orbs.
 - **Shared skills.** Clone `futex-ai/skills` into `~/.futex/skills`, or
   update the clone with its `update.sh`. Run its `install.sh --quiet`.
   Link its `global/AGENTS.md` to `~/.config/AGENTS.md`, which Amp reads.
-  Do not link `~/.config/amp/AGENTS.md`; the orb image owns that file.
+  Do not link `~/.config/amp/AGENTS.md`. The orb image owns that file.
 - **Skip.** Do not install the Codex or Claude Code CLIs. Do not add
   `.agents/resume` unless something must sign in or reconnect when an orb
   wakes.

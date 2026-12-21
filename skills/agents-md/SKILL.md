@@ -113,9 +113,9 @@ when to read it. [templates/AGENTS.md](templates/AGENTS.md) is the template.
 9. A hit of step 5 needs a fix when a decision replaced its command or
    step. Fix such a hit in a `README.md` that is not a protocol doc in the
    same change. A change to a protocol doc also brings the cleanup that
-   the `documentation` skill asks for when you touch the doc. So fix a hit
-   in a protocol doc only when the doc has fewer than 250 lines and names
-   no code. Otherwise record a follow-up item, as the `plans` skill says.
+   the `documentation` skill asks for. So fix a hit in a protocol doc only
+   when the doc has fewer than 250 lines and names no code. Otherwise
+   record a follow-up item, as the `plans` skill says.
 10. Run the repository's Markdown and link checks. Commit with the
     `git-commit` skill, for example
     `docs(agents): point AGENTS.md at shared skills`, and push.

@@ -9,8 +9,8 @@ Docs under `docs/`, protocol docs, mockups, and every `README.md` are part
 of the spec. Keep them aligned with the behaviour of the implementation in
 the same change. A doc is stale when it contradicts the code. A doc that is
 silent on a detail is not stale. When a change removes or renames anything,
-search `docs/`, `plans/`, and every `README.md` for its name; see the
-`git-commit` skill. Mockups have their own rules in the `mockups` skill.
+search `docs/`, `plans/`, and every `README.md` for its name, as the
+`git-commit` skill says. The `mockups` skill gives the rules for mockups.
 
 Pending behaviour is behaviour that a plan or a follow-up item records,
 and that an open milestone or follow-up item builds. A doc that states
@@ -52,24 +52,23 @@ decision number next to a requirement.
 
 ## Workspace README
 
-- A summary of the key features of the project, not a long list of every
-  feature.
-- User-facing interface documentation: CLI, API, and similar.
+- A summary of the key features, not a list of every feature.
+- User-facing interface docs: CLI, API, and similar.
 - Developer get-started steps.
-- Key code jumping-in points.
+- Key code entry points.
 - Links to the architecture doc and the protocol docs.
 
-Read the `README.md` for the area you work on before you change it, and
-update it with any new useful context in the same change.
+Read the `README.md` of your area before you change it. Add new useful
+context to it in the same change.
 
 ## Rust crate READMEs
 
-- Treat every crate `README.md` as user-facing documentation good enough to
+- Write every crate `README.md` as user-facing documentation fit to
   publish on crates.io.
 - Start with a short statement of what the crate is for, where it fits in
   the workspace, and when a caller should depend on it.
-- Document the public behaviour and integration boundary, not only internal
-  implementation details.
+- Document the public behaviour and the integration boundary, not only
+  internal details.
 - Include these sections, in this order: `## Responsibilities`,
   `## What This Crate Does`, `## Quick Start`, `## Development`,
   `### Key Code`, `### Related Docs`.
@@ -81,19 +80,18 @@ update it with any new useful context in the same change.
   Update it when an entry point moves or changes.
 - `### Related Docs` links to the protocol docs and the architecture doc
   that the crate implements.
-- For binary crates or user-facing tools, document the CLI or external
+- For a binary crate or a user-facing tool, document the CLI or external
   interface, not only the internal architecture.
 - Keep examples aligned with the real public API and current behaviour. Do
   not describe internals that callers cannot use directly.
-- Keep crate READMEs concise and high-signal: main use cases and
-  boundaries, not every file or minor feature.
-- When a crate has important neighbouring crates, name them and explain the
-  boundary so that ownership is clear.
+- Keep crate READMEs short: main use cases and boundaries, not every file
+  or minor feature.
+- Name the important neighbouring crates and explain each boundary, so
+  that ownership is clear.
 
 ## Docs (`docs/`)
 
-- Docs stay aligned with the behaviour of the implementation. Fix a stale
-  doc in the same change.
+- Fix a stale doc in the same change.
 - Docs are consistent with themselves: no conflicting statements.
 - Docs may be nested in multiple directories.
 - A gap in the requirements found during implementation is a decision
@@ -137,20 +135,20 @@ a command list. Hand-written reference drifts on every addition.
 A protocol doc holds the requirements and the decisions in force for one
 area. Each requirement in it comes from the user's request or a user
 decision. The post-push review checks the behaviour of the code against
-it. Every change to a protocol doc is therefore a change to a requirement
-or to a decision, and is worth a review.
+it. So every change to a protocol doc changes a requirement or a decision,
+and is worth a review.
 
 - A requirement states observable behaviour at a boundary: an interface, a
   wire format, a state transition, an error, a limit, or what a user sees.
   Write one requirement in each sentence.
 - Apply this test to every sentence: could a different implementation
   satisfy the sentence? If yes, the sentence is a requirement and stays. If
-  no, the sentence describes the implementation. Move it to the home that
-  the table above gives.
+  no, it describes the implementation. Move it to its home in the table
+  above.
 - A decision in force stands next to the requirement that it explains. Give
   the choice, the rejected alternative, and the reason, in one or two
-  sentences. Its purpose is to stop an agent from proposing the rejected
-  alternative again.
+  sentences. It stops an agent from proposing the rejected alternative
+  again.
 - Do not keep a dated decision log in a protocol doc. The plan holds the
   dated record of each decision. When the change deletes its plan, the
   pull request description keeps that record. When a later decision
@@ -207,10 +205,10 @@ Protocol docs describe the current requirements. They are not fixed rules.
 - Do not drop an option, rank it lower, or recommend a different option
   only because it conflicts with a protocol doc. Include the doc update in
   that option and in its effort.
-- The decision and safety rules still apply. The decision test in the
-  `decisions-and-findings` skill and the deletion audit in the `git-commit`
-  skill send some options to the user. Recommend such an option on its
-  merits, and let the user decide.
+- The decision test in the `decisions-and-findings` skill and the
+  deletion audit in the `git-commit` skill still apply. They send some
+  options to the user. Recommend such an option on its merits, and let the
+  user decide.
 
 ## Status lines
 

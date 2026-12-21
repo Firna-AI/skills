@@ -8,14 +8,13 @@ description: Use before you merge or rebase a branch, when origin/main has moved
 Do not delete or override functionality already on `origin/main` without
 explicit user approval. Dead code needs no approval. The `git-commit`
 skill says what is functionality and when code is dead. Passing CI does
-not prove preservation. The checks around an ordinary commit are in the
-`git-commit` skill.
+not prove preservation.
 
 ## Before integration
 
 Fetch main and audit its additions from the source tip. Capture the tip
-before you merge or rebase; never recalculate it from a rebased `HEAD`. When
-you merge into main, use the other branch's tip.
+before you merge or rebase. Never recalculate it from a rebased `HEAD`.
+When you merge into main, use the other branch's tip.
 
 ```sh
 git fetch origin main
@@ -41,7 +40,7 @@ branch merges `main`.
   commit", and pushes.
 - Resolve conflicts path-by-path. Never bulk-take `--ours` or `--theirs`
   for a tree, directory, or feature.
-- Merge one branch at a time; Git skips remerge diffs for octopus merges.
+- Merge one branch at a time. Git skips remerge diffs for octopus merges.
 - Verify the worktree before you say a merge is complete.
 
 ## After each merge commit

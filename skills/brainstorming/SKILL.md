@@ -55,12 +55,11 @@ choice that the user made, not each sentence that describes it.
 
 Run steps 3 and 4 as the `brainstorming` action of the `models` skill.
 When your session runs the agent, the model, and the effort of that
-action, do the steps yourself. Otherwise, delegate them with the agent,
-the model, and the effort of that action, as the `delegating` skill says.
-Give the agent the goal, the root question, and the requirements with
-their sources. Also give it the earlier work and the paths to read. Tell
-it to change nothing. Do not give it your own approaches, so that its
-read is not anchored on yours.
+action, do the steps yourself. Otherwise, delegate them to that action,
+as the `delegating` skill says. Give the agent the goal, the root
+question, the requirements with their sources, the earlier work, and the
+paths to read. Tell it to change nothing. Do not give it your own
+approaches, so that its read is not anchored on yours.
 
 - Widen with steps 2 and 3 of the options rule in the
   `decisions-and-findings` skill. A brainstorm always finds at least
@@ -77,10 +76,9 @@ read is not anchored on yours.
   skill. Give each approach that you leave out one line with its reason.
 - Keep each approach that has a real trade-off against the others.
   Recommend one.
-- The root question is always an item for the user. Giving the user the
-  options is the point of a brainstorm. A root question that is a screen
-  question, as defined above, is the one exception. The design gate asks
-  it with mockup variations.
+- The root question is always an item for the user. A root question that
+  is a screen question is the one exception. The design gate asks it with
+  mockup variations.
 - Apply the decision test of the `decisions-and-findings` skill to each
   other open question. A question that passes and that the change needs
   is an item. A question that passes and can wait until after the merge
@@ -121,9 +119,9 @@ recommended approach.
 
 ## 7. The end
 
-- The brainstorm ends when the user chooses the approach. It also ends
-  when the user stops it. When the root question is a screen question,
-  it ends after the message of step 5.
+- The brainstorm ends when the user chooses the approach or stops it.
+  When the root question is a screen question, it ends after the message
+  of step 5.
 - For a question, give the answer and its reasons.
 - For a change, write the plan and start the implementation at once, as
   the `plans` skill says. Do not ask for approval of the plan.

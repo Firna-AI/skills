@@ -1,8 +1,9 @@
 # Generators
 
-The `shared-types` skill names two generators. This reference holds the
-setup for each. The repository's `AGENTS.md` names the regenerate command,
-the generated directory, and the wire form of large numbers and dates.
+This reference holds the setup for the two generators that the
+`shared-types` skill names. The repository's `AGENTS.md` names the
+regenerate command, the generated directory, and the wire form of large
+numbers and dates.
 
 ## Choose
 
@@ -95,5 +96,5 @@ The regenerate command is idempotent, so the gate can run it and compare:
 git diff --exit-code -- <generated directory> <document>
 ```
 
-A diff means that a Rust type changed without a regenerate. The fix is to
-run the command and commit the output, not to edit the generated files.
+A diff means that a Rust type changed without a regenerate. Run the
+command and commit the output. Do not edit the generated files.

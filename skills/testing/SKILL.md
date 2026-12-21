@@ -32,8 +32,7 @@ covers time in tests, flaky tests, and slow tests, gates, and checks.
 - When the spec does not settle a case, such as a limit, rounding, or
   order, ask the user. Do not copy the answer from the code.
 - When you find a defect, add a test that fails because of it, then fix
-  the defect. Add the case to the existing test of the requirement when
-  one exists.
+  the defect.
 - A test for the class, which catches every case of a defect class, needs
   the user's approval. The `implementation-review` skill treats it like a
   lint. A property test that you write for a requirement of your change

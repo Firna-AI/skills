@@ -6,10 +6,10 @@ description: Use before you add, replace, upgrade, or remove a crate, an npm pac
 # Dependencies
 
 A dependency is code or a tool that the repository uses but does not own.
-Its cost often comes later and in another place: a release binary that
-does not start, a missing licence notice, a secret in CI, or a second copy
-of a stack. Use this skill at the moment of the choice, before you build
-code around the dependency.
+Its cost often comes later and elsewhere: a release binary that does not
+start, a missing licence notice, a secret in CI, or a second copy of a
+stack. Use this skill at the moment of the choice, before you build code
+around the dependency.
 
 ## When the skill applies
 
@@ -47,8 +47,8 @@ own cryptography.
 
 ## 2. The candidate
 
-Compare at least two candidates when more than one exists. For each
-candidate, check these signals:
+Compare at least two candidates when more than one exists. Check these
+signals for each candidate:
 
 - **Identity:** the exact name from the project's own docs, on its official
   registry. Code models suggest names of packages that do not exist, and
@@ -108,8 +108,7 @@ states them, report a spec gap as a finding.
   one of these:
   1. Turn on the feature that compiles the bundled copy, such as
      `vendored`, `bundled`, or `static`. Add its licence notice.
-  2. Raise a decision when no bundled copy exists or the bundled copy
-     does not fit.
+  2. Raise a decision when no bundled copy exists or it does not fit.
 
   Do not rely on the libraries of the build machine. Example: `git2`
   without its `vendored-libgit2` feature links the system libgit2 when the

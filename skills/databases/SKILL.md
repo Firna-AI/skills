@@ -8,18 +8,18 @@ description: Use before you add, edit, or name a database or seed migration, whe
 ## Query separation
 
 - Database queries live in dedicated functions, separate from business
-  logic. This makes testing easier, improves organization, and enables
-  better error handling and query optimization.
+  logic. This gives easier testing, better organization, and better error
+  handling and query optimization.
 - Use `diesel` where the target database supports it. Migrations and schema
-  live in their own crate. Database row structs are not exposed from the
-  library; map them to interface structs when needed.
+  live in their own crate. The library does not expose database row
+  structs. Map them to interface structs when needed.
 
 ## Migrations
 
 - Name new migrations with a full date, hour, and minute prefix:
   `<YYYYMMDDHHMM>_<description>`. This avoids timestamp conflicts.
-- A migration is frozen once it has merged to the target branch. Never edit
-  a merged migration to change schema history. Create a new forward
+- A migration is frozen once it merges to the target branch. Never edit a
+  merged migration to change schema history. Create a new forward
   migration instead, with a matching rollback when rollback is supported.
 - Preview or seed migrations are also immutable once committed or applied
   by a preview database. Do not rewrite, delete, renumber, or clean up an

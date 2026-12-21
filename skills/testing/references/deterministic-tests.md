@@ -2,8 +2,6 @@
 
 Required tests check correctness without depending on machine speed. A test
 that passes on a fast machine and fails on a slow one is a bug in the test.
-These rules cover time in tests, flaky tests, and slow tests, gates, and
-checks.
 
 ## Assertion rule
 
@@ -74,8 +72,8 @@ when all of these hold:
 4. Keep every existing assertion.
 5. Add no retry, sleep, repeat, skip, quarantine, or longer time limit.
 
-If the source is in product code, it is a product bug: add the failing test
-first, then fix it. An unreproducible failure, an unknown source, or a
+If the source is in product code, it is a product bug. Add the failing
+test first, then fix it. An unreproducible failure, an unknown source, or a
 proposed removal gets the outcome `ask the user`.
 
 ## Unrelated flaky tests
