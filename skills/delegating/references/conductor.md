@@ -20,9 +20,8 @@ conductor workspace status <workspaceId>
 Take `--agent`, `--model`, and `--effort` from the
 `default orchestrator` action in the `models` skill. The first session
 is the orchestrator of the workspace. It delegates the item to the
-action that the prompt names. `--branch` names the branch that the
-workspace starts from. For a work item of a plan, it is the primary
-branch.
+action that the prompt names. For a work item of a plan, `--branch` is
+the primary branch.
 
 Conductor names the workspace branch from the workspace name. Record
 the workspace id from the output, or from `workspace list --mine`.
@@ -76,7 +75,6 @@ conductor workspace archive <workspaceId>
 The report of a session is the last text that its agent wrote. Wait
 until `session status` says `idle`. Then read the transcript. The list
 starts with the oldest message. Step `--offset` until `hasMore` is false.
-Take the last text of the agent.
 
 `message create` sends the fix request to the first session of the
 workspace. `workspace archive` closes the machine at the close step of

@@ -1,7 +1,7 @@
 # CI
 
-This file gives the procedure of the CI step in the `finish-work` skill.
-It covers the GitHub Actions runs of each commit that you push. A run that
+This file is the procedure of the CI step in the `finish-work` skill. It
+covers the GitHub Actions runs of each commit that you push. A run that
 no session watches is outside it, such as a run on a bot branch or a
 scheduled run.
 
@@ -34,8 +34,8 @@ Act on the exit status of the script:
   `cancelled`. Read the failure, as the next section says.
 - 2: a run still ran at the deadline, 60 minutes by default. Report it
   under **Checks** as pending.
-- 3: no run started in the grace period, 120 seconds by default. When a
-  pull request is open, check it for a conflict with
+- 3: no run started in the grace period. When a pull request is open,
+  check it for a conflict with
   `gh pr view --json mergeable --jq .mergeable`. Check again while it says
   `UNKNOWN`. `CONFLICTING` means that CI cannot start. Then merge the base
   branch, as step 1 of "Find the cause" says, and watch again. Otherwise,
@@ -98,7 +98,7 @@ job, such as "Verify required jobs". It only repeats the other failures.
    the diff adds or changes follows the flaky-test rule of the `testing`
    skill. A fix that needs a credential, a secret, or a runner waits for
    the user. Ask the user, with the failure text. After three failed fixes
-   of one failure, ask the user, as the `testing` skill says.
+   of one failure, ask the user.
 
 3. Otherwise, rerun the failed jobs once with `gh run rerun <run> --failed`.
    Watch again.
