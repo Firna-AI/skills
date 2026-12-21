@@ -76,28 +76,13 @@ name the blocker, and list the checks that did run.
 
 - After the push, review the complete local diff against `origin/main` with
   the `implementation-review` skill. Review a branch that targets a primary
-  branch against that branch instead. The review itself is read-only. Its
-  findings stay in the diff unless the user explicitly asked for a wider
-  review.
-- Record each round in the findings file of the branch, as the
-  `implementation-review` skill says.
-- Before each fix round, run the finding checks of the
-  `implementation-review` skill: one check for each new finding. Each
-  check confirms its finding, finds its links, and checks its options. A
-  finding that is not real or not in the scope is removed. The check
-  corrects a wrong severity or category in place.
-- Apply the fix rule. Make the final call on the outcome of each
-  confirmed finding, with the merged options. Fix the findings with
-  `Action: fix now`, with the option that each names. Record a follow-up
-  item for each other finding and for each wider fix that you split off,
-  as the `plans` skill says. Run the checks. Commit and push. Re-review
-  once. Then stop the fix rounds and go on to step 6.
-- A review can find a `fix now` finding after the second fix round. Give
-  it `fix after merge` and a follow-up item. Only a critical finding goes
-  to the user, for a third fix round. The `implementation-review` skill
-  says which findings are critical. Neither finding holds the pull
-  request. A critical finding holds only the merge into `main` until the
-  user answers, as step 6 says.
+  branch against that branch instead.
+- Run the review, its finding checks, and its fix rounds as that skill
+  says. Each round goes into the findings file of the branch. After the
+  last fix round, go on to step 6.
+- After the second fix round, the `implementation-review` skill gives the
+  outcome of each new finding. A critical finding holds only the merge into
+  `main` until the user answers, as step 6 says.
 
 ## 6. Pull request
 
@@ -149,10 +134,8 @@ Write the final message in Simplified Technical English, with the layout
 and labels in the `decisions-and-findings` skill. Include:
 
 - Each item that still needs the user's answer, also an item from an
-  earlier message. Name it in the warning line at the top of the message.
-  Give it in full when it is new or changed, when the user asks, or when
-  the full list is stale. Otherwise give it in one line, as "Open items"
-  in the `decisions-and-findings` skill says.
+  earlier message, as "Open items" in the `decisions-and-findings` skill
+  says.
 - What changed, the commit, and the branch or the pull request.
 - The checks that ran and their results. Name any check that was skipped or
   could not run, and why.
@@ -181,38 +164,21 @@ the failure, as [references/ci.md](references/ci.md) says.
 
 ## Checklist
 
-- [ ] Targeted tests pass at 100%.
-- [ ] Each new asynchronous or browser test passed 10 of 10 runs.
-- [ ] Smoke test done for new features.
+- [ ] Targeted tests pass at 100%. Each new asynchronous or browser test
+      passed 10 of 10 runs. New features got a smoke test.
 - [ ] Complete gate passed once, locally or in the CI of a pull request
       that was already open, or the blocker is explained. No pull request
       opened only to run the gate.
 - [ ] Docs, mockups, READMEs, and plan updated in the same change.
-      Protocol docs updated at the moment that the `documentation` skill
-      gives.
-- [ ] Preservation audit clean: each deletion removes no functionality
-      under the `git-commit` skill, or the user approved it.
-- [ ] Committed with Conventional Commits and pushed; new files tracked.
-- [ ] Post-push review run; `fix now` findings fixed; re-reviewed once.
-- [ ] Each deferred or open finding has a follow-up item.
-- [ ] Finding checks run before each fix round, one for each new finding.
-      Removed findings named under **Checks**.
-- [ ] Findings file of the branch up to date, with each check merged in.
-- [ ] Options check run over the new plan decisions.
-- [ ] When the change has a plan, the plan deleted or kept as the `plans`
-      skill says. The pull request description gives its record and the
-      follow-up items.
-- [ ] Pull request opened ready, without a request, once the
-      implementation was complete, also while items waited for the user.
-      Into `main`, its description starts with the waiting items about
-      the change.
-- [ ] CI watched to its end after the last change that can start CI. Each
-      failure fixed in the branch, given to a fix pull request, or
-      reported.
-- [ ] Final report in STE with fixed, deferred, and open findings, and the
-      number of open follow-up items.
-- [ ] Each item that still needs the user named in the warning line at
-      the top, also an item from an earlier message. New and changed
-      items given in full, every item in full when the full list is
-      stale, the others in one line.
+- [ ] Deletion audit clean, or the user approved each removal.
+- [ ] Committed with Conventional Commits and pushed. New files tracked.
+- [ ] Review, finding checks, and fix rounds run as the
+      `implementation-review` skill says. Each deferred or open finding
+      has a follow-up item.
+- [ ] The plan deleted or kept as the `plans` skill says.
+- [ ] Pull request opened ready once the implementation was complete. Into
+      `main`, its description starts with the waiting items about the
+      change.
+- [ ] CI watched to its end after the last change that can start CI.
+- [ ] Final report as step 8 says.
 - [ ] After the merge, the user reminded of the open follow-up items.

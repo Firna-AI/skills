@@ -67,59 +67,34 @@ first round, and read the file itself after a context summary.
 
 ## Finding format
 
-Order the findings by severity, High first, then Medium, then Low. Number
-each finding in that order, from the first free number of the branch. For
-every finding give the fields below. The `decisions-and-findings` skill
-gives the layout that shows them to the user.
+Give each finding in the item layout of the `decisions-and-findings`
+skill, with the source Review. That skill defines the fields, the scales,
+the terms, and the options rule. Order the findings by severity, High
+first, then Medium, then Low. Number each finding in that order, from the
+first free number of the branch. These rules apply to review findings in
+addition:
 
-- A severity: High, Medium, or Low, as the `decisions-and-findings` skill
-  defines them.
-- For a product bug, a likelihood: Common or Rare, as the same skill
-  defines them.
-- The source: Review.
-- A category: product bug, security, docs or spec, mockup, repository rule,
-  test, performance, code structure, dead code, UX wording, or process.
-- The file path and line reference when possible.
-- The terms: each project term that the finding uses, with one sentence
-  that explains it. The `decisions-and-findings` skill says what a term
-  is, when to leave the slot out, and how many entries a list holds.
-- The background: enough codebase and feature context for a reader with
-  no prior knowledge.
-- The problem: what is wrong, in plain words and defined terms.
-- When the problem shows on a screen, a **Screenshot** line from the
-  reviewer: the screen, the state, and what to mark. The working agent
-  takes the marked picture after the checks.
-- The impact of making no change.
-- The root question, in the words of the goal.
-- Solution options labelled A, B, and so on, from the smallest effort to
-  the largest. Widen and narrow them with the options rule of the
-  `decisions-and-findings` skill, and list the approaches that you leave
-  out under **Left out**. Always consider a wider
-  fix: a rule, test, lint, guard, abstraction, or architectural change
-  that prevents the class of issue.
-  Prefer a structural fix that removes the wrong case, such as a helper,
-  an abstraction, a marker, a default, or a type, over a detection fix
-  that catches it, such as a test for the class, a lint, or a guard.
-  Propose a detection fix only when you find no structural fix. Give the
-  wider fix its own lettered option and say which option best protects
-  the codebase. Look for previous examples of the class in the
-  commit history, under `plans/`, and in earlier review reports under
-  `.context/`. This search is best effort. Cite the examples you find.
-  Propose the wider fix even when you find none. When the wider fix for
-  the class is already in force, such as a skill rule or an existing lint,
-  say so and propose no other wider fix.
-- An effort grade for each option, under the scale in the
-  `decisions-and-findings` skill. Effort grades the whole job of one
-  option, not the problem. The finding's effort is the grade of the
-  recommended option.
-- A clear recommended option. For a finding that the agent may fix
-  without the user, recommend the option that the `Action` line names.
-- Options judged on their merits. Do not drop an option, rank it lower, or
-  recommend a different option only because it conflicts with a protocol
-  doc. Protocol docs record the current requirements and change with the
-  behaviour, so the doc update is part of that option and of its effort.
-  See the `documentation` skill.
-- A final `Action` line that proposes one outcome under the outcome rules.
+- Give the file path and the line when possible.
+- When the problem shows on a screen, the reviewer gives a **Screenshot**
+  line: the screen, the state, and what to mark. The working agent takes
+  the marked picture after the checks.
+- Always consider a wider fix: a rule, test, lint, guard, abstraction, or
+  architectural change that prevents the class of issue. Propose a
+  detection fix only when you find no structural fix. Give the wider fix
+  its own lettered option, and say which option best protects the
+  codebase. When the wider fix for the class is already in force, such as
+  a skill rule or an existing lint, say so and propose no other wider fix.
+- Look for previous examples of the class in the commit history, under
+  `plans/`, and in earlier review reports under `.context/`. This search
+  is best effort. Cite the examples that you find. Propose the wider fix
+  also when you find none.
+- Effort grades the whole job of one option, not the problem.
+- Judge the options on their merits, also when one conflicts with a
+  protocol doc, as the `documentation` skill says.
+- For a finding that the agent may fix without the user, recommend the
+  option that the **Action** line names.
+- End with an **Action** line that proposes one outcome under the outcome
+  rules.
 
 ## Fix rule
 
