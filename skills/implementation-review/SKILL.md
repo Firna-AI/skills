@@ -7,8 +7,8 @@ description: Use after you push a branch that needs a review, when a plan's revi
 
 The review runs after the completed work has passed its checks, been
 committed, and been pushed. The reviewer inspects the complete local diff
-against `origin/main` and changes nothing. Fixing happens in a separate step
-after the report.
+against `origin/main` and changes nothing. Fixing is a separate step after
+the report.
 
 ## Scope
 
@@ -25,9 +25,9 @@ after the report.
   line each, without a number or the item layout. Nobody fixes these
   problems in this branch, so that one fix in a separate branch reaches
   every open branch. An unrelated flaky test is such a problem.
-- The user can widen the scope by asking for it explicitly, for example a
-  review of the whole repository or of a named area. Then the requested
-  scope replaces the diff. Do not widen the scope for any other reason.
+- The user can explicitly ask for a wider scope, such as the whole
+  repository or a named area. That scope then replaces the diff. Do not
+  widen the scope for any other reason.
 
 ## Running the review
 
@@ -36,31 +36,30 @@ new finding. The findings file of the branch records every round. Read
 [references/findings-file.md](references/findings-file.md) before the
 first round, and read the file itself after a context summary.
 
-1. Run the review as a separate read-only pass in a fresh context. Use
-   the `first-pass review agent` of the `models` skill. Give it the prompt in
-   [references/review-prompt.md](references/review-prompt.md), followed by
-   the outcome rules of the `decisions-and-findings` skill, as the prompt
-   says. Also give it the
+1. Run the review as a read-only pass in a fresh context. Use the
+   `first-pass review agent` of the `models` skill. Give it the prompt in
+   [references/review-prompt.md](references/review-prompt.md), then the
+   outcome rules of the `decisions-and-findings` skill. Also give it the
    `## Review focus` list from the repository's `AGENTS.md`, the first
    free finding number, and the review folder. When the user asked for a
    wider scope, replace the first paragraph of the prompt's `## Scope`
-   section with the requested scope.
+   section with it.
 2. The reviewer starts with `scripts/diff-summary.sh` so that a large diff
-   fits in context, then reads changed files and focused patches directly.
+   fits in context. Then it reads changed files and focused patches.
 3. The reviewer returns numbered findings and then the `Outside the scope`
    list, or says clearly that there are none.
 4. Save the full report in the review folder. Record the round in the
    findings file. Write each new finding as the review gave it, in its own
-   entry with its number and fields. Do this before any check starts.
-5. Run the finding checks, the second pass. Start one check for each new
+   entry with its number and fields.
+5. Run the finding checks, the second pass: one check for each new
    finding, side by side, with the prompt in
    [references/check-prompt.md](references/check-prompt.md). Each check
    confirms its finding, finds its links to the other findings, and checks
    its options. The fix round waits for every check.
-6. Merge each check report into the findings file, as the section
-   "Merging a check report" of the findings file reference says. Name each
-   removed finding in one line under **Checks** in the final message. Give
-   its number, its title, and the check that failed.
+6. Merge each check report into the findings file, as "Merging a check
+   report" in the findings file reference says. Name each removed finding
+   in one line under **Checks** in the final message. Give its number, its
+   title, and the check that failed.
 7. For each confirmed finding with a **Screenshot** line, take the marked
    picture, as the screenshot rules of the `decisions-and-findings` skill
    say. Put its sentence and its path in the finding's entry, as text.
@@ -69,10 +68,9 @@ first round, and read the file itself after a context summary.
 
 Give each finding in the item layout of the `decisions-and-findings`
 skill, with the source Review. That skill defines the fields, the scales,
-the terms, and the options rule. Order the findings by severity, High
-first, then Medium, then Low. Number each finding in that order, from the
-first free number of the branch. These rules apply to review findings in
-addition:
+the terms, and the options rule. Order the findings by severity: High,
+then Medium, then Low. Number them in that order, from the first free
+number of the branch. Review findings also follow these rules:
 
 - Give the file path and the line when possible.
 - When the problem shows on a screen, the reviewer gives a **Screenshot**
@@ -124,23 +122,24 @@ says which option you apply to the other findings.
 3. Fix the confirmed `fix now` findings without waiting for the user.
    Apply the option that the `Action` line names. Leave the
    `Outside the scope` problems alone.
-4. Record a follow-up item for each `fix after merge` finding, each
-   `ask the user` finding, each `decide after merge` finding, each blocked or split-off wider fix of a fixed
-   finding, and each `Outside the scope` problem. The `plans` skill gives
-   the layout. Give a wider fix one item per class. An open finding keeps
-   its wider fix as one of its options. Count the occurrences of the class
-   of a blocked wider fix: the findings of this review that share it, plus
-   the previous examples. When the count is two or more, also raise the
-   wider fix as a numbered item with the source Review.
+4. Record a follow-up item for each `fix after merge`, `ask the user`,
+   and `decide after merge` finding. Record one also for each blocked or
+   split-off wider fix of a fixed finding, and each `Outside the scope`
+   problem. The `plans` skill gives the layout. Give a wider fix one item
+   per class. An open finding keeps its wider fix as one of its options.
+   Count the occurrences of the class of a blocked wider fix: the findings
+   of this review that share it, plus the previous examples. When the
+   count is two or more, also raise the wider fix as a numbered item with
+   the source Review.
 5. Run the checks, commit, push, and run the review once more on the fix.
    Name each fixed finding in its commit message. Record each commit in
    the findings file.
 6. Run the finding checks on the new findings, and again on each open
-   finding whose code a fix changed. Fix any confirmed new `fix now`
-   findings once more, and record the other new findings as follow-up
-   items. Then stop. The `finish-work` skill gives the next steps: the
-   pull request, the CI step, and the report. Do not start a third fix
-   round without the user.
+   finding whose code a fix changed. Fix the confirmed new `fix now`
+   findings once more. Record the other new findings as follow-up items.
+   Then stop. The `finish-work` skill gives the next steps: the pull
+   request, the CI step, and the report. Do not start a third fix round
+   without the user.
 
    A review can still run after the second fix round, for example on
    the answers of the user. Give each confirmed `fix now` finding of that
@@ -152,7 +151,7 @@ says which option you apply to the other findings.
    Neither finding holds the pull request. The `finish-work` skill says
    which findings hold the merge into `main`. Step 6 of "Check, merge,
    and continue" in the `delegating` skill says which work goes on.
-7. In the final message, keep three lists: the fixed findings, the
+7. In the final message, give three lists: the fixed findings, the
    deferred findings, and the findings that need a decision. Build them
    from the findings file. Give each fixed finding its number, its
    severity, a plain explanation, the applied option, what changed, and

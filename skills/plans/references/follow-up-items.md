@@ -10,8 +10,7 @@ layout.
 - Add an item for each of these:
   - a finding with `Action: fix after merge`
   - a finding with `Action: ask the user` or `Action: decide after merge`
-  - a blocked wider fix of a fixed finding, one item per class
-  - a wider fix that the agent split off a fixed finding, one item per
+  - a blocked or split-off wider fix of a fixed finding, one item per
     class
   - a problem that the review lists under `Outside the scope`
   - an unchecked post-merge task of a plan that the change deletes
@@ -30,8 +29,7 @@ layout.
 ## Writing an item
 
 An item stands alone. A reader with only the repository and the item can
-understand it, decide, and do the work. After the merge, the reader may
-not have the plan, the review report, or the findings file.
+understand it, decide, and do the work.
 
 - Copy every fact that the work needs into the item: the cause, the
   evidence, the requirement, and each decision that the work depends on.
@@ -63,8 +61,7 @@ not have the plan, the review report, or the findings file.
   parent item and its decision items stay apart. When two linked items
   stay apart, give each a **Related** line. Name the other file, and say
   what the link means.
-- Start from the template. Fill each slot of the item's kind. Do not drop
-  a slot because the source did not give it.
+- Start from the template. Fill each slot of the item's kind.
 
 ## Checking new items
 
@@ -94,11 +91,9 @@ the report under `.context/`.
 
 ## Work with more than one open question
 
-An item holds one root question, as the item layout of the
-`decisions-and-findings` skill says. Some work has more than one open
-question, for example the open decisions of one plan. Split that work. A
-parent item holds the work. A decision item holds one open question of
-that work.
+Some work has more than one open question, for example the open decisions of
+one plan. Split that work. A parent item holds the work. A decision item
+holds one open question of that work.
 
 - Apply the decision test of the `decisions-and-findings` skill to each
   open question of the work.
