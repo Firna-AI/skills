@@ -27,8 +27,8 @@ layout.
 
 ## Typing
 
-- Fully type domain, API, state, and script code. Do not use `any`. Do
-  not use a cast to silence a type error; fix the type.
+- Fully type domain, API, state, and script code. Do not use `any`. Fix
+  a type error instead of silencing it with a cast.
 - Data from outside the program, for example a response body, a file, a
   query string, or storage, enters as `unknown` and passes through a
   parser that narrows it before use.
@@ -53,10 +53,9 @@ layout.
   imports. The one exception is a package's public entry point.
 - Define a value in its owner module and import it from there.
 - When you replace a type, a format, or an API, move all code that uses
-  it to the new one. Do not add a converter so that old code keeps
-  working. A converter turns new data into the old type, or wraps a new
-  API in the old one. The `plans` skill says how a plan replaces an old
-  way.
+  it to the new one. Do not add a converter that keeps old code working.
+  A converter turns new data into the old type, or wraps a new API in the
+  old one. The `plans` skill says how a plan replaces an old way.
 - Give a component or a package the props, refs, and callbacks that other
   code needs from it. Product code outside it does not find or change its
   elements through selectors, class names, or globals.
