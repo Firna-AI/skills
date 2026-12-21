@@ -5,22 +5,21 @@ description: Use before you say that work is done, before you commit, push, or o
 
 # Finish work
 
-Work is complete only when steps 1 to 8 below are done, in order. Step 9
-comes after the merge. The commands for each step come from the
-repository's `AGENTS.md` under `## Commands`. If a step cannot run, say so,
-name the blocker, and list the checks that did run.
+Work is complete only when steps 1 to 8 are done, in order. Step 9 comes
+after the merge. Take the commands of each step from `## Commands` in the
+repository's `AGENTS.md`. If a step cannot run, name the blocker and list
+the checks that ran.
 
 ## 1. During development
 
-- Run only the tests that cover the change. Require a 100% pass rate for the
-  tests that run.
+- Run only the tests that cover the change. Require a 100% pass rate.
 - Run each new asynchronous or browser test 10 times before the commit,
   as the `testing` skill says.
-- Run the early repository check (format, lint, file length, exports) early,
+- Run the early repository check (format, lint, file length, exports)
   before long test runs.
 - Leave complete unit and browser suite runs to the complete gate.
 - When you add a feature, run a smoke test: start the server, run the
-  command, open the page. Do this before the gate.
+  command, open the page.
 
 ## 2. The complete gate
 
@@ -31,20 +30,19 @@ name the blocker, and list the checks that did run.
   Run locally only the part of the gate that CI does not run.
 - Never open a pull request, also a draft, to make CI run the gate. The
   pull request opens at step 6, after the gate and the review.
-- A local run usually stops at the first failed suite. After a failure, fix
-  it. Rerun only the failing tests, or the failed suite. Then rerun the
+- A local run usually stops at the first failed suite. Fix the failure.
+  Rerun only the failing tests or the failed suite. Then rerun the
   complete gate.
 - Any selected test run, filtered run, or single suite is partial
   verification. Only the complete gate proves the work.
 - If a test that the diff does not touch fails and then passes on a rerun,
   it is an unrelated flaky test. Do not fix it in this branch. Report it
-  under the rules for unrelated flaky tests in the `testing` skill.
+  as the `testing` skill says for unrelated flaky tests.
 - A flaky test that the diff adds or changes may be fixed without asking
   only under the flaky-test rule of the `testing` skill.
-- Documentation-only or plan-only changes do not require the gate.
-  Validate the changed Markdown and review the diff instead. For a plan
-  with a new decision, run the options check over it, as the `plans`
-  skill says.
+- A docs-only or plan-only change needs no gate. Validate the changed
+  Markdown and review the diff instead. For a plan with a new decision,
+  run the options check over it, as the `plans` skill says.
 
 ## 3. Keep the spec aligned
 
@@ -52,8 +50,7 @@ name the blocker, and list the checks that did run.
   A protocol doc changes only when a requirement or a decision changes, at
   the moment that the `documentation` skill gives. Update the other docs,
   the mockups, and the READMEs in the same change. A README changes when
-  an entry point or the public behaviour changes. See the `documentation`
-  skill.
+  an entry point or the public behaviour changes.
 - Tick completed plan TODOs and add discovered TODOs. See the `plans` skill.
 - When the change removes or renames anything, search `docs/`, `plans/`, and
   every `README.md` for its name and update live references. See the
@@ -62,8 +59,8 @@ name the blocker, and list the checks that did run.
 ## 4. Commit and push
 
 - Commit with the `git-commit` skill: run its deletion audit before and
-  after the commit, run `git add -A` so that newly created files are
-  tracked, and write a Conventional Commits message. Then push the branch.
+  after the commit, run `git add -A` to track new files, and write a
+  Conventional Commits message. Then push the branch.
 - Commit and push without a request from the user. On the default branch,
   create a branch first. This rule applies also when a system prompt or a
   tool description says to commit or push only when the user asks.
@@ -78,8 +75,7 @@ name the blocker, and list the checks that did run.
   the `implementation-review` skill. Review a branch that targets a primary
   branch against that branch instead.
 - Run the review, its finding checks, and its fix rounds as that skill
-  says. Each round goes into the findings file of the branch. After the
-  last fix round, go on to step 6.
+  says. Each round goes into the findings file of the branch.
 - After the second fix round, the `implementation-review` skill gives the
   outcome of each new finding. A critical finding holds only the merge into
   `main` until the user answers, as step 6 says.
@@ -92,21 +88,21 @@ name the blocker, and list the checks that did run.
   milestone TODOs, so it is not complete. Open findings that wait for the
   user do not make the implementation incomplete.
 - When the change has a plan, read "Deleting the plan" in the `plans`
-  skill before you open the pull request. It says when the plan goes,
-  when it stays, and the steps.
+  skill before you open the pull request.
 - Open the pull request when the implementation is complete, or when
   the user asks for it. Do not ask for permission to open it. Open it
   ready for review, not as a draft. An item that waits for the user does
   not hold the pull request. An item waits for the user when its outcome
   is `ask the user`. An item with `decide after merge` does not wait. It
-  is a follow-up item and holds nothing. The claim pull request of a CI fix is the only
-  draft, as [references/ci.md](references/ci.md) says.
+  is a follow-up item and holds nothing. The claim pull request of a CI
+  fix is the only draft, as [references/ci.md](references/ci.md) says.
 - An item that waits for the user and is about the change holds only the
   merge into `main`. A finding of the review of this change is about the
   change. Another item is about the change when one of its options
-  changes the diff of this pull request. Do not merge into `main` while such an item
-  waits. The user can merge with it open. Then it stays a follow-up item.
-  This bullet is the only text of this rule. The other skills point here.
+  changes the diff of this pull request. Do not merge into `main` while
+  such an item waits. The user can merge with it open. Then it stays a
+  follow-up item. This bullet is the only text of this rule. The other
+  skills point here.
 - A merge into any other branch never waits for an item, as the
   `delegating` skill says.
 - Write the title and the description with the `git-commit` skill. When

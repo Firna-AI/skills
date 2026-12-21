@@ -32,8 +32,7 @@ small change in an area that another agent edits stays with you.
 A shared piece is new code that two or more work items need, such as a
 base control or a calculation. Do not start those work items in parallel
 until the shared piece is on the primary branch. A branch does not see
-what a parallel branch adds, so each branch builds its own copy. Build
-the shared piece first, then start the work items that use it.
+what a parallel branch adds, so each branch builds its own copy.
 
 ## The prompt
 
@@ -78,14 +77,14 @@ Examples: a usage limit, an input limit, or a missing or revoked
 credential. A model id that the model list of your app does not give is
 not a block. The `models` skill says which model to use.
 
-When an action's model blocks a request, do not stop the work, and do
-not wait for the user. Send the same request at once to the closest
-model, at the same effort. The `models` skill says which model is
-closest. When that model blocks too, use the next closest. Ask the user
-only when every listed model blocks. The next request of the action
-tries the action's model first again. In the final report, give each
-switch: the action, the blocked model, the refusal text verbatim, and
-the model that ran the step.
+When an action's model blocks a request, do not stop the work or wait
+for the user. Send the same request at once to the closest model, at the
+same effort. The `models` skill says which model is closest. When that
+model blocks too, use the next closest. Ask the user only when every
+listed model blocks. The next request of the action tries the action's
+model first again. In the final report, give each switch: the action,
+the blocked model, the refusal text verbatim, and the model that ran the
+step.
 
 A blocked item stays in its workspace. Its next delegate gets the
 prompt and the diff so far. Do not rewrite the request to hide what it
@@ -136,9 +135,8 @@ Codex and Claude sessions. One combined gate verified them.
 - The primary branch is the branch of the plan. Every workspace branch
   starts from it and merges from it, never from `main`. Only the primary
   branch merges `main`. Its pull request into `main` is the completion
-  boundary from the `plans` skill. That pull request deletes the plan,
-  as that skill says. After that merge, delete the primary branch and
-  archive its workspace.
+  boundary from the `plans` skill. That pull request deletes the plan.
+  After that merge, delete the primary branch and archive its workspace.
 - A work item is a milestone, or a group of TODOs in one milestone that
   touches its own files.
 - The orchestrator plans, writes the prompts, delegates, and checks. It
@@ -195,10 +193,9 @@ Codex and Claude sessions. One combined gate verified them.
    - A `fix now` finding changes an interface that the dependent
      milestone uses, such as an API, a type, a schema, or a message.
      Start that milestone after the fix round merges.
-   - Work that applies an option of an open item waits for the user's
-     answer. Do not apply an option as an interim step.
-   - Work that changes what an open item affects waits for the user's
-     answer.
+   - Work that applies an option of an open item, or changes what the
+     item affects, waits for the user's answer. Do not apply an option as
+     an interim step.
    - A milestone that depends on the first mockup milestone waits for
      the user's approval at the design gate of the `mockups` skill.
    In the prompt of the dependent milestone, list under Constraints each
@@ -232,5 +229,5 @@ Codex and Claude sessions. One combined gate verified them.
 - [ ] Open items held no merge into a branch other than `main`. Each
       dependent milestone started at the first merge of its dependencies,
       unless a `fix now` finding changed an interface that it uses, or it
-      waited for the design gate. Its
-      prompt lists the open items and the running fixes under Constraints.
+      waited for the design gate. Its prompt lists the open items and the
+      running fixes under Constraints.
