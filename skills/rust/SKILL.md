@@ -1,6 +1,6 @@
 ---
 name: rust
-description: Use before you write or change Rust code, add a crate or a dependency to a Cargo workspace, write or move a Rust test, define or map an error type, or add a trait, a mock, or diagnostics, when you reach for unwrap, expect, panic, anyhow, or println in library code, when a Rust file passes 200 lines, and when cargo fmt, clippy, or a Rust lint reports a problem.
+description: Use before you write or change Rust code, add a crate or a Cargo dependency, write or move a Rust test, or define or map an error type, when you reach for unwrap, expect, panic, anyhow, or println in library code, when a Rust file passes 200 lines, and when cargo fmt, clippy, or a lint reports a problem.
 ---
 
 # Rust

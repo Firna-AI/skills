@@ -1,6 +1,6 @@
 ---
 name: product-ui
-description: Use before you implement or change a screen, a component, a view, or a mockup, when you write or edit user-facing text such as a status, helper, label, or error message, when you add an empty, loading, or error state, when you are about to hardcode a number, a row, or sample data in a screen, when you add an accent border, a badge, or an environment label, when you build a list row or a card that opens something, and when you need a component that may already exist.
+description: Use before you implement or change a screen, a component, or a mockup, when you write user-facing text such as a status, a label, or an error, when you add an empty, loading, or error state, hardcode data in a screen, add an accent border, a badge, or an environment label, or build a list row or a card that opens something.
 ---
 
 # Product UI

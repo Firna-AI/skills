@@ -1,6 +1,6 @@
 ---
 name: implementation-review
-description: Use after you push a branch and the work needs a review, before you run a review or apply its findings, when a plan's review TODO is reached, when the user asks for a code review of a branch, a pull request, the whole repository, or a named area, when a review finds a problem outside the diff, when you number review findings, when the user answers a review finding, when you grade effort or weigh a wider fix, and when you decide whether to fix a finding now or after the merge, or ask the user.
+description: Use after you push a branch that needs a review, when a plan's review TODO is reached, when the user asks for a code review of a branch, a pull request, or an area, before you run a review or apply its findings, when a review finds a problem outside the diff, when you grade or decide the outcome of a finding, and when the user answers one.
 ---
 
 # Implementation review

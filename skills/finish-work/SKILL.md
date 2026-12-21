@@ -1,6 +1,6 @@
 ---
 name: finish-work
-description: Use before you say that work is complete or done, before you commit, push, or open a pull request, after a push that starts CI, when you decide which tests, checks, or gates to run, when a gate or a test suite fails or a run was partial, when a CI run fails or still runs, when you add a feature that needs a smoke test, when the change that you finish is documentation-only or plan-only, and when you learn that its pull request merged.
+description: Use before you say that work is done, before you commit, push, or open a pull request, after a push that starts CI, when you choose which tests or gates to run, when a gate, a suite, or a CI run fails, is partial, or still runs, when a feature needs a smoke test, when a change is docs-only or plan-only, and after its pull request merges.
 ---
 
 # Finish work

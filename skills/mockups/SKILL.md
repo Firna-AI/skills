@@ -1,6 +1,6 @@
 ---
 name: mockups
-description: Use before you create or change a mockup under docs/mockups, a screen component, a user flow, or a Mokly entry, component, or configuration, when a plan has a mockup milestone or a feature needs a new screen, when a mockup milestone ends, when an option changes what a screen shows, when a page needs more than five screens, when a user flow needs a screen that does not exist, and when generated mockup output looks wrong or is about to be edited or committed.
+description: Use before you create or change a mockup, a screen component, a user flow, or a Mokly entry or configuration, when a plan has a mockup milestone or a feature needs a new screen, when a mockup milestone ends, when an option changes what a screen shows, when a page needs more than five screens, and when generated mockup output looks wrong or will be edited.
 ---
 
 # Mockups

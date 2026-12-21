@@ -1,6 +1,6 @@
 ---
 name: documentation
-description: Use before you write or edit a README.md, a crate README, anything under docs/, an architecture doc, a protocol doc, or a code comment, before you add a rule to AGENTS.md or CLAUDE.md, when a behaviour change could leave a doc stale, when the code and a protocol doc disagree, when you decide whether a sentence belongs in a protocol doc, a README, a plan, a test, or the code, and when a change or a review option conflicts with a protocol doc.
+description: Use before you write or edit a README, a doc under docs/, a protocol doc, or a code comment, before you add a rule to AGENTS.md, when a change could leave a doc stale, when the code and a protocol doc disagree, when you decide where a sentence belongs, and when a change or a review option conflicts with a protocol doc.
 ---
 
 # Documentation

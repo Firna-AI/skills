@@ -1,6 +1,6 @@
 ---
 name: plans
-description: Use before you write any code or start an implementation, when the user asks for a plan, before you create, edit, tick, or delete a plan under plans/, when you add a decision to a plan, when you discover a TODO or blocked work during implementation, when a milestone has UI or mockup work, when you would paste command output or a review report into a plan, when a finding is deferred or stays open, when you add, list, or fix a follow-up item, and before you open a pull request for a plan.
+description: Use before you write code, when the user asks for a plan, before you create, edit, tick, or delete a plan under plans/, when you add a decision or find a TODO or blocked work, when a milestone has UI or mockup work, when a finding is deferred, when you add, list, or fix a follow-up item, and before a plan's pull request.
 ---
 
 # Plans

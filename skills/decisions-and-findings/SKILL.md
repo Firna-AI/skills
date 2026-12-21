@@ -1,6 +1,6 @@
 ---
 name: decisions-and-findings
-description: Use before you send a message that asks the user for a decision, presents findings or items, or gives a final report, before you raise a question as a decision, when you write the options of a decision or a finding, when the user asks for more detail, a shorter answer, or an explanation of earlier decisions or findings, when you list open findings from a plan or a review report, when you order or number the decisions and findings of a message, and when an output style asks for brevity.
+description: Use before you send decisions, findings, or a final report, before you raise a question as a decision, when you write options, when you order, number, or list open items, when the user asks for more detail, a shorter answer, or an explanation of earlier items, and when an output style asks for brevity.
 ---
 
 # Decisions and findings
