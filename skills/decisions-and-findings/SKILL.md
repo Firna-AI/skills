@@ -51,6 +51,13 @@ merge. Then the decision test says whether the user must choose. Only an
 item that needs action now goes to the user during the branch. An item
 that can wait gets a follow-up item instead.
 
+## Screen questions
+
+A screen question is an item whose options change what a screen or a
+user flow shows. Before you ask one, build a mockup variation for each
+option. Give a picture of each variation under its option. The `mockups`
+skill gives the steps and the design gate.
+
 ## Screenshots
 
 Read [references/screenshots.md](references/screenshots.md) before you

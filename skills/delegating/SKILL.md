@@ -201,6 +201,8 @@ Codex and Claude sessions. One combined gate verified them.
      answer. Do not apply an option as an interim step.
    - Work that changes what an open item affects waits for the user's
      answer.
+   - A milestone that depends on the first mockup milestone waits for
+     the user's approval at the design gate of the `mockups` skill.
    In the prompt of the dependent milestone, list under Constraints each
    open item and each running fix that the work builds on, with what it
    affects.
@@ -231,5 +233,6 @@ Codex and Claude sessions. One combined gate verified them.
 - [ ] The ledger and the reports are under `.context/`, not in the plan.
 - [ ] Open items held no merge into a branch other than `main`. Each
       dependent milestone started at the first merge of its dependencies,
-      unless a `fix now` finding changed an interface that it uses. Its
+      unless a `fix now` finding changed an interface that it uses, or it
+      waited for the design gate. Its
       prompt lists the open items and the running fixes under Constraints.

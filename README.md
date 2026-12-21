@@ -61,7 +61,7 @@ Codex, and with any other agent that reads the
 | `dependencies` | Before you add, replace, upgrade, or remove a crate, an npm package, a system library, a build tool, or a CI action, and when you weigh a library against your own code. |
 | `databases` | Before you touch migrations, a schema, Diesel code, or store crates. |
 | `shared-types` | Before you add or change a type that crosses between Rust and TypeScript, or write a TypeScript type for backend data. |
-| `mockups` | Before you create or change a mockup, a screen component, or a user flow. |
+| `mockups` | Before you create or change a mockup, a screen component, or a user flow, at the design gate, and for a screen question. |
 | `product-ui` | Before you change a user-facing screen, state, or copy, hardcode data in a screen, or build a list row or a card that opens something. |
 | `agents-md` | A repository has no `AGENTS.md`, still has a monolithic one, or needs its rules aligned with the shared skills. |
 | `agents-setup` | A repository has no `.agents/setup`, or the user asks to set up, align, or speed up its Amp orb setup. Before you add sccache, `RUSTC_WRAPPER`, or another build cache to a setup script or to the Amp env vars. |
@@ -83,6 +83,7 @@ implementor. It keeps the gate, the review, and the pull request.
 | 1 | Brainstorm | Orchestrator and the `brainstorming` action | `brainstorming`, `models`, `delegating`, `decisions-and-findings` |
 | 2 | Plan | Orchestrator | `plans`, `delegating`, `documentation`, `testing`, `decisions-and-findings`, `implementation-review`, `finish-work`, `git-commit` |
 | 3 | Milestone 1: mockups | `ui implementor` | `delegating`, `mockups`, `product-ui`, `typescript` |
+| 3a | Design gate | Orchestrator, then user | `mockups`, `decisions-and-findings` |
 | 4 | Milestone 2: docs | `docs implementor`, and the `external docs implementor` for external docs | `delegating`, `documentation` |
 | 5 | Backend milestones | `non-ui implementor` | `delegating`, `rust`, `databases`, `shared-types`, `testing`, `finish-work` |
 | 6 | UI milestones | `ui implementor` | `delegating`, `product-ui`, `typescript`, `shared-types`, `mockups`, `testing`, `finish-work` |
@@ -100,6 +101,10 @@ Some stages run only in some cases:
   the approach.
 - The mockup milestone runs only when the plan changes something that a
   mockup shows. Without it, the docs milestone is Milestone 1.
+- The design gate runs after the first mockup milestone. The user reviews
+  the mockups. The milestones that depend on it wait for the approval. A
+  screen question gets a mockup variation for each option before the
+  agent asks it.
 - The plan is the agent's tool to track its work. The user does not
   approve it. The agent writes it and starts the implementation at once.
   A change without code, such as a docs-only change, can go without a

@@ -16,6 +16,13 @@ or plans, and do not commit. Do not build a mockup or a spike. The
 mockup milestone of the plan makes the pictures. Keep the notes, the
 reports, and the user's answers under `.context/<topic>/`.
 
+A screen question is an item whose options change what a screen or a
+user flow shows, as the `mockups` skill says. When its options differ
+only in what the screens show, do not ask it in the brainstorm. Record it
+with its options. The mockup milestone builds a mockup variation for each
+option, and the design gate asks it. When the options also differ in
+other work, such as the backend, ask it in the brainstorm as usual.
+
 When the user's message or a recorded decision already chooses the
 approach, skip the brainstorm. Go on with the request, and name the
 message or the decision that chose the approach. A decision covers the
@@ -71,7 +78,9 @@ read is not anchored on yours.
 - Keep each approach that has a real trade-off against the others.
   Recommend one.
 - The root question is always an item for the user. Giving the user the
-  options is the point of a brainstorm.
+  options is the point of a brainstorm. A root question that is a screen
+  question, as defined above, is the one exception. The design gate asks
+  it with mockup variations.
 - Apply the decision test of the `decisions-and-findings` skill to each
   other open question. A question that passes and that the change needs
   is an item. A question that passes and can wait until after the merge
@@ -91,8 +100,9 @@ way. Then write one message with every item, in the layout of the
 4. The approaches, one line each. An approach that is an option names
    its letter. Every other approach gives the reason that it lost.
 5. The items. The root question is one item, and its options are the
-   kept approaches. Give the earlier work from step 1 under
-   **Previous examples**.
+   kept approaches. When the root question is a screen question, give
+   no item for it. Say that the design gate asks it. Give the earlier
+   work from step 1 under **Previous examples**.
 6. The final report. **Changed** says that the repository did not change.
    **Decisions** lists the design calls. Do not ask for approval of the
    plan or the change.
@@ -112,7 +122,8 @@ recommended approach.
 ## 7. The end
 
 - The brainstorm ends when the user chooses the approach. It also ends
-  when the user stops it.
+  when the user stops it. When the root question is a screen question,
+  it ends after the message of step 5.
 - For a question, give the answer and its reasons.
 - For a change, write the plan and start the implementation at once, as
   the `plans` skill says. Do not ask for approval of the plan.
@@ -120,7 +131,9 @@ recommended approach.
   plan. Then make the change at once.
 - Wait when the user says to wait. When an answer opens a question that
   can change the approach, ask it in the next round first.
-- An item that stays open goes into the plan as an open decision.
+- An item that stays open goes into the plan as an open decision. So
+  does each screen question, with its options. The milestones that it
+  affects wait for the design gate.
 - The plan starts from the chosen approach. It records the other
   approaches with their reasons, each decision with its date, and each
   design call.
@@ -135,9 +148,13 @@ recommended approach.
 - [ ] At least three distinct approaches. Each assumption that all the
       approaches share is named with its source.
 - [ ] Each approach that you left out has one line with its reason.
-- [ ] The root question is an item for the user. One message holds every
-      item, in the `decisions-and-findings` layout. Every other question
-      is a design call in the final report.
+- [ ] The root question is an item for the user, unless it is a screen
+      question. One message holds every item, in the
+      `decisions-and-findings` layout. Every other question is a design
+      call in the final report.
 - [ ] Nothing in the repository changed.
+- [ ] Each screen question went into the plan with its options, for the
+      mockup milestone.
 - [ ] The plan or the change started only after the user chose the
-      approach. No message asked for approval of it.
+      approach, or after the message for a screen root question. No
+      message asked for approval of it.
