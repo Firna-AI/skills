@@ -1,6 +1,6 @@
 ---
 name: delegating
-description: Use when you work on a plan, before you delegate a task, create a Conductor workspace, session, or routine, start a subagent or a reviewer, or write a delegation prompt, when you decide whether to split work across workspaces, when you have independent tasks, such as failing tests or bugs in separate files, when a model blocks or rejects a request, when a delegated branch comes back, when agents would edit the same files, and when an open finding could block the next milestone.
+description: Use before you delegate, start a subagent or a reviewer, write a delegation prompt, or create a Conductor workspace, session, or routine, when you work on a plan or split independent tasks across agents, when a model blocks a request, when a delegated branch comes back, and when an open finding could block the next milestone.
 ---
 
 # Delegating

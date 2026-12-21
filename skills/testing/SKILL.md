@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Use before you implement a feature, a behaviour change, or a bug fix, before you plan, write, change, port, or remove a test, when a plan, a review, or a brief asks for a test, when a test fails or flakes, when you update a snapshot or an expected value, when a test would sleep, retry, assert elapsed time, or read docs, plans, agent rules, or workflow YAML, when you add a browser spec or a test for each input, host, or platform, and when the user asks to audit tests or cut test time.
+description: Use before you implement a feature, a behaviour change, or a bug fix, before you plan, write, change, or remove a test, when a test fails or flakes, when you update a snapshot, when a test would sleep, retry, assert time, or read docs or rules, when you add a browser test or a test per input or platform, and when the user asks to audit or speed up tests.
 ---
 
 # Testing

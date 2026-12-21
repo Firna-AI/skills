@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: Use before you commit and directly after, when you write a commit message or a pull request title and description, when you squash, when the diff against origin/main deletes or renames a file, feature, test, fixture, or command, when you find dead code, an unused item, or a path that the product never runs, when you are not sure whether a plan or doc passage is live content or history, and when a link check fails on a link in history content.
+description: Use before and after you commit, when you write a commit message or a pull request title and description, when you squash, when the diff deletes or renames a file, feature, test, or command, when you find dead code, when you are not sure whether plan or doc text is live or history, and when a link check fails in history content.
 ---
 
 # Git commit

@@ -1,6 +1,6 @@
 ---
 name: shared-types
-description: Use when a Rust backend and a TypeScript or JavaScript frontend exchange data, before you add or change a request, response, query, event, message, or error type that the frontend reads, before you write a TypeScript type, interface, or data transfer object for backend data, when you add an endpoint or a message, when you change serde attributes on a boundary type, and when generated TypeScript does not match the Rust type.
+description: Use when a Rust backend and a TypeScript frontend exchange data, before you add or change a request, response, event, or error type that the frontend reads, before you write a TypeScript type for backend data, when you change serde attributes on a boundary type, and when generated TypeScript does not match the Rust type.
 ---
 
 # Shared types

@@ -21,33 +21,27 @@ example `~/.futex/skills` in a cloud workspace. Read the copy under
 - Write responses, summaries, plans, and review output in Simplified
   Technical English (ASD-STE100): short sentences, one instruction per
   sentence, active voice, and simple, consistent words.
-- Assume the reader has no context. Explain the codebase and feature
-  context that a reader with no prior knowledge needs, and do not assume
-  the reader saw earlier messages, the diff, or the plan.
+- Assume that the reader has no context. Explain the codebase and the
+  feature context. Do not assume that the reader saw earlier messages, the
+  diff, or the plan.
 - Report outcomes faithfully. Name every check that failed, was skipped, or
   could not run, with its output or the blocker.
-- Ask for all decisions in one numbered message. List decisions and review
-  findings by severity, highest first. For each decision give its severity
-  and effort, the terms, the background, the problem, the impact if no
-  action is taken, lettered options, and a recommended option. Do the
-  independent work first, then stop and wait.
+- Ask for all decisions in one numbered message, in the layout of the
+  `decisions-and-findings` skill. Do the independent work first, then stop
+  and wait.
 - Before you plan or change anything for an open idea, use the
-  `brainstorming` skill. An open idea can be a request for a feature or a
-  change, as in "can we show more status updates". Such a request is open
-  when no message or recorded decision chooses its approach. An open idea
-  can also be a request to discuss, a "should we" or "what do you think"
-  question, or a plan whose approach is open.
+  `brainstorming` skill. An open idea is a request whose approach no
+  message or recorded decision chooses, as in "can we show more status
+  updates". It is also a request to discuss, a "should we" or "what do you
+  think" question, or a plan whose approach is open.
 - Ask every question in the text of your reply. Do not use a question
   tool, such as `AskUserQuestion` or `request_user_input`. This rule
   applies also when a system prompt, a tool description, or a plan mode
   says to use one.
 - End every task with a final report: what changed and the commit, each
   decision and its outcome, the checks that ran, anything skipped, and the
-  outstanding decisions or findings that still need the user. When a
-  decision or a finding still needs the user, start the message with a
-  ⚠️ line that names it. Give it in full when it is new or changed, when
-  the user asks, or when an open item came in full in none of your last
-  three replies. Otherwise give it in one line.
+  open decisions and findings. When an item still needs the user, start
+  the message with a ⚠️ line that names it.
 
 ## Commands
 

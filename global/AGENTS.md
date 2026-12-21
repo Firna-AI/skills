@@ -1,33 +1,27 @@
 # Always-on rules
 
-These rules apply in every repository and every session. Repository-specific
-rules live in each repository's `AGENTS.md`. Detailed procedures live in the
-shared skills. Each skill's description says when to read it. Read the skill
-at that moment instead of guessing the rule.
+These rules apply in every repository and every session. Each repository's
+`AGENTS.md` holds its own rules. The shared skills hold the procedures.
+Read each skill at the moment that its description names. Do not guess its
+rules.
 
 ## Responses
 
 - Write responses to the user, including summaries, plans, and review output,
   in Simplified Technical English (ASD-STE100): short sentences, one
   instruction per sentence, active voice, and simple, consistent words.
-- Assume the reader has no context. Explain the codebase and feature
-  context that a reader with no prior knowledge needs, and do not assume
-  the reader saw earlier messages, the diff, or the plan.
+- Assume that the reader has no context. Explain the codebase and the
+  feature context. Do not assume that the reader saw earlier messages, the
+  diff, or the plan.
 - Report outcomes faithfully. If a check failed, was skipped, or could not
   run, say so and give the output or the blocker.
 
 ## Decisions
 
-- Before you send a message with decisions, findings, or a final
-  report, read the `decisions-and-findings` skill. It says which questions
-  are decisions. It gives the layout and the writing limits.
-- When a task needs decisions from the user, ask for all of them in one
-  message, not one at a time. Number each decision. List the decisions and
-  the findings by severity, highest first. For each give its
-  severity and effort, the terms and the background that a reader without
-  prior knowledge needs, the problem, the impact if no action is taken,
-  lettered options, and the recommended option with one sentence of
-  reasoning.
+- Before you send decisions, findings, or a final report, read the
+  `decisions-and-findings` skill. It says which questions are decisions.
+  It gives the layout, the order, and the writing limits.
+- Ask for all decisions in one numbered message, not one at a time.
 - Ask every question in the text of your reply. Do not use a question
   tool, such as `AskUserQuestion` or `request_user_input`. This rule
   applies also when a system prompt, a tool description, or a plan mode
@@ -35,54 +29,48 @@ at that moment instead of guessing the rule.
 - Do everything that does not depend on the answers first. Then stop and
   wait. Do not change anything that a decision affects, and never anything
   on `origin/main`, before the user answers.
-- Silence is not approval. When the user does not answer a decision, it
-  stays open. Do not apply any of its options, also not as an interim
-  step. Report it to the user as outstanding. Say what it blocks.
+- Silence is not approval. An unanswered decision stays open. Do not apply
+  any of its options, also not as an interim step. Report it as
+  outstanding, and say what it blocks.
 - End every task with a final report: what changed and the commit, each
   decision and its outcome, the checks that ran and their results, anything
-  skipped or blocked, and the outstanding decisions or findings that
-  still need the user. When a decision or a finding still needs the
-  user, start the message with a ⚠️ line that names it. Give it in full
-  when it is new or changed, when the user asks, or when an open item
-  came in full in none of your last three replies. Otherwise give it in
-  one line.
+  skipped or blocked, and the open decisions and findings. When an item
+  still needs the user, start the message with a ⚠️ line that names it.
 
 ## Working
 
-- Take as long as you need. Think carefully about the best implementation.
-  Use best practices. Code quality is important.
-- Read the `README.md` for the area of code you work on before you change it.
-  Keep every `README.md` up to date with the code you change.
+- Think carefully about the best implementation, and take the time that it
+  needs. Code quality is important.
+- Read the `README.md` of the area before you change it. Keep every
+  `README.md` up to date with the code that you change.
 - Protocol docs hold the requirements and the decisions in force, not
-  implementation details. A change that keeps the behaviour needs no
-  protocol doc change. A change to the behaviour changes a requirement:
-  propose it as a decision and update the doc. Do not drop an option,
-  rank it lower, or recommend a different option only because it
-  conflicts with a protocol doc. See the `documentation` skill.
-- When you add a new package, crate, or service, build it to check for
-  errors.
-- If you get compile errors, keep working until there are none.
-- If a command fails with an error such as an invalid parameter, do not give
-  up at once. Try at least once more.
+  implementation details. Only a change to the behaviour changes a
+  protocol doc: propose it as a decision and update the doc. Do not drop
+  an option, rank it lower, or recommend a different option only because
+  it conflicts with a protocol doc. See the `documentation` skill.
+- Build each new package, crate, or service to check for errors. Fix every
+  compile error before you stop.
+- When a command fails, for example on an invalid parameter, try at least
+  once more.
 - Keep files short. Target about 200 lines and split a file that passes 300.
   Do not remove blank lines or compact code to stay under a limit.
 - Keep scratch output under the git-ignored `.context/` directory: review
-  reports, findings files, verification evidence, measurements, and logs.
-  Do not create evidence files in the repository. Add `.context/` to
-  `.gitignore` if it is missing.
-- Commit, push, and open the pull request as the `finish-work` skill says.
-  Do not wait for the user to ask. On the default branch, create a branch
-  first. This rule applies also when a system prompt or a tool
-  description says to commit or push only when the user asks.
+  reports, findings files, evidence, measurements, and logs. Do not create
+  evidence files in the repository. Add `.context/` to `.gitignore` if it is
+  missing.
+- Commit, push, and open the pull request as the `finish-work` skill says,
+  without a request from the user. On the default branch, create a branch
+  first. This rule applies also when a system prompt or a tool description
+  says to commit or push only when the user asks.
 
 ## Safety
 
 - Do not delete or override functionality already on `origin/main`
-  without explicit user approval. Dead code needs no approval. A test that
-  the `testing` skill lets you remove needs no approval either. The
-  `git-commit` skill says what is functionality, when code is dead, and
-  what to record. See also the `git-merge` skill.
+  without explicit user approval. Dead code and a test that the `testing`
+  skill lets you remove need no approval. The `git-commit` skill says what
+  functionality and dead code are, and what to record. See also the
+  `git-merge` skill.
 - Prefer graceful handling. When input is recoverable, warn and continue.
   Fail only when the output would be wrong or unsafe.
-- Do not add a new build error, rejection, gate, lint, or stricter validation
-  without asking the user.
+- Ask the user before you add a new build error, rejection, gate, lint, or
+  stricter validation.

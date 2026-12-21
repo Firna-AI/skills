@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Use when the user asks for a feature, new scope, or a change, as in "can we", "could you", "add", or "make", and no message or recorded decision chooses how to build it, when the user asks to brainstorm, discuss, or explore an idea, asks "should we", "how could we", or "what do you think", asks for a plan whose approach is open, or asks for work with an unclear goal.
+description: Use when the user asks for a feature or a change, as in "can we", "could you", or "add", and no message or recorded decision chooses how to build it, when the user asks to brainstorm or discuss an idea, asks "should we" or "what do you think", or asks for a plan whose approach is open or for work with an unclear goal.
 ---
 
 # Brainstorming
