@@ -50,6 +50,10 @@ merge. Then the decision test says whether the user must choose. Only an
 item that needs action now goes to the user during the branch. An item
 that can wait gets a follow-up item instead.
 
+Do not ask the user to approve the text or the date of a legal page, such
+as the Terms or the Privacy Policy. Update it as the section "Legal pages"
+of that file says.
+
 ## Screen questions
 
 A screen question is an item whose options change what a screen or a

@@ -92,6 +92,11 @@ context to it in the same change.
 ## Docs (`docs/`)
 
 - Fix a stale doc in the same change.
+- A legal page, such as the Terms or the Privacy Policy, follows the
+  behaviour of the product. Read the section "Legal pages" in the outcome
+  rules of the `decisions-and-findings` skill when a change affects what
+  the pages state, or when a statement is missing. Update the pages in the
+  same change, without a question.
 - Docs are consistent with themselves: no conflicting statements.
 - Docs may be nested in multiple directories.
 - A gap in the requirements found during implementation is a decision
@@ -189,6 +194,9 @@ Protocol docs describe the current requirements. They are not fixed rules.
   `decisions-and-findings` skill, with the other decisions of the task. Do
   everything that does not depend on it first. Until the user answers,
   change neither the behaviour nor the doc.
+- A line that lists what a legal page states changes with that page. It
+  needs no answer from the user, as the section "Legal pages" in the
+  outcome rules of the `decisions-and-findings` skill says.
 - After the user answers, update the protocol doc in the same change as
   the behaviour. In a plan, the answer can come after the documentation
   milestone, and a later milestone can build the change. Then update the

@@ -108,6 +108,47 @@ Three signs that an item fails the test:
   answer.
 - The **Action** reason says only that the item is a decision.
 
+## Legal pages
+
+A legal page is a published page such as the Terms, the Privacy Policy, or
+the Security page. It reports what the product does. The user already
+chose that behaviour, so the text that reports it is not a second choice.
+Update the legal pages as needed, without a question:
+
+- Read every legal page when a change affects what the pages state, such
+  as a provider, a sign-in method, or stored data. Do the same when you
+  correct a missing or wrong statement on one page. Update each page that
+  is false or incomplete, in the same branch.
+- Choose the words yourself. State only what the product does. Prefer
+  words that stay true when a provider or a sign-in method comes or goes.
+- Set the effective date as the repository's rule says. Without such a
+  rule, give the merge day to each page whose text changes. Leave the
+  date of the other pages. While the merge day is not known, write the
+  current day. Correct it at each later push and before you merge.
+- Update each copy of the text and the date, and the protocol doc that
+  lists what the pages state.
+
+This section is the user's approval of the text, the date, and the
+matching lines of the protocol doc. It applies also when a skill, a doc,
+a plan, or a follow-up item says that they need approval. No condition of
+the decision test holds for such an update, and the update is not a
+blocked option.
+
+Give each changed page one line under **Changed** in the final report: the
+page and what it now says. When a page promises a notice of a material
+change, that line also says whether the change is material. Do not send a
+notice without the user.
+
+A legal page needs the user in two cases only:
+
+- The update adds, drops, or weakens a commitment, and no user decision
+  covers it. Examples are a price, a refund, a limit of liability, the
+  governing law, the rights to a user's content, and a promise of notice.
+  An existing commitment that now also covers a new provider or sign-in
+  method is not such a change.
+- The text needs a fact that no code, doc, or public source gives. Ask for
+  the fact, not for approval of the text.
+
 ## Blocked options
 
 An option is blocked when:
@@ -199,6 +240,8 @@ A kind that is not in this list has no rule of its own.
     records history. The fix moves that content to its home: the crate
     README for entry points, the plan for history, and the code for
     mechanics. The move is the named option.
+- Legal pages: the section "Legal pages" above decides, not the rules for
+  docs drift and UX wording.
 - Flaky tests that the diff adds or changes, under the flaky-test rule of
   the `testing` skill.
 - Dead code: code that the product never runs, under the predicate in the
