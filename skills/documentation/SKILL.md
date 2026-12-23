@@ -92,6 +92,10 @@ context to it in the same change.
 ## Docs (`docs/`)
 
 - Fix a stale doc in the same change.
+- A legal page, such as the Terms or the Privacy Policy, follows the
+  behaviour of the product. Update it in the same change, without a
+  question, as the section "Legal pages" in the outcome rules of the
+  `decisions-and-findings` skill says.
 - Docs are consistent with themselves: no conflicting statements.
 - Docs may be nested in multiple directories.
 - A gap in the requirements found during implementation is a decision
