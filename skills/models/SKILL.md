@@ -43,8 +43,10 @@ action:
 4. When the list gives that release at more than one context size, take
    the largest.
 
-The Agent tool of Claude Code takes the tier name instead of a model id.
-Pass `opus` for `latest opus`.
+The Agent tool of Claude Code takes a tier name, such as `opus`, instead
+of a model id. In a session on Opus, `opus` gives the release of that
+session. When the action needs another release, run it as a session with
+the model id from the list.
 
 When the list has no model of the tier, tell the user. Then use the
 backup model of the row, when the row names one. Otherwise use the
@@ -66,7 +68,8 @@ first listed model in this order that does not block:
    for `latest opus`.
 4. Each other model in the list, the highest release first.
 
-Try each model once. Keep the effort of the action.
+Skip a model that already blocked this request. Keep the effort of the
+action.
 
 The user can override an action for one task in a message. Nothing else
 overrides the table, except a block for one request.
