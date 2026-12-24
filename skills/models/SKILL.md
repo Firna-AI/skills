@@ -60,12 +60,13 @@ first listed model in this order that does not block:
 
 1. The same tier at an earlier release, the newest first, such as the
    release before `latest opus`.
-2. The latest release of another tier of the same family, such as the
-   latest `sonnet` for `latest opus`.
+2. Another tier of the same family at the release of the action's
+   model, such as `sonnet` at the release of `latest opus`.
 3. The model that the table names for another agent, such as `latest sol`
    for `latest opus`.
+4. Each other model in the list, the highest release first.
 
-Keep the effort of the action.
+Try each model once. Keep the effort of the action.
 
 The user can override an action for one task in a message. Nothing else
 overrides the table, except a block for one request.
@@ -73,8 +74,8 @@ overrides the table, except a block for one request.
 ## Checklist
 
 - [ ] The delegation names an action from the table, not a model id.
-- [ ] The model id is the latest release of its tier in the model list of
-      the app, not a release from memory.
+- [ ] The model id comes from the model list of the app, not from memory.
+      It follows the lookup steps, or "Blocked models" after a block.
 - [ ] A blocked request went to the closest model, not to the user.
 - [ ] The command or the Agent tool call passes the agent, the model, and
       the effort of that action.
