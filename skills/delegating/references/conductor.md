@@ -50,7 +50,7 @@ has the item's branch checked out. Start the finding checks of the
 ## Subagent
 
 A subagent is the Agent tool of Claude Code. It runs Claude models only.
-Name the model by its family, such as `opus` or `fable`. Pass the effort
+Name the model by its tier, such as `opus` or `fable`. Pass the effort
 of the action. The subagent ends with its parent session.
 
 ## Routine
