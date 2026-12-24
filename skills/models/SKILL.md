@@ -62,8 +62,8 @@ first listed model in this order that does not block:
    release before `latest opus`.
 2. The latest release of another tier of the same family, such as the
    latest `sonnet` for `latest opus`.
-3. The newest model of another agent in the model list, such as
-   `latest sol` for `latest opus`.
+3. The model that the table names for another agent, such as `latest sol`
+   for `latest opus`.
 
 Keep the effort of the action.
 
