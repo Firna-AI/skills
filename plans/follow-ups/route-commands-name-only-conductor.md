@@ -9,7 +9,7 @@
   - `skills/delegating/references/workspaces.md`: lines 4 to 7, which name a worktree agent as the route without Conductor, and line 37, a link to `conductor.md`.
   - `skills/finish-work/references/ci.md`: line 157, line 163, lines 198 to 200, and lines 208 and 209.
   - `skills/brainstorming/SKILL.md`: lines 29 to 31.
-  - `skills/models/SKILL.md`: lines 29 and 30, the lookup rule, which names `conductor model` and `conductive models list`.
+  - `skills/models/SKILL.md`: lines 35 and 36, the lookup rule, which names `conductor model` and `conductive models list`.
   - `README.md`: line 52, the skills-table row of `delegating`, and line 76.
 - **Reason:** The branch answered only the question of the model ids, and each fix here changes how every route runs in each app.
 
@@ -35,7 +35,7 @@
     - It gave no routine command.
   - Conductive also gives the same workspace and session actions as MCP tools, such as `create_workspace`, `create_session`, `read_session`, `watch_session`, and `archive_workspace`.
   - On 2026-12-01, a review on that branch ran as `conductive sessions create --agent codex --model gpt-6.2-sol --effort max --title <text> --message <text>`.
-  - On 2026-12-01, Cal (`@calummoore`, a member of the futex team) chose how the `models` skill matches model ids that differ between apps: "names may differ slightly, take the one with the closest name". The working agent of that branch also made the lookup rule name both list commands, as a design call. No decision says whether Conductor stays in use. The remote branches `conductor/skill-delegating-shared-piece` and `conductor/skill-plans-decision-sync` had their last commits on 2026-11-20.
+  - On 2026-12-01, Cal (`@calummoore`, a member of the futex team) chose how the `models` skill matches model ids that differ between apps: "names may differ slightly, take the one with the closest name". On 2026-12-24, Cal replaced that choice: the table names `latest opus` and `latest sol`, not a release, and the agent takes the highest release of the tier in the model list of the app. The working agent of the branch of 2026-12-01 also made the lookup rule name both list commands, as a design call. No decision says whether Conductor stays in use. The remote branches `conductor/skill-delegating-shared-piece` and `conductor/skill-plans-decision-sync` had their last commits on 2026-11-20.
 - **Problem:** In Conductive, an agent that follows the route reference or `ci.md` runs a `conductor` command that does not exist, and must find the `conductive` command by itself. `ci.md` has no owner search that works in Conductive. In `brainstorming`, the condition "In Conductor" is false, so the agent skips the search of earlier workspaces.
 - **Impact if no action:** Each delegation and each CI fix in Conductive starts with a failed command or a guess. An agent can pass a wrong flag, for example `--name` to `conductive sessions create`, which takes `--title`.
 - **Root question:** How does an agent in each app find the command for each route?
